@@ -2,10 +2,10 @@ from __future__ import annotations
 
 import sqlite3
 from datetime import date
-from typing import Dict, Optional, Tuple
+from typing import Any, Dict, Optional, Tuple
 
 
-def manual_snapshot_totals(con: sqlite3.Connection, *, asof: date) -> Optional[Dict[str, float]]:
+def manual_snapshot_row(con: sqlite3.Connection, *, asof: date) -> Optional[Dict[str, Any]]:
     row = con.execute(
         """
         SELECT ibkr_total, robinhood_total, managed_total, boa_cash, chase_cash
@@ -16,25 +16,23 @@ def manual_snapshot_totals(con: sqlite3.Connection, *, asof: date) -> Optional[D
     ).fetchone()
     if row is None:
         return None
+    return dict(row)
 
-    ibkr = float(row["ibkr_total"])
-    robinhood = float(row["robinhood_total"])
-    managed = float(row["managed_total"])
-    boa = float(row["boa_cash"])
-    chase = float(row["chase_cash"])
-    total = ibkr + robinhood + managed + boa + chase
-    return {
-        "total": float(total),
-        "ibkr_total": float(ibkr),
-        "manual_total": float(robinhood + managed + boa + chase),
-        "ibkr_breakdown": {"IBKR": float(ibkr)},
-        "manual_breakdown": {
+def manual_snapshot_non_ibkr_totals(*, snap: Dict[str, Any]) -> Tuple[float, Dict[str, float]]:
+    robinhood = float(snap["robinhood_total"])
+    managed = float(snap["managed_total"])
+    boa = float(snap["boa_cash"])
+    chase = float(snap["chase_cash"])
+    total = robinhood + managed + boa + chase
+    return (
+        float(total),
+        {
             "Robinhood": float(robinhood),
             "Managed": float(managed),
             "BoA cash": float(boa),
             "Chase cash": float(chase),
         },
-    }
+    )
 
 
 def latest_ibkr_total_equity(con: sqlite3.Connection, *, asof: date) -> Tuple[float, Dict[str, float]]:
@@ -76,13 +74,33 @@ def latest_manual_total(con: sqlite3.Connection, *, asof: date) -> Tuple[float, 
 
 
 def consolidated_total_assets(con: sqlite3.Connection, *, asof: date) -> Dict[str, float]:
-    # V1: manual snapshot is the source of truth when present.
-    snap = manual_snapshot_totals(con, asof=asof)
-    if snap is not None:
-        return snap
+    """
+    V1 (HYBRID mode) explicit source-of-truth rules:
 
-    ibkr_total, ibkr_breakdown = latest_ibkr_total_equity(con, asof=asof)
-    manual_total, manual_breakdown = latest_manual_total(con, asof=asof)
+    - IBKR total: prefer `ibkr_snapshot_daily` for the as-of date.
+      Fallback: `manual_snapshot_daily.ibkr_total` if no IBKR snapshot exists for that date.
+
+    - Non-IBKR balances (Robinhood/Managed/BoA/Chase): prefer `manual_snapshot_daily` for the as-of date.
+      Fallback: legacy `manual_balance` rows for that date.
+    """
+    snap = manual_snapshot_row(con, asof=asof)
+
+    ibkr_total_from_ibkr, ibkr_breakdown_from_ibkr = latest_ibkr_total_equity(con, asof=asof)
+    if ibkr_total_from_ibkr > 0:
+        ibkr_total = float(ibkr_total_from_ibkr)
+        ibkr_breakdown = ibkr_breakdown_from_ibkr
+    elif snap is not None:
+        ibkr_total = float(snap["ibkr_total"])
+        ibkr_breakdown = {"IBKR": float(ibkr_total)}
+    else:
+        ibkr_total = 0.0
+        ibkr_breakdown = {}
+
+    if snap is not None:
+        manual_total, manual_breakdown = manual_snapshot_non_ibkr_totals(snap=snap)
+    else:
+        manual_total, manual_breakdown = latest_manual_total(con, asof=asof)
+
     return {
         "total": float(ibkr_total + manual_total),
         "ibkr_total": float(ibkr_total),
