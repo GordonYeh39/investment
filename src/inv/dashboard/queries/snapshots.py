@@ -7,7 +7,8 @@ from typing import Any, Dict, Optional
 def fetch_latest_manual_snapshot(con: sqlite3.Connection) -> Optional[Dict[str, Any]]:
     row = con.execute(
         """
-        SELECT asof_date, ibkr_total, robinhood_total, managed_total, boa_cash, chase_cash,
+        -- `ibkr_total` is legacy/deprecated. IBKR equity comes only from ibkr_snapshot_daily.
+        SELECT asof_date, robinhood_total, managed_total, boa_cash, chase_cash,
                monthly_contribution_actual, updated_at
         FROM manual_snapshot_daily
         ORDER BY asof_date DESC

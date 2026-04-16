@@ -8,7 +8,8 @@ from typing import Any, Dict, List, Optional, Tuple
 def manual_snapshot_row(con: sqlite3.Connection, *, asof: date) -> Optional[Dict[str, Any]]:
     row = con.execute(
         """
-        SELECT ibkr_total, robinhood_total, managed_total, boa_cash, chase_cash
+        -- `ibkr_total` is legacy/deprecated. IBKR equity comes only from ibkr_snapshot_daily.
+        SELECT robinhood_total, managed_total, boa_cash, chase_cash
         FROM manual_snapshot_daily
         WHERE asof_date = ?;
         """,

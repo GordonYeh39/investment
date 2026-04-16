@@ -103,7 +103,6 @@ export async function fetchRetirementOverview(asof?: string): Promise<Retirement
 export type ManualSnapshot = {
   exists: boolean;
   asof_date?: string;
-  ibkr_total?: number;
   robinhood_total?: number;
   managed_total?: number;
   boa_cash?: number;
