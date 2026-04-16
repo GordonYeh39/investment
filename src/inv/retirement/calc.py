@@ -235,8 +235,8 @@ def status_explanation(*, status: str, age: float) -> str:
     """
     Simple deterministic explanation templates (no AI).
     """
-    if status == "Incomplete data":
-        return "Waiting for an IBKR snapshot for this date before retirement progress can be shown."
+    if status in ("unavailable", "Incomplete data"):
+        return "Retirement progress is unavailable until evaluation data is complete for this date."
     a = float(age)
     if status == "Ahead":
         return "You are ahead. Keep your routine and avoid overreacting to markets."
@@ -315,7 +315,7 @@ def retirement_eval_sanity_check(ev: RetirementEval) -> Tuple[RetirementEval, Li
     """
     warnings: List[str] = []
     inp0 = ev.inputs if isinstance(ev.inputs, dict) else {}
-    if inp0.get("eval_complete") is False:
+    if inp0.get("eval_complete") is False or inp0.get("evaluation_state") in ("PARTIAL_NO_IBKR", "STALE"):
         cur = _finite_or_warn(ev.current_assets, name="current_assets", warnings=warnings, fallback=0.0)
         req = _finite_or_warn(
             ev.required_monthly_contribution,

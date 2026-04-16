@@ -10,7 +10,9 @@ from typing import Any, Dict, Optional
 
 from inv.dashboard.goals import classify_status, expected_amount, required_monthly_contribution_if_behind
 from inv.dashboard.settings import default_thresholds, load_dashboard_settings
-from inv.dashboard.totals import assets_evaluation_complete, consolidated_total_assets
+from inv.config import load_configs
+from inv.dashboard.evaluation_state import EVALUATION_FULL, evaluation_context
+from inv.dashboard.totals import consolidated_total_assets
 from inv.db.connect import connect
 
 logger = logging.getLogger(__name__)
@@ -85,7 +87,9 @@ def _materialize_goal_evals(con: sqlite3.Connection, *, root: Path, asof: date) 
 
     totals = consolidated_total_assets(con, asof=asof)
     actual_total = float(totals["total"])
-    trust_assets = assets_evaluation_complete(totals)
+    tz = load_configs(root=root).app.timezone
+    ctx = evaluation_context(totals=totals, asof=asof, root=root, timezone=tz)
+    trust_assets = ctx["evaluation_state"] == EVALUATION_FULL
 
     goals = con.execute(
         """
@@ -122,7 +126,7 @@ def _materialize_goal_evals(con: sqlite3.Connection, *, root: Path, asof: date) 
                 annual_rate_for_pmt=pmt_rate,
             )
         else:
-            status = "Incomplete data"
+            status = "unavailable"
             gap = 0.0
             progress_pct = 0.0
             req = None
@@ -142,6 +146,7 @@ def _materialize_goal_evals(con: sqlite3.Connection, *, root: Path, asof: date) 
             "pmt_annual_rate": pmt_rate,
             "totals": totals,
             "metrics_trusted": trust_assets,
+            "evaluation_state": ctx["evaluation_state"],
         }
 
         con.execute(

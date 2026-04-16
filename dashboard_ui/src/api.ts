@@ -50,6 +50,9 @@ export type Overview = {
   } | null;
   assets_evaluation_complete?: boolean;
   assets_evaluation_message?: string;
+  evaluation_state?: "FULL" | "PARTIAL_NO_IBKR" | "STALE";
+  data_freshness?: { has_ibkr: boolean; ibkr_date: string | null };
+  retirement?: Record<string, unknown> & { available?: boolean; reason?: string; flag?: string };
 };
 
 export async function fetchOverview(asof?: string): Promise<Overview> {
@@ -71,7 +74,11 @@ export type TrajectoryHorizon = {
 };
 
 export type RetirementOverview = {
-  asof_date: string;
+  available?: boolean;
+  reason?: string;
+  flag?: string;
+  status_explanation?: string;
+  asof_date?: string;
   eval_complete?: boolean;
   eval_incomplete_reason?: string | null;
   target_net_worth: number;

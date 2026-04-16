@@ -5,6 +5,7 @@ from typing import Any, List
 
 from inv.dashboard.schemas import (
     CashflowSummary,
+    DataFreshness,
     GoalCard,
     ImportantEvent,
     OpportunityReadiness,
@@ -14,7 +15,7 @@ from inv.dashboard.schemas import (
 )
 from inv.dashboard.settings import load_dashboard_settings
 from inv.dashboard.signal_ui import map_signal_engine_to_ui_copy
-from inv.dashboard.totals import assets_evaluation_complete
+from inv.dashboard.evaluation_state import EVALUATION_FULL
 from inv.retirement.service import opportunity_guidance_for_ui
 
 
@@ -23,6 +24,9 @@ def build_overview_response(
     root,
     asof_date: str,
     totals: dict[str, Any],
+    evaluation_state: str,
+    data_freshness: dict[str, Any],
+    retirement: dict[str, Any],
     goal_rows,
     cashflow_window_days: int,
     inflows: float,
@@ -32,7 +36,7 @@ def build_overview_response(
     opportunity_json: str | None = None,
 ) -> OverviewResponse:
     ui_defaults = load_dashboard_settings(root).get("ui_copy", {})
-    trust = assets_evaluation_complete(totals)
+    trust = evaluation_state == EVALUATION_FULL
     ae_message = ""
     if not trust:
         ae_message = str(
@@ -153,6 +157,10 @@ def build_overview_response(
     net = inflows + outflows
     has_ledger = abs(float(inflows)) + abs(float(outflows)) > 1e-9
 
+    es = str(evaluation_state)
+    if es not in ("FULL", "PARTIAL_NO_IBKR", "STALE"):
+        es = "PARTIAL_NO_IBKR"
+
     return OverviewResponse(
         asof_date=asof_date,
         goals=goal_cards,
@@ -169,4 +177,10 @@ def build_overview_response(
         opportunity=opportunity,
         assets_evaluation_complete=trust,
         assets_evaluation_message=ae_message,
+        evaluation_state=es,  # type: ignore[arg-type]
+        data_freshness=DataFreshness(
+            has_ibkr=bool(data_freshness.get("has_ibkr")),
+            ibkr_date=data_freshness.get("ibkr_date"),
+        ),
+        retirement=dict(retirement),
     )

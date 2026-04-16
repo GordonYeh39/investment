@@ -9,6 +9,13 @@ from datetime import date, timedelta
 from pathlib import Path
 from typing import Any, Dict, Optional
 
+from inv.config import load_configs
+from inv.dashboard.evaluation_state import (
+    EVALUATION_FULL,
+    EVALUATION_STALE,
+    evaluation_context,
+    retirement_metrics_allowed,
+)
 from inv.dashboard.totals import consolidated_total_assets
 from inv.db.connect import connect
 from inv.retirement.calc import (
@@ -82,7 +89,7 @@ def seed_example_retirement_plan(*, db_path: Path, asof: date) -> Dict[str, Any]
         con.close()
 
 
-def _compute_eval(con: sqlite3.Connection, *, plan_id: int, asof: date) -> RetirementEval:
+def _compute_eval(con: sqlite3.Connection, *, plan_id: int, asof: date, root: Path, timezone: str) -> RetirementEval:
     row = con.execute(
         """
         SELECT
@@ -107,7 +114,8 @@ def _compute_eval(con: sqlite3.Connection, *, plan_id: int, asof: date) -> Retir
     target_age = int(row["target_retirement_age"])
 
     totals = consolidated_total_assets(con, asof=asof)
-    eval_complete = str(totals.get("ibkr_snapshot_status")) == "ok"
+    ctx = evaluation_context(totals=totals, asof=asof, root=root, timezone=timezone)
+    metrics_full = retirement_metrics_allowed(ctx["evaluation_state"])
     current_assets = float(totals["total"])
 
     # Effective planned monthly contribution:
@@ -151,14 +159,16 @@ def _compute_eval(con: sqlite3.Connection, *, plan_id: int, asof: date) -> Retir
         st_1m = "Behind"
     horizon_1m: Dict[str, Any] = {"expected": expected_1m, "actual": actual_1m, "status": st_1m}
 
-    if not eval_complete:
-        horizons_out: Dict[str, Any] = {
-            "1y": {"months": 12, "projected_value": None, "status": None},
-            "5y": {"months": 60, "projected_value": None, "status": None},
-            "10y": {"months": 120, "projected_value": None, "status": None},
-            "retirement": {"months": int(months_to_retirement), "projected_value": None, "status": None},
-            "1m": horizon_1m,
-        }
+    if not metrics_full:
+        if ctx["evaluation_state"] == EVALUATION_STALE:
+            expl = (
+                "This as-of date is outside the configured freshness window. "
+                "Use a more recent date or adjust data_integrity.evaluation_stale_if_asof_older_than_days."
+            )
+        else:
+            expl = (
+                "Waiting for an IBKR snapshot for this date. Totals shown elsewhere may include non-IBKR balances only."
+            )
         inputs_incomplete: Dict[str, Any] = {
             "plan": {
                 "plan_id": plan_id,
@@ -178,7 +188,12 @@ def _compute_eval(con: sqlite3.Connection, *, plan_id: int, asof: date) -> Retir
             "totals": totals,
             "asof": asof.isoformat(),
             "eval_complete": False,
-            "eval_incomplete_reason": "ibkr_snapshot_missing",
+            "eval_incomplete_reason": "ibkr_snapshot_missing"
+            if ctx["evaluation_state"] != EVALUATION_STALE
+            else "evaluation_stale",
+            "evaluation_state": ctx["evaluation_state"],
+            "data_freshness": dict(ctx["data_freshness"]),
+            "partial_data": True,
         }
         return RetirementEval(
             target_net_worth=tgt,
@@ -187,12 +202,10 @@ def _compute_eval(con: sqlite3.Connection, *, plan_id: int, asof: date) -> Retir
             track_ratio=1.0,
             progress_pct=0.0,
             delta_assets=0.0,
-            status="Incomplete data",
-            status_explanation=(
-                "Waiting for an IBKR snapshot for this date. Totals shown elsewhere may include non-IBKR balances only."
-            ),
+            status="unavailable",
+            status_explanation=expl,
             required_monthly_contribution=0.0,
-            horizons=horizons_out,
+            horizons={},
             inputs=inputs_incomplete,
         )
 
@@ -264,6 +277,9 @@ def _compute_eval(con: sqlite3.Connection, *, plan_id: int, asof: date) -> Retir
         "totals": totals,
         "asof": asof.isoformat(),
         "eval_complete": True,
+        "evaluation_state": EVALUATION_FULL,
+        "data_freshness": dict(ctx["data_freshness"]),
+        "partial_data": False,
     }
 
     horizons = horizons_out
@@ -292,14 +308,15 @@ def refresh_retirement(*, root: Path, db_path: Path, asof: date, plan_name: str 
         else:
             plan_id = int(row["plan_id"])
 
-        ev = _compute_eval(con, plan_id=plan_id, asof=asof)
+        cfg = load_configs(root=root)
+        ev = _compute_eval(con, plan_id=plan_id, asof=asof, root=root, timezone=cfg.app.timezone)
         ev, sanity_warnings = retirement_eval_sanity_check(ev)
         inputs_out = dict(ev.inputs) if isinstance(ev.inputs, dict) else {}
         inputs_out["status_explanation"] = ev.status_explanation
         ev = replace(ev, inputs=inputs_out)
         inp_eval = ev.inputs if isinstance(ev.inputs, dict) else {}
         opportunity_json: str | None
-        if inp_eval.get("eval_complete") is False:
+        if str(inp_eval.get("evaluation_state")) != "FULL":
             opportunity_json = None
         else:
             opportunity_json = opportunity_json_for_eval(

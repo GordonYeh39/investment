@@ -37,6 +37,8 @@ export function statusClass(status: string): string {
       return "status status-critical";
     case "Incomplete data":
       return "status status-warn";
+    case "unavailable":
+      return "status status-warn";
     default:
       return "status";
   }

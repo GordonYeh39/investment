@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Literal, Optional
 
 from pydantic import BaseModel, Field
 
@@ -63,6 +63,11 @@ class OpportunityReadiness(BaseModel):
     guidance: str
 
 
+class DataFreshness(BaseModel):
+    has_ibkr: bool
+    ibkr_date: Optional[str] = None
+
+
 class OverviewResponse(BaseModel):
     asof_date: str
     goals: List[GoalCard]
@@ -73,3 +78,6 @@ class OverviewResponse(BaseModel):
     opportunity: Optional[OpportunityReadiness] = None
     assets_evaluation_complete: bool = True
     assets_evaluation_message: str = ""
+    evaluation_state: Literal["FULL", "PARTIAL_NO_IBKR", "STALE"]
+    data_freshness: DataFreshness
+    retirement: Dict[str, Any] = Field(default_factory=dict)

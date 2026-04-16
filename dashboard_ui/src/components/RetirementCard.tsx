@@ -17,12 +17,22 @@ function trajectoryLabel(k: string): string {
 }
 
 export function RetirementCard({ overview, ret, snap }: Props) {
-  const complete = ret.eval_complete !== false;
+  const es =
+    overview.evaluation_state ??
+    (overview.assets_evaluation_complete !== false ? "FULL" : "PARTIAL_NO_IBKR");
+  const retirementOk =
+    es === "FULL" &&
+    ret.available !== false &&
+    (ret.available === true || (ret.available === undefined && ret.eval_complete !== false));
+
   const gv = ret.growth_velocity;
   const showGrowth =
-    complete &&
+    retirementOk &&
     gv != null &&
     (gv.current_cagr != null || gv.required_annual_return != null);
+
+  const asofLabel = ret.asof_date ?? overview.asof_date;
+  const h1m = ret.horizons?.["1m"];
 
   return (
     <section className="section">
@@ -30,21 +40,20 @@ export function RetirementCard({ overview, ret, snap }: Props) {
       <div className="card retirement">
         <div className="retTitle">Retirement progress</div>
 
-        {!complete ? (
+        {!retirementOk ? (
           <div className="retMain incompleteBlock">
-            <div className="muted productQuiet">Not available yet</div>
+            <div className="muted productQuiet">Retirement progress unavailable</div>
             <div className="muted retExplain" style={{ marginTop: "0.5rem" }}>
-              {ret.status_explanation}
+              {ret.status_explanation ??
+                "Partial data: IBKR snapshot is missing or evaluation is not ready for this date."}
             </div>
-            <div className="footnote" style={{ marginTop: "0.75rem" }}>
-              Add an IBKR snapshot for {ret.asof_date} to see progress, trajectory, and actions based on your full portfolio.
-            </div>
+            <div className="footnote" style={{ marginTop: "0.75rem" }}>Evaluated as of {asofLabel}.</div>
           </div>
         ) : (
           <>
             <div className="retMain">
               <div className="retAmount">
-                {compactMoney(ret.current_assets)} / {compactMoney(ret.target_net_worth)}
+                {compactMoney(ret.current_assets!)} / {compactMoney(ret.target_net_worth!)}
               </div>
               <div className="retPct">
                 {ret.progress_pct != null ? `${(ret.progress_pct * 100).toFixed(1)}%` : "—"}
@@ -61,7 +70,7 @@ export function RetirementCard({ overview, ret, snap }: Props) {
             </div>
 
             <div className="retStatusRow">
-              <div className={statusClass(ret.status)}>{ret.status}</div>
+              <div className={statusClass(ret.status!)}>{ret.status}</div>
               <div className="muted retExplain">{ret.status_explanation}</div>
             </div>
 
@@ -72,8 +81,8 @@ export function RetirementCard({ overview, ret, snap }: Props) {
               ) : (
                 <div className="muted productQuiet">Not available yet</div>
               )}
-              {ret.monthly_contribution > 0 ? (
-                <div className="muted">Current pace: {money(ret.monthly_contribution)} / month</div>
+              {(ret.monthly_contribution ?? 0) > 0 ? (
+                <div className="muted">Current pace: {money(ret.monthly_contribution!)} / month</div>
               ) : (
                 <div className="muted">Set your current monthly contribution in your plan or manual snapshot to compare.</div>
               )}
@@ -81,9 +90,9 @@ export function RetirementCard({ overview, ret, snap }: Props) {
 
             <div className="retGuidance">
               <div className="guidanceTitle">Action</div>
-              {ret.action_layer.primary === "keep" ? (
+              {ret.action_layer!.primary === "keep" ? (
                 <div className="guidanceValue calmOk">No change needed at this plan setting.</div>
-              ) : ret.action_layer.primary === "increase_contribution" && ret.action_layer.increase_contribution ? (
+              ) : ret.action_layer!.primary === "increase_contribution" && ret.action_layer!.increase_contribution ? (
                 <>
                   <div className="guidanceValue">
                     Increase by {money(ret.action_layer.increase_contribution.required_increase)} / month
@@ -102,7 +111,7 @@ export function RetirementCard({ overview, ret, snap }: Props) {
           </>
         )}
 
-        {showGrowth ? (
+        {retirementOk && showGrowth ? (
           <div className="retGuidance growthQuiet">
             <div className="guidanceTitle">Growth velocity (reference)</div>
             <div className="muted smallMetrics">
@@ -113,81 +122,83 @@ export function RetirementCard({ overview, ret, snap }: Props) {
           </div>
         ) : null}
 
-        <div className="retGuidance behaviorBlock">
-          <div className="guidanceTitle">This month (behavior)</div>
-          <div className="horizons">
-            <div className="hCard">
-              <div className="hLabel">1M</div>
-              {!snap?.exists ? <div className="hValue">—</div> : <div className="hValue">{money(ret.horizons["1m"].actual)}</div>}
-              {!snap?.exists ? (
-                <div className="status">Not available yet</div>
-              ) : (
-                <div className={statusClass(ret.horizons["1m"].status)}>{ret.horizons["1m"].status}</div>
-              )}
-              <div className="muted">
+        {retirementOk && h1m ? (
+          <div className="retGuidance behaviorBlock">
+            <div className="guidanceTitle">This month (behavior)</div>
+            <div className="horizons">
+              <div className="hCard">
+                <div className="hLabel">1M</div>
+                {!snap?.exists ? <div className="hValue">—</div> : <div className="hValue">{money(h1m.actual)}</div>}
                 {!snap?.exists ? (
-                  <>No manual contribution row for this date.</>
+                  <div className="status">Not available yet</div>
                 ) : (
-                  <>
-                    Expected {money(ret.horizons["1m"].expected)} · Actual {money(ret.horizons["1m"].actual)}
-                  </>
+                  <div className={statusClass(h1m.status)}>{h1m.status}</div>
                 )}
-                {ret.horizons["1m"].ytd_contribution != null ? (
-                  <>
-                    <br />
-                    YTD: {money(ret.horizons["1m"].ytd_contribution)}
-                  </>
-                ) : null}
-                {ret.horizons["1m"].consistency ? (
-                  <>
-                    <br />
-                    Consistency: {ret.horizons["1m"].consistency.months_on_target}/{ret.horizons["1m"].consistency.months_total} (
-                    {pct(ret.horizons["1m"].consistency.score)})
-                  </>
-                ) : null}
+                <div className="muted">
+                  {!snap?.exists ? (
+                    <>No manual contribution row for this date.</>
+                  ) : (
+                    <>
+                      Expected {money(h1m.expected)} · Actual {money(h1m.actual)}
+                    </>
+                  )}
+                  {h1m.ytd_contribution != null ? (
+                    <>
+                      <br />
+                      YTD: {money(h1m.ytd_contribution)}
+                    </>
+                  ) : null}
+                  {h1m.consistency ? (
+                    <>
+                      <br />
+                      Consistency: {h1m.consistency.months_on_target}/{h1m.consistency.months_total} (
+                      {pct(h1m.consistency.score)})
+                    </>
+                  ) : null}
+                </div>
               </div>
             </div>
           </div>
-        </div>
+        ) : null}
 
-        <div className="retGuidance trajectoryBlock">
-          <div className="guidanceTitle">Trajectory (1Y · 5Y · 10Y · Retirement)</div>
-          <div className="horizons">
-            {(["1y", "5y", "10y", "retirement"] as const).map((k) => {
-              const h = ret.horizons[k];
-              const pv = h.projected_value;
-              const gap = h.gap_pct;
-              return (
-                <div key={k} className="hCard">
-                  <div className="hLabel">{trajectoryLabel(k)}</div>
-                  {!complete || pv == null ? (
-                    <div className="hValue muted productQuiet">Not available yet</div>
-                  ) : (
-                    <div className="hValue">{money(pv)}</div>
-                  )}
-                  {!complete || h.status == null ? (
-                    <div className="status">—</div>
-                  ) : (
-                    <div className={statusClass(h.status)}>{h.status}</div>
-                  )}
-                  <div className="muted">
-                    Gap vs plan:{" "}
-                    {!complete || gap == null || !Number.isFinite(gap) ? "—" : pctSigned(gap)}
+        {retirementOk && ret.horizons ? (
+          <div className="retGuidance trajectoryBlock">
+            <div className="guidanceTitle">Trajectory (1Y · 5Y · 10Y · Retirement)</div>
+            <div className="horizons">
+              {(["1y", "5y", "10y", "retirement"] as const).map((k) => {
+                const h = ret.horizons![k];
+                if (!h) return null;
+                const pv = h.projected_value;
+                const gap = h.gap_pct;
+                return (
+                  <div key={k} className="hCard">
+                    <div className="hLabel">{trajectoryLabel(k)}</div>
+                    {pv == null ? (
+                      <div className="hValue muted productQuiet">Not available yet</div>
+                    ) : (
+                      <div className="hValue">{money(pv)}</div>
+                    )}
+                    {h.status == null ? (
+                      <div className="status">—</div>
+                    ) : (
+                      <div className={statusClass(h.status)}>{h.status}</div>
+                    )}
+                    <div className="muted">
+                      Gap vs plan: {gap == null || !Number.isFinite(gap) ? "—" : pctSigned(gap)}
+                    </div>
                   </div>
-                </div>
-              );
-            })}
-          </div>
-          {complete ? (
-            <div className="muted smallMetrics">
-              Horizon trend: <span className="mono">{ret.horizons_trend.direction}</span>
+                );
+              })}
             </div>
-          ) : null}
-        </div>
+            <div className="muted smallMetrics">
+              Horizon trend: <span className="mono">{ret.horizons_trend?.direction ?? "—"}</span>
+            </div>
+          </div>
+        ) : null}
 
         <div className="retGuidance">
           <div className="guidanceTitle">Opportunity readiness</div>
-          {overview.assets_evaluation_complete && overview.opportunity ? (
+          {overview.evaluation_state === "FULL" && overview.opportunity ? (
             <>
               <div className="kv">
                 <div className="k">Deployable capital</div>
@@ -201,14 +212,14 @@ export function RetirementCard({ overview, ret, snap }: Props) {
             </>
           ) : (
             <div className="muted productQuiet">
-              {overview.assets_evaluation_complete
+              {overview.evaluation_state === "FULL"
                 ? "Opportunity readiness not available yet — waiting for a refreshed retirement snapshot."
                 : "Opportunity readiness appears after your portfolio total includes IBKR for this date."}
             </div>
           )}
         </div>
 
-        {complete && ret.scenario_analysis ? (
+        {retirementOk && ret.scenario_analysis ? (
           <div className="retGuidance sectionSecondary">
             <div className="guidanceTitle">Scenario analysis</div>
             <div className="muted smallMetrics">Retirement balance if returns differ (same contribution).</div>

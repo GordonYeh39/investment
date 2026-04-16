@@ -96,11 +96,27 @@ export function App() {
     );
   }
 
-  const trustGoals = data.assets_evaluation_complete !== false && data.goals.every((g) => g.metrics_trusted !== false);
+  const trustGoals =
+    (data.evaluation_state === "FULL" ||
+      (data.evaluation_state === undefined && data.assets_evaluation_complete !== false)) &&
+    data.goals.every((g) => g.metrics_trusted !== false);
+
+  const integrityMsg =
+    data.evaluation_state === "PARTIAL_NO_IBKR"
+      ? "⚠️ Partial data (IBKR missing). Retirement progress unavailable."
+      : data.evaluation_state === "STALE"
+        ? "⚠️ Evaluation date is outside the freshness window. Retirement progress unavailable."
+        : null;
 
   return (
     <div className="page">
       <HeaderSection overview={data} />
+
+      {integrityMsg ? (
+        <div className="integrityBanner footnote" style={{ marginBottom: "0.5rem" }}>
+          {integrityMsg}
+        </div>
+      ) : null}
 
       <RetirementCard overview={data} ret={ret} snap={snap} />
 
@@ -122,7 +138,13 @@ export function App() {
                     {g.actual_total_assets.toLocaleString(undefined, { style: "currency", currency: "USD", maximumFractionDigits: 0 })} /{" "}
                     {g.target_amount.toLocaleString(undefined, { style: "currency", currency: "USD", maximumFractionDigits: 0 })}
                   </div>
-                  <div className={g.status === "Incomplete data" ? "status status-warn" : "status status-ok"}>{g.status}</div>
+                  <div
+                    className={
+                      g.status === "unavailable" || g.status === "Incomplete data" ? "status status-warn" : "status status-ok"
+                    }
+                  >
+                    {g.status}
+                  </div>
                 </div>
               ))}
             </div>

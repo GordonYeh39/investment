@@ -101,6 +101,14 @@ def retirement_eval_complete_from_inputs(inputs: Mapping[str, Any]) -> bool:
     return True
 
 
+def retirement_metrics_full_from_inputs(inputs: Mapping[str, Any]) -> bool:
+    """True only when persisted eval is allowed to expose full retirement metrics (evaluation_state FULL)."""
+    es = inputs.get("evaluation_state")
+    if es is not None:
+        return str(es) == "FULL"
+    return retirement_eval_complete_from_inputs(inputs)
+
+
 def enrich_behavior_horizon_ytd(
     con: sqlite3.Connection,
     *,
@@ -156,7 +164,7 @@ def build_retirement_dashboard_payload(
     """
     horizons = json.loads(str(row["horizons_json"]))
     inputs = json.loads(str(row["inputs_json"]))
-    eval_complete = retirement_eval_complete_from_inputs(inputs)
+    metrics_full = retirement_metrics_full_from_inputs(inputs)
 
     age = float(inputs.get("plan", {}).get("age_years", 0.0))
     plan_start_date = date.fromisoformat(str(inputs.get("plan", {}).get("plan_start_date")))
@@ -164,10 +172,10 @@ def build_retirement_dashboard_payload(
     assumed_annual_return = float(inputs.get("plan", {}).get("assumed_annual_return", 0.0))
     target_retirement_age = float(inputs.get("plan", {}).get("target_retirement_age", 0.0))
     status = str(row["status"])
-    if not eval_complete:
+    if not metrics_full:
         explanation = str(
             inputs.get("status_explanation")
-            or "Waiting for an IBKR snapshot for this date before retirement progress can be shown."
+            or "Retirement progress is unavailable until evaluation data is complete for this date."
         )
     else:
         explanation = str(inputs.get("status_explanation") or status_explanation(status=status, age=age))
@@ -187,9 +195,11 @@ def build_retirement_dashboard_payload(
         "net": inflows + outflows,
     }
 
-    if not eval_complete:
+    if not metrics_full:
         return {
             "asof_date": str(row["asof_date"]),
+            "available": False,
+            "flag": "partial_data",
             "eval_complete": False,
             "eval_incomplete_reason": str(inputs.get("eval_incomplete_reason") or "ibkr_snapshot_missing"),
             "current_assets": current_assets,
@@ -199,7 +209,7 @@ def build_retirement_dashboard_payload(
             "status_explanation": explanation,
             "required_monthly_contribution": None,
             "monthly_contribution": current_monthly,
-            "horizons": horizons,
+            "horizons": {},
             "horizons_trend": {"direction": "unavailable", "gaps": {}},
             "action_layer": {
                 "primary": "unavailable",
@@ -319,6 +329,7 @@ def build_retirement_dashboard_payload(
 
     return {
         "asof_date": str(row["asof_date"]),
+        "available": True,
         "eval_complete": True,
         "eval_incomplete_reason": None,
         "current_assets": current_assets,

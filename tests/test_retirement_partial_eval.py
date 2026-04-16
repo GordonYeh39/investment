@@ -45,15 +45,16 @@ def test_refresh_without_ibkr_marks_eval_incomplete_and_nulls_opportunity(tmp_pa
         ).fetchone()
         assert row is not None
         assert row["opportunity_json"] is None
-        assert str(row["status"]) == "Incomplete data"
+        assert str(row["status"]) == "unavailable"
         assert float(row["progress_pct"]) == 0.0
         assert float(row["required_monthly_contribution"]) == 0.0
         inputs = json.loads(str(row["inputs_json"]))
         assert inputs.get("eval_complete") is False
+        assert inputs.get("partial_data") is True
+        assert inputs.get("evaluation_state") == "PARTIAL_NO_IBKR"
         assert retirement_eval_complete_from_inputs(inputs) is False
         hz = json.loads(str(row["horizons_json"]))
-        assert hz["1y"]["projected_value"] is None
-        assert hz["1m"]["actual"] == 500.0
+        assert hz == {}
     finally:
         con.close()
 
@@ -101,12 +102,13 @@ def test_dashboard_payload_does_not_emit_actionable_progress_when_incomplete(tmp
             outflows=0.0,
         )
         assert out["eval_complete"] is False
+        assert out["available"] is False
+        assert out.get("flag") == "partial_data"
         assert out["progress_pct"] is None
         assert out["required_monthly_contribution"] is None
         assert out["action_layer"]["primary"] == "unavailable"
         assert out["growth_velocity"] is None
         assert out["scenario_analysis"] is None
-        assert out["horizons"]["1y"]["projected_value"] is None
-        assert out["horizons"]["1m"]["actual"] == 500.0
+        assert out["horizons"] == {}
     finally:
         con.close()

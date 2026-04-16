@@ -102,7 +102,7 @@ def create_app() -> FastAPI:
     @app.get("/api/retirement/overview")
     def retirement_overview(asof: Optional[str] = None, plan_name: str = "Primary") -> dict[str, Any]:
         asof_d = date.fromisoformat(asof) if asof else today_in_tz(cfg.app.timezone)
-        return get_retirement_overview(db_path=db_path, asof=asof_d, plan_name=plan_name)
+        return get_retirement_overview(db_path=db_path, asof=asof_d, plan_name=plan_name, root=root)
 
     @app.post("/api/manual-balances")
     def manual_balance(body: ManualBalanceIn) -> dict[str, Any]:
