@@ -167,62 +167,50 @@ export function App() {
         </>
       ) : (
         <>
+          <div className="integrityBanner footnote" style={{ marginBottom: "0.75rem", padding: "10px 12px" }}>
+            <div style={{ fontWeight: 600 }}>⚠️ IBKR data missing</div>
+            <div className="muted" style={{ marginTop: "4px" }}>
+              We can&apos;t evaluate your full investment progress yet.
+            </div>
+          </div>
+
           <section className="section">
             <div className="card">
-              <div className="h1" style={{ fontSize: "1.25rem", lineHeight: 1.35 }}>
-                IBKR data missing
+              <div className="sectionTitle">Current known assets</div>
+              <div className="muted" style={{ marginBottom: "6px", fontSize: "13px" }}>
+                Known assets (excluding IBKR)
               </div>
-              <div className="muted" style={{ marginTop: "0.75rem", maxWidth: "44rem" }}>
-                We cannot fully answer &quot;Am I on track?&quot; yet: there is no IBKR snapshot for{" "}
-                <span className="mono">{data.asof_date}</span>. Only non-IBKR balances are reliable here; retirement,
-                horizons, goals, and contribution-vs-plan labels stay hidden until IBKR exists for this date.
-              </div>
-              <div className="muted" style={{ marginTop: "1rem", maxWidth: "44rem" }}>
-                Ingest IBKR for this as-of date to unlock full analysis (retirement progress, trajectories, opportunity
-                readiness, and goal cards).
-              </div>
-            </div>
-          </section>
-
-          <section className="section sectionSecondary">
-            <div className="sectionTitle">What we still know</div>
-            <div className="card cardQuiet">
-              <div className="muted" style={{ marginBottom: "0.5rem" }}>
-                Non-IBKR balances (manual snapshot + other accounts in consolidation)
-              </div>
-              <div className="retAmount" style={{ fontSize: "1.35rem" }}>
-                {money(data.portfolio.manual_total)}
-              </div>
-              <div className="footnote" style={{ marginTop: "0.75rem" }}>
-                IBKR equity for this date: not included. Portfolio headline total in the header may mix non-IBKR only
-                until IBKR exists — use the figure above as the honest partial subtotal.
+              <div className="retAmount" style={{ fontSize: "1.85rem", lineHeight: 1.2 }}>
+                {data.portfolio.manual_total > 1e-6 ? (
+                  money(data.portfolio.manual_total)
+                ) : (
+                  <span className="muted" style={{ fontSize: "1.25rem" }}>
+                    Not entered yet
+                  </span>
+                )}
               </div>
             </div>
           </section>
 
           <section className="section sectionSecondary">
-            <div className="sectionTitle">This month (behavior)</div>
+            <div className="sectionTitle">This month</div>
             <div className="card cardQuiet">
-              {snap?.exists ? (
+              {snap?.exists && monthlyActual !== null && monthlyActual > 0 ? (
+                <div className="retAmount" style={{ fontSize: "1.35rem" }}>
+                  {money(monthlyActual)}
+                </div>
+              ) : (
                 <>
-                  <div className="muted">From your manual snapshot (actual contribution this month)</div>
-                  <div className="retAmount" style={{ marginTop: "0.35rem", fontSize: "1.15rem" }}>
-                    {monthlyActual !== null ? money(monthlyActual) : "Not available"}
-                  </div>
-                  <div className="footnote" style={{ marginTop: "0.75rem" }}>
-                    Compare-to-plan and &quot;on track&quot; labels for behavior require a full portfolio view; those
-                    stay hidden in partial mode.
+                  <div className="muted">No contribution recorded this month</div>
+                  <div className="muted" style={{ marginTop: "8px" }}>
+                    → Add this month&apos;s contribution below
                   </div>
                 </>
-              ) : (
-                <div className="muted productQuiet">
-                  No manual snapshot row for this date — add balances below to record this month&apos;s contribution.
-                </div>
               )}
             </div>
           </section>
 
-          <div style={{ marginTop: "0.25rem", marginBottom: "0.25rem" }}>
+          <div style={{ marginTop: "6px", maxWidth: "40rem" }}>
             <SignalBanner overview={data} />
           </div>
 
