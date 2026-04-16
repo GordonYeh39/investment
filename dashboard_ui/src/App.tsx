@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import {
-  fetchLatestSnapshot,
+  fetchSnapshot,
   fetchOverview,
   fetchRetirementOverview,
   upsertSnapshot,
@@ -69,9 +69,9 @@ export function App() {
     (async () => {
       try {
         setError(null);
-        const s = await fetchLatestSnapshot();
         const o = await fetchOverview(asof);
         const r = await fetchRetirementOverview(asof);
+        const s = await fetchSnapshot(o.asof_date);
         if (!cancelled) setData(o);
         if (!cancelled) setRet(r);
         if (!cancelled) setSnap(s);
@@ -98,9 +98,9 @@ export function App() {
     setSaving(true);
     try {
       await upsertSnapshot(body);
-      const s = await fetchLatestSnapshot();
       const o = await fetchOverview(asof);
       const r = await fetchRetirementOverview(asof);
+      const s = await fetchSnapshot(o.asof_date);
       setSnap(s);
       setData(o);
       setRet(r);
@@ -220,10 +220,16 @@ export function App() {
             <div className="horizons">
               <div className="hCard">
                 <div className="hLabel">1m</div>
-                <div className="hValue">{money(ret.horizons["1m"].actual)}</div>
-                <div className={statusClass(ret.horizons["1m"].status)}>{ret.horizons["1m"].status}</div>
+                {!snap?.exists ? <div className="hValue">—</div> : <div className="hValue">{money(ret.horizons["1m"].actual)}</div>}
+                {!snap?.exists ? <div className="status">Not available</div> : <div className={statusClass(ret.horizons["1m"].status)}>{ret.horizons["1m"].status}</div>}
                 <div className="muted">
-                  This month: {money(ret.horizons["1m"].actual)} / {money(ret.horizons["1m"].expected)}
+                  {!snap?.exists ? (
+                    <>No manual contribution snapshot for this date yet.</>
+                  ) : (
+                    <>
+                      This month: {money(ret.horizons["1m"].actual)} / {money(ret.horizons["1m"].expected)}
+                    </>
+                  )}
                   {ret.horizons["1m"].ytd_contribution != null ? (
                     <>
                       <br />
@@ -275,8 +281,7 @@ export function App() {
               </>
             ) : (
               <div className="muted">
-                No opportunity snapshot for this date. Run <span className="mono">inv retirement refresh</span> after{" "}
-                <span className="mono">inv db migrate</span>.
+                Not available for this date yet.
               </div>
             )}
           </div>

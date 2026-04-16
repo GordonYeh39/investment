@@ -32,7 +32,7 @@ from inv.retirement.calc import (
     solve_required_annual_return,
     solve_required_months_to_target,
 )
-from inv.dashboard.services.snapshot_service import get_latest_snapshot, upsert_snapshot_and_refresh
+from inv.dashboard.services.snapshot_service import get_latest_snapshot, get_snapshot_for_asof, upsert_snapshot_and_refresh
 from inv.dashboard.services.overview_service import get_overview
 from inv.dashboard.services.retirement_overview_service import get_retirement_overview
 from inv.util.timeutil import today_in_tz
@@ -92,6 +92,11 @@ def create_app() -> FastAPI:
     @app.get("/api/snapshot/latest")
     def latest_snapshot() -> dict[str, Any]:
         return get_latest_snapshot(db_path=db_path)
+
+    @app.get("/api/snapshot")
+    def snapshot(asof: Optional[str] = None) -> dict[str, Any]:
+        asof_d = date.fromisoformat(asof) if asof else today_in_tz(cfg.app.timezone)
+        return get_snapshot_for_asof(db_path=db_path, asof_date=asof_d.isoformat())
 
     @app.post("/api/snapshot")
     def upsert_snapshot(body: ManualSnapshotIn) -> dict[str, Any]:

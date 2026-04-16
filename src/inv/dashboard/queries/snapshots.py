@@ -20,6 +20,22 @@ def fetch_latest_manual_snapshot(con: sqlite3.Connection) -> Optional[Dict[str, 
     return dict(row)
 
 
+def fetch_manual_snapshot_for_asof(con: sqlite3.Connection, *, asof_date: str) -> Optional[Dict[str, Any]]:
+    row = con.execute(
+        """
+        -- `ibkr_total` is legacy/deprecated. IBKR equity comes only from ibkr_snapshot_daily.
+        SELECT asof_date, robinhood_total, managed_total, boa_cash, chase_cash,
+               monthly_contribution_actual, updated_at
+        FROM manual_snapshot_daily
+        WHERE asof_date = ?;
+        """,
+        (asof_date,),
+    ).fetchone()
+    if row is None:
+        return None
+    return dict(row)
+
+
 def upsert_manual_snapshot(
     con: sqlite3.Connection,
     *,

@@ -8,7 +8,7 @@ from inv.db.connect import connect
 from inv.dashboard.refresh import refresh_dashboard
 from inv.retirement.refresh import refresh_retirement
 
-from inv.dashboard.queries.snapshots import fetch_latest_manual_snapshot, upsert_manual_snapshot
+from inv.dashboard.queries.snapshots import fetch_latest_manual_snapshot, fetch_manual_snapshot_for_asof, upsert_manual_snapshot
 
 
 def get_latest_snapshot(*, db_path: Path) -> Dict[str, Any]:
@@ -17,6 +17,17 @@ def get_latest_snapshot(*, db_path: Path) -> Dict[str, Any]:
         row = fetch_latest_manual_snapshot(con)
         if row is None:
             return {"exists": False}
+        return {"exists": True, **row}
+    finally:
+        con.close()
+
+
+def get_snapshot_for_asof(*, db_path: Path, asof_date: str) -> Dict[str, Any]:
+    con = connect(db_path)
+    try:
+        row = fetch_manual_snapshot_for_asof(con, asof_date=asof_date)
+        if row is None:
+            return {"exists": False, "asof_date": asof_date}
         return {"exists": True, **row}
     finally:
         con.close()

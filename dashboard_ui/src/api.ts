@@ -117,6 +117,16 @@ export async function fetchLatestSnapshot(): Promise<ManualSnapshot> {
   return (await resp.json()) as ManualSnapshot;
 }
 
+export async function fetchSnapshot(asof?: string): Promise<ManualSnapshot> {
+  const url = asof ? `/api/snapshot?asof=${encodeURIComponent(asof)}` : "/api/snapshot";
+  const resp = await fetch(url);
+  if (!resp.ok) {
+    const text = await resp.text();
+    throw new Error(`snapshot fetch failed: ${resp.status} ${text}`);
+  }
+  return (await resp.json()) as ManualSnapshot;
+}
+
 export type ManualSnapshotIn = {
   asof_date: string;
   robinhood_total: number;
