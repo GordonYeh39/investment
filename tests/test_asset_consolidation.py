@@ -3,6 +3,7 @@ from __future__ import annotations
 from datetime import date
 from pathlib import Path
 
+from inv.dashboard.services.snapshot_service import is_ibkr_complete_for_date
 from inv.dashboard.totals import consolidated_total_assets, is_ibkr_complete
 from inv.db.connect import connect
 from inv.db.migrate import migrate
@@ -41,6 +42,7 @@ def test_ibkr_equity_from_snapshot_only_manual_ibkr_total_ignored(tmp_path: Path
 
         d = date.fromisoformat(asof)
         assert is_ibkr_complete(con, asof=d) is True
+        assert is_ibkr_complete_for_date(db_path=db_path, asof_date=d) is True
         totals = consolidated_total_assets(con, asof=d)
         assert totals["ibkr_total"] == 100.0
         assert totals["manual_total"] == 33.0
@@ -68,6 +70,7 @@ def test_no_ibkr_snapshot_rows_ibkr_zero_and_gap_flag(tmp_path: Path) -> None:
 
         d = date.fromisoformat(asof)
         assert is_ibkr_complete(con, asof=d) is False
+        assert is_ibkr_complete_for_date(db_path=db_path, asof_date=d) is False
         totals = consolidated_total_assets(con, asof=d)
         assert totals["ibkr_total"] == 0.0
         assert totals["manual_total"] == 0.0

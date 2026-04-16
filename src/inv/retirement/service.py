@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any, Dict, Mapping
 
 from inv.dashboard.settings import load_dashboard_settings
-from inv.dashboard.totals import assets_evaluation_complete, consolidated_liquid_cash
+from inv.dashboard.totals import consolidated_liquid_cash, is_ibkr_complete_from_totals
 from inv.retirement.calc import (
     coast_fire_age_years,
     future_value,
@@ -97,7 +97,7 @@ def retirement_eval_complete_from_inputs(inputs: Mapping[str, Any]) -> bool:
         return bool(inputs["eval_complete"])
     totals = inputs.get("totals")
     if isinstance(totals, dict):
-        return assets_evaluation_complete(totals)
+        return is_ibkr_complete_from_totals(totals)
     return True
 
 

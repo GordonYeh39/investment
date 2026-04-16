@@ -33,8 +33,9 @@ export function App() {
       try {
         setError(null);
         const o = await fetchOverview(asof);
-        const r = await fetchRetirementOverview(asof);
-        const s = await fetchSnapshot(o.asof_date);
+        const evalAsof = o.asof_date;
+        const r = await fetchRetirementOverview(evalAsof);
+        const s = await fetchSnapshot(evalAsof);
         if (!cancelled) setData(o);
         if (!cancelled) setRet(r);
         if (!cancelled) setSnap(s);
@@ -62,8 +63,9 @@ export function App() {
     try {
       await upsertSnapshot(body);
       const o = await fetchOverview(asof);
-      const r = await fetchRetirementOverview(asof);
-      const s = await fetchSnapshot(o.asof_date);
+      const evalAsof = o.asof_date;
+      const r = await fetchRetirementOverview(evalAsof);
+      const s = await fetchSnapshot(evalAsof);
       setSnap(s);
       setData(o);
       setRet(r);

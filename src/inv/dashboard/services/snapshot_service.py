@@ -6,9 +6,22 @@ from typing import Any, Dict
 
 from inv.db.connect import connect
 from inv.dashboard.refresh import refresh_dashboard
+from inv.dashboard.totals import is_ibkr_complete as _is_ibkr_complete_sql
 from inv.retirement.refresh import refresh_retirement
 
 from inv.dashboard.queries.snapshots import fetch_latest_manual_snapshot, fetch_manual_snapshot_for_asof, upsert_manual_snapshot
+
+
+def is_ibkr_complete_for_date(*, db_path: Path, asof_date: date) -> bool:
+    """
+    True when `ibkr_snapshot_daily` has at least one row for `asof_date`.
+    Delegates to `inv.dashboard.totals.is_ibkr_complete` (single SQL definition).
+    """
+    con = connect(db_path)
+    try:
+        return _is_ibkr_complete_sql(con, asof=asof_date)
+    finally:
+        con.close()
 
 
 def get_latest_snapshot(*, db_path: Path) -> Dict[str, Any]:

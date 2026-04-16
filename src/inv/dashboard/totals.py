@@ -45,8 +45,17 @@ def ibkr_snapshot_row_count(con: sqlite3.Connection, *, asof: date) -> int:
 
 
 def is_ibkr_complete(con: sqlite3.Connection, *, asof: date) -> bool:
-    """True iff at least one `ibkr_snapshot_daily` row exists for `asof` (authoritative IBKR completeness)."""
+    """
+    Canonical IBKR completeness for an as-of date: at least one `ibkr_snapshot_daily` row for `asof`.
+    All other checks should derive from this (via consolidation) or call `is_ibkr_complete_from_totals`
+    on the output of `consolidated_total_assets` for the same date.
+    """
     return ibkr_snapshot_row_count(con, asof=asof) > 0
+
+
+def is_ibkr_complete_from_totals(totals: Dict[str, Any]) -> bool:
+    """True when ``totals`` came from ``consolidated_total_assets`` with IBKR rows present for that date."""
+    return str(totals.get("ibkr_snapshot_status", "ok")) == "ok"
 
 
 def latest_ibkr_total_equity(con: sqlite3.Connection, *, asof: date) -> Tuple[float, Dict[str, float]]:
@@ -122,11 +131,6 @@ def consolidated_liquid_cash(con: sqlite3.Connection, *, asof: date) -> Dict[str
         "ibkr_cash": float(ibkr_cash_total),
         "ibkr_cash_breakdown": ibkr_cash_by_alias,
     }
-
-
-def assets_evaluation_complete(totals: Dict[str, Any]) -> bool:
-    """True only when consolidated totals were built with IBKR rows for that date (see `is_ibkr_complete`)."""
-    return str(totals.get("ibkr_snapshot_status", "ok")) == "ok"
 
 
 def consolidated_total_assets(con: sqlite3.Connection, *, asof: date) -> Dict[str, Any]:
