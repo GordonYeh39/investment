@@ -16,6 +16,7 @@ class GoalCard(BaseModel):
     status: str
     gap_amount: float
     required_monthly_contribution: Optional[float] = None
+    metrics_trusted: bool = True
 
 
 class CashflowSummary(BaseModel):
@@ -23,6 +24,7 @@ class CashflowSummary(BaseModel):
     inflows: float
     outflows: float
     net: float
+    has_ledger_activity: bool = False
 
 
 class ImportantEvent(BaseModel):
@@ -69,3 +71,5 @@ class OverviewResponse(BaseModel):
     portfolio: PortfolioSummary
     signal: SignalSummary
     opportunity: Optional[OpportunityReadiness] = None
+    assets_evaluation_complete: bool = True
+    assets_evaluation_message: str = ""

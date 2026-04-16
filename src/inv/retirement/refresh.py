@@ -4,6 +4,7 @@ import json
 import logging
 import sqlite3
 import traceback
+from dataclasses import replace
 from datetime import date, timedelta
 from pathlib import Path
 from typing import Any, Dict, Optional
@@ -61,6 +62,9 @@ def seed_example_retirement_plan(*, db_path: Path, asof: date) -> Dict[str, Any]
         plan_id = _ensure_default_plan(con, asof=asof)
         # If the plan start assets are 0, set them to current consolidated assets for a clean baseline.
         totals = consolidated_total_assets(con, asof=asof)
+        if str(totals.get("ibkr_snapshot_status")) != "ok":
+            con.commit()
+            return {"seeded": True, "plan_id": plan_id, "asof": asof.isoformat(), "plan_start_updated": False}
         current_assets = float(totals["total"])
         con.execute(
             """
@@ -73,7 +77,7 @@ def seed_example_retirement_plan(*, db_path: Path, asof: date) -> Dict[str, Any]
             (asof.isoformat(), current_assets, plan_id),
         )
         con.commit()
-        return {"seeded": True, "plan_id": plan_id, "asof": asof.isoformat()}
+        return {"seeded": True, "plan_id": plan_id, "asof": asof.isoformat(), "plan_start_updated": True}
     finally:
         con.close()
 
@@ -103,6 +107,7 @@ def _compute_eval(con: sqlite3.Connection, *, plan_id: int, asof: date) -> Retir
     target_age = int(row["target_retirement_age"])
 
     totals = consolidated_total_assets(con, asof=asof)
+    eval_complete = str(totals.get("ibkr_snapshot_status")) == "ok"
     current_assets = float(totals["total"])
 
     # Effective planned monthly contribution:
@@ -121,6 +126,76 @@ def _compute_eval(con: sqlite3.Connection, *, plan_id: int, asof: date) -> Retir
 
     tgt = target_net_worth(annual_spending_target=annual_spending, withdrawal_rate=withdrawal_rate)
     cur_age = age_years(dob=dob, asof=asof)
+    years_to_retirement = max(0.0, float(target_age) - cur_age)
+    months_to_retirement = int(round(years_to_retirement * 12.0))
+
+    # 1M behavior horizon (manual contribution only; valid even when IBKR equity is missing)
+    srow_1m = con.execute(
+        """
+        SELECT monthly_contribution_actual
+        FROM manual_snapshot_daily
+        WHERE asof_date = ?;
+        """,
+        (asof.isoformat(),),
+    ).fetchone()
+    actual_1m = float(srow_1m["monthly_contribution_actual"] or 0.0) if srow_1m is not None else 0.0
+    expected_1m = float(monthly_contribution)
+    ratio_1m = (actual_1m / expected_1m) if expected_1m > 0 else 1.0
+    if ratio_1m >= 1.2:
+        st_1m = "Ahead"
+    elif ratio_1m >= 0.9:
+        st_1m = "On Track"
+    elif ratio_1m >= 0.7:
+        st_1m = "Slightly Behind"
+    else:
+        st_1m = "Behind"
+    horizon_1m: Dict[str, Any] = {"expected": expected_1m, "actual": actual_1m, "status": st_1m}
+
+    if not eval_complete:
+        horizons_out: Dict[str, Any] = {
+            "1y": {"months": 12, "projected_value": None, "status": None},
+            "5y": {"months": 60, "projected_value": None, "status": None},
+            "10y": {"months": 120, "projected_value": None, "status": None},
+            "retirement": {"months": int(months_to_retirement), "projected_value": None, "status": None},
+            "1m": horizon_1m,
+        }
+        inputs_incomplete: Dict[str, Any] = {
+            "plan": {
+                "plan_id": plan_id,
+                "name": str(row["name"]),
+                "dob": str(row["dob"]),
+                "plan_start_date": str(row["plan_start_date"]),
+                "plan_start_assets": plan_start_assets,
+                "target_retirement_age": target_age,
+                "annual_spending_target": annual_spending,
+                "withdrawal_rate": withdrawal_rate,
+                "assumed_annual_return": assumed_annual_return,
+                "monthly_contribution_plan": monthly_contribution_plan,
+                "monthly_contribution_effective": monthly_contribution,
+                "monthly_contribution_actual": monthly_contribution_actual,
+                "age_years": cur_age,
+            },
+            "totals": totals,
+            "asof": asof.isoformat(),
+            "eval_complete": False,
+            "eval_incomplete_reason": "ibkr_snapshot_missing",
+        }
+        return RetirementEval(
+            target_net_worth=tgt,
+            current_assets=current_assets,
+            expected_assets_today=0.0,
+            track_ratio=1.0,
+            progress_pct=0.0,
+            delta_assets=0.0,
+            status="Incomplete data",
+            status_explanation=(
+                "Waiting for an IBKR snapshot for this date. Totals shown elsewhere may include non-IBKR balances only."
+            ),
+            required_monthly_contribution=0.0,
+            horizons=horizons_out,
+            inputs=inputs_incomplete,
+        )
+
     expected_today = expected_assets_today_from_anchor(
         plan_start_assets=plan_start_assets,
         plan_start_date=plan_start_date,
@@ -133,9 +208,6 @@ def _compute_eval(con: sqlite3.Connection, *, plan_id: int, asof: date) -> Retir
     delta_assets = float(current_assets - expected_today)
     status = classify_status(ratio=track_ratio, age=cur_age)
     expl = status_explanation(status=status, age=cur_age)
-
-    years_to_retirement = max(0.0, float(target_age) - cur_age)
-    months_to_retirement = int(round(years_to_retirement * 12.0))
 
     required = solve_required_monthly_contribution(
         current_assets=current_assets,
@@ -152,10 +224,9 @@ def _compute_eval(con: sqlite3.Connection, *, plan_id: int, asof: date) -> Retir
         months_to_retirement=months_to_retirement,
     )
 
-    # Multi-horizon tracking statuses vs plan path (excluding 1M behavior, handled below)
     months_since_start = months_between(plan_start_date, asof)
-    horizons_out: Dict[str, Any] = {}
-    for key in ("1y", "5y", "10y", "20y", "retirement"):
+    horizons_out = {}
+    for key in ("1y", "5y", "10y", "retirement"):
         h = base_horizons.get(key, {})
         projected = float(h.get("projected_value", 0.0))
         m = int(h.get("months", 0))
@@ -172,31 +243,7 @@ def _compute_eval(con: sqlite3.Connection, *, plan_id: int, asof: date) -> Retir
             "status": classify_status(ratio=ratio, age=cur_age),
         }
 
-    # 1M behavior horizon (cashflow-based, no returns)
-    # V1: manual snapshot is the source of truth for monthly contribution behavior.
-    # 1M behavior horizon uses manual snapshot actual, compared to expected planned contribution
-    srow = con.execute(
-        """
-        SELECT monthly_contribution_actual
-        FROM manual_snapshot_daily
-        WHERE asof_date = ?;
-        """,
-        (asof.isoformat(),),
-    ).fetchone()
-    actual_1m = float(srow["monthly_contribution_actual"] or 0.0) if srow is not None else 0.0
-    expected_1m = float(monthly_contribution)
-    ratio_1m = (actual_1m / expected_1m) if expected_1m > 0 else 1.0
-    # Behavior horizon shouldn't show Critical; keep it calm.
-    if ratio_1m >= 1.2:
-        st_1m = "Ahead"
-    elif ratio_1m >= 0.9:
-        st_1m = "On Track"
-    elif ratio_1m >= 0.7:
-        st_1m = "Slightly Behind"
-    else:
-        st_1m = "Behind"
-
-    horizons_out["1m"] = {"expected": expected_1m, "actual": actual_1m, "status": st_1m}
+    horizons_out["1m"] = horizon_1m
 
     inputs: Dict[str, Any] = {
         "plan": {
@@ -216,9 +263,9 @@ def _compute_eval(con: sqlite3.Connection, *, plan_id: int, asof: date) -> Retir
         },
         "totals": totals,
         "asof": asof.isoformat(),
+        "eval_complete": True,
     }
 
-    # Replace horizons payload with structured UI-ready object
     horizons = horizons_out
 
     return RetirementEval(
@@ -247,9 +294,17 @@ def refresh_retirement(*, root: Path, db_path: Path, asof: date, plan_name: str 
 
         ev = _compute_eval(con, plan_id=plan_id, asof=asof)
         ev, sanity_warnings = retirement_eval_sanity_check(ev)
-        opportunity_json = opportunity_json_for_eval(
-            con=con, root=root, asof=asof, current_assets=float(ev.current_assets)
-        )
+        inputs_out = dict(ev.inputs) if isinstance(ev.inputs, dict) else {}
+        inputs_out["status_explanation"] = ev.status_explanation
+        ev = replace(ev, inputs=inputs_out)
+        inp_eval = ev.inputs if isinstance(ev.inputs, dict) else {}
+        opportunity_json: str | None
+        if inp_eval.get("eval_complete") is False:
+            opportunity_json = None
+        else:
+            opportunity_json = opportunity_json_for_eval(
+                con=con, root=root, asof=asof, current_assets=float(ev.current_assets)
+            )
         con.execute(
             """
             INSERT INTO retirement_eval_daily(

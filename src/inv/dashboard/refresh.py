@@ -10,7 +10,7 @@ from typing import Any, Dict, Optional
 
 from inv.dashboard.goals import classify_status, expected_amount, required_monthly_contribution_if_behind
 from inv.dashboard.settings import default_thresholds, load_dashboard_settings
-from inv.dashboard.totals import consolidated_total_assets
+from inv.dashboard.totals import assets_evaluation_complete, consolidated_total_assets
 from inv.db.connect import connect
 
 logger = logging.getLogger(__name__)
@@ -85,6 +85,7 @@ def _materialize_goal_evals(con: sqlite3.Connection, *, root: Path, asof: date) 
 
     totals = consolidated_total_assets(con, asof=asof)
     actual_total = float(totals["total"])
+    trust_assets = assets_evaluation_complete(totals)
 
     goals = con.execute(
         """
@@ -107,19 +108,24 @@ def _materialize_goal_evals(con: sqlite3.Connection, *, root: Path, asof: date) 
             asof=asof,
             annual_assumed_return=float(annual_assumed_return) if annual_assumed_return is not None else None,
         )
-        status = classify_status(actual=actual_total, expected=exp, thresholds=thresholds)
-        gap = float(actual_total - exp)
-        progress_pct = float((actual_total / exp) * 100.0) if exp > 0 else 0.0
-
-        req = required_monthly_contribution_if_behind(
-            status=status,
-            actual=actual_total,
-            expected=exp,
-            target_amount=float(target_amount),
-            asof=asof,
-            target_date=g1,
-            annual_rate_for_pmt=pmt_rate,
-        )
+        if trust_assets:
+            status = classify_status(actual=actual_total, expected=exp, thresholds=thresholds)
+            gap = float(actual_total - exp)
+            progress_pct = float((actual_total / exp) * 100.0) if exp > 0 else 0.0
+            req = required_monthly_contribution_if_behind(
+                status=status,
+                actual=actual_total,
+                expected=exp,
+                target_amount=float(target_amount),
+                asof=asof,
+                target_date=g1,
+                annual_rate_for_pmt=pmt_rate,
+            )
+        else:
+            status = "Incomplete data"
+            gap = 0.0
+            progress_pct = 0.0
+            req = None
 
         inputs: Dict[str, Any] = {
             "goal": {
@@ -135,6 +141,7 @@ def _materialize_goal_evals(con: sqlite3.Connection, *, root: Path, asof: date) 
             "thresholds": thresholds,
             "pmt_annual_rate": pmt_rate,
             "totals": totals,
+            "metrics_trusted": trust_assets,
         }
 
         con.execute(

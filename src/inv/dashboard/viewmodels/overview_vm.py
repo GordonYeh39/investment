@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import json
-from typing import Any, List, Optional
+from typing import Any, List
 
 from inv.dashboard.schemas import (
     CashflowSummary,
@@ -13,6 +13,8 @@ from inv.dashboard.schemas import (
     SignalSummary,
 )
 from inv.dashboard.settings import load_dashboard_settings
+from inv.dashboard.signal_ui import map_signal_engine_to_ui_copy
+from inv.dashboard.totals import assets_evaluation_complete
 from inv.retirement.service import opportunity_guidance_for_ui
 
 
@@ -29,6 +31,17 @@ def build_overview_response(
     signal_row,
     opportunity_json: str | None = None,
 ) -> OverviewResponse:
+    ui_defaults = load_dashboard_settings(root).get("ui_copy", {})
+    trust = assets_evaluation_complete(totals)
+    ae_message = ""
+    if not trust:
+        ae_message = str(
+            ui_defaults.get(
+                "assets_partial_detail",
+                "Partial data: non-IBKR balances only. Goals and headline totals may be incomplete until an IBKR snapshot exists for this date.",
+            )
+        )
+
     goal_cards: List[GoalCard] = []
     for r in goal_rows:
         goal_cards.append(
@@ -45,6 +58,7 @@ def build_overview_response(
                 required_monthly_contribution=float(r["required_monthly_contribution"])
                 if r["required_monthly_contribution"] is not None
                 else None,
+                metrics_trusted=trust,
             )
         )
 
@@ -64,7 +78,6 @@ def build_overview_response(
             )
         )
 
-    ui_defaults = load_dashboard_settings(root).get("ui_copy", {})
     ibkr_status = str(totals.get("ibkr_snapshot_status", "ok"))
     ibkr_msg = ""
     if ibkr_status == "missing_for_asof":
@@ -109,21 +122,11 @@ def build_overview_response(
             triggered = {}
         engine_state = str(signal_row["state"])
         score = int(signal_row["score"] or 0)
-
-        # Preserve current UI mapping (calm defaults if unknown)
-        if engine_state == "Aggressive accumulation":
-            ui_title = "Strong accumulation opportunity"
-            ui_sub = "Consider accelerating contributions if your plan allows."
-        elif engine_state == "Gradual accumulation":
-            ui_title = "Gradual accumulation opportunity"
-            ui_sub = "Environment supports gradual accumulation."
-        elif engine_state == "Slow down / risk control":
-            ui_title = "Risk elevated"
-            ui_sub = "Consider slowing down contributions temporarily."
-        else:
-            ui_title = default_title
-            ui_sub = default_sub
-
+        ui_title, ui_sub = map_signal_engine_to_ui_copy(
+            engine_state=engine_state,
+            default_title=default_title,
+            default_subtitle=default_sub,
+        )
         signal = SignalSummary(
             asof_date=str(signal_row["asof_date"]),
             ui_title=ui_title,
@@ -134,7 +137,7 @@ def build_overview_response(
         )
 
     opportunity: OpportunityReadiness | None = None
-    if opportunity_json:
+    if trust and opportunity_json:
         try:
             opp_raw = json.loads(str(opportunity_json))
             readiness = str(opp_raw["readiness"])
@@ -147,13 +150,23 @@ def build_overview_response(
         except Exception:
             opportunity = None
 
+    net = inflows + outflows
+    has_ledger = abs(float(inflows)) + abs(float(outflows)) > 1e-9
+
     return OverviewResponse(
         asof_date=asof_date,
         goals=goal_cards,
-        cashflow=CashflowSummary(window_days=cashflow_window_days, inflows=inflows, outflows=outflows, net=inflows + outflows),
+        cashflow=CashflowSummary(
+            window_days=cashflow_window_days,
+            inflows=inflows,
+            outflows=outflows,
+            net=net,
+            has_ledger_activity=has_ledger,
+        ),
         important=events,
         portfolio=portfolio,
         signal=signal,
         opportunity=opportunity,
+        assets_evaluation_complete=trust,
+        assets_evaluation_message=ae_message,
     )
-

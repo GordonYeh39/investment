@@ -3,35 +3,17 @@ from __future__ import annotations
 import json
 import os
 import sqlite3
-from datetime import date, timedelta
-from typing import Any, Dict, List, Optional, Tuple
+from datetime import date
+from typing import Any, Dict, Optional
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from inv.config import load_configs
-from inv.dashboard.schemas import (
-    CashflowSummary,
-    GoalCard,
-    ImportantEvent,
-    OverviewResponse,
-    PortfolioSummary,
-    SignalSummary,
-)
-from inv.dashboard.settings import load_dashboard_settings
-from inv.dashboard.totals import consolidated_total_assets
+from inv.dashboard.schemas import OverviewResponse
 from inv.db.connect import connect
 from inv.paths import resolve_project_root
-from inv.dashboard.refresh import refresh_dashboard
-from inv.retirement.refresh import refresh_retirement
-from inv.retirement.calc import (
-    coast_fire_age_years,
-    future_value,
-    months_between,
-    solve_required_annual_return,
-    solve_required_months_to_target,
-)
 from inv.dashboard.services.snapshot_service import get_latest_snapshot, get_snapshot_for_asof, upsert_snapshot_and_refresh
 from inv.dashboard.services.overview_service import get_overview
 from inv.dashboard.services.retirement_overview_service import get_retirement_overview
@@ -201,32 +183,3 @@ def create_app() -> FastAPI:
             con.close()
 
     return app
-
-
-def _map_signal_ui(*, engine_state: str, score: int, defaults: Tuple[str, str]) -> Tuple[str, str]:
-    default_title, default_sub = defaults
-    s = engine_state
-    if score == 0 and s in {"Neutral (normal DCA)", "Unknown"}:
-        return default_title, default_sub
-    if s == "Aggressive accumulation":
-        return "Strong accumulation opportunity", "Consider increasing periodic contributions modestly (rules-based)."
-    if s == "Gradual accumulation":
-        return "Gradual accumulation opportunity", "Favorable backdrop; keep investing steadily (avoid overreacting)."
-    if s == "Slow down / risk control":
-        return "Slow down / elevated risk", "Reduce aggressiveness; prioritize stability (rules-based)."
-    return "Market context", s
-
-
-def _retirement_status_explanation(*, status: str, age: float) -> str:
-    a = float(age)
-    if status == "Ahead":
-        return "You are ahead. Keep your routine and avoid overreacting to markets."
-    if status == "On Track":
-        if a < 35:
-            return "You are building your base. At your age, this is within normal range."
-        return "You are on track. Consistency matters more than short-term returns."
-    if status == "Slightly Behind":
-        return "Slightly behind. Small monthly increases can make a big long-term difference."
-    if status == "Behind":
-        return "Behind. Consider increasing contributions or adjusting the retirement age."
-    return "Critical. Focus on savings rate and steady contributions first."

@@ -9,12 +9,19 @@ export type GoalCard = {
   status: string;
   gap_amount: number;
   required_monthly_contribution?: number | null;
+  metrics_trusted?: boolean;
 };
 
 export type Overview = {
   asof_date: string;
   goals: GoalCard[];
-  cashflow: { window_days: number; inflows: number; outflows: number; net: number };
+  cashflow: {
+    window_days: number;
+    inflows: number;
+    outflows: number;
+    net: number;
+    has_ledger_activity?: boolean;
+  };
   important: Array<{ asof_date: string; kind: string; severity: string; title: string; details: Record<string, unknown> }>;
   portfolio: {
     asof_date: string;
@@ -41,6 +48,8 @@ export type Overview = {
     readiness: string;
     guidance: string;
   } | null;
+  assets_evaluation_complete?: boolean;
+  assets_evaluation_message?: string;
 };
 
 export async function fetchOverview(asof?: string): Promise<Overview> {
@@ -53,14 +62,24 @@ export async function fetchOverview(asof?: string): Promise<Overview> {
   return (await resp.json()) as Overview;
 }
 
+export type TrajectoryHorizon = {
+  projected_value: number | null;
+  status: string | null;
+  months?: number;
+  expected_value?: number;
+  gap_pct?: number | null;
+};
+
 export type RetirementOverview = {
   asof_date: string;
+  eval_complete?: boolean;
+  eval_incomplete_reason?: string | null;
   target_net_worth: number;
   current_assets: number;
-  progress_pct: number; // 0..1
+  progress_pct: number | null;
   status: string;
   status_explanation: string;
-  required_monthly_contribution: number;
+  required_monthly_contribution: number | null;
   monthly_contribution: number;
   horizons: {
     "1m": {
@@ -70,22 +89,29 @@ export type RetirementOverview = {
       ytd_contribution?: number;
       consistency?: { months_on_target: number; months_total: number; score: number };
     };
-    "1y": { projected_value: number; status: string; expected_value?: number; gap_pct?: number };
-    "5y": { projected_value: number; status: string; expected_value?: number; gap_pct?: number };
-    "10y": { projected_value: number; status: string; expected_value?: number; gap_pct?: number };
-    "20y": { projected_value: number; status: string; expected_value?: number; gap_pct?: number };
-    "retirement": { projected_value: number; status: string; expected_value?: number; gap_pct?: number };
+    "1y": TrajectoryHorizon;
+    "5y": TrajectoryHorizon;
+    "10y": TrajectoryHorizon;
+    retirement: TrajectoryHorizon;
   };
   horizons_trend: { direction: string; gaps: Record<string, number> };
   action_layer: {
     primary: string;
-    increase_contribution: { current_monthly: number; required_monthly: number; required_increase: number };
+    increase_contribution: {
+      current_monthly: number;
+      required_monthly: number;
+      required_increase: number;
+    } | null;
     adjust_retirement_age:
       | null
       | { months_needed: number; years_needed: number; new_retirement_age: number; delta_years: number };
   };
-  growth_velocity: { current_cagr: number | null; required_annual_return: number | null; assumed_annual_return: number };
-  scenario_analysis: { months_to_retirement: number; rows: Array<{ annual_return: number; projected_value: number; pct_of_target: number }> };
+  growth_velocity: {
+    current_cagr: number | null;
+    required_annual_return: number | null;
+    assumed_annual_return: number;
+  } | null;
+  scenario_analysis: { months_to_retirement: number; rows: Array<{ annual_return: number; projected_value: number; pct_of_target: number }> } | null;
   coast_fire_age: number | null;
   cashflow_summary: { window_days: number; inflows: number; outflows: number; net: number };
 };

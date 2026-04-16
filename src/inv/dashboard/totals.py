@@ -119,6 +119,11 @@ def consolidated_liquid_cash(con: sqlite3.Connection, *, asof: date) -> Dict[str
     }
 
 
+def assets_evaluation_complete(totals: Dict[str, Any]) -> bool:
+    """True only when IBKR equity for `asof` is present (full portfolio value is defined)."""
+    return str(totals.get("ibkr_snapshot_status", "ok")) == "ok"
+
+
 def consolidated_total_assets(con: sqlite3.Connection, *, asof: date) -> Dict[str, Any]:
     """
     Source-of-truth (V1):

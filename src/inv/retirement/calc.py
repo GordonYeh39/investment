@@ -235,6 +235,8 @@ def status_explanation(*, status: str, age: float) -> str:
     """
     Simple deterministic explanation templates (no AI).
     """
+    if status == "Incomplete data":
+        return "Waiting for an IBKR snapshot for this date before retirement progress can be shown."
     a = float(age)
     if status == "Ahead":
         return "You are ahead. Keep your routine and avoid overreacting to markets."
@@ -277,7 +279,6 @@ def horizons_payload(
     out.update([one("1y", 12)])
     out.update([one("5y", 60)])
     out.update([one("10y", 120)])
-    out.update([one("20y", 240)])
     out.update([one("retirement", int(months_to_retirement))])
     return out
 
@@ -313,6 +314,39 @@ def retirement_eval_sanity_check(ev: RetirementEval) -> Tuple[RetirementEval, Li
     - Records warnings under inputs['sanity']['warnings'] for audit; logs structured warnings in English.
     """
     warnings: List[str] = []
+    inp0 = ev.inputs if isinstance(ev.inputs, dict) else {}
+    if inp0.get("eval_complete") is False:
+        cur = _finite_or_warn(ev.current_assets, name="current_assets", warnings=warnings, fallback=0.0)
+        req = _finite_or_warn(
+            ev.required_monthly_contribution,
+            name="required_monthly_contribution",
+            warnings=warnings,
+            fallback=0.0,
+        )
+        if req < 0.0:
+            warnings.append("required_monthly_contribution_clamped_to_zero")
+            req = 0.0
+        tr = _finite_or_warn(ev.track_ratio, name="track_ratio", warnings=warnings, fallback=1.0)
+        pp = _finite_or_warn(ev.progress_pct, name="progress_pct", warnings=warnings, fallback=0.0)
+        new_inputs = dict(inp0)
+        if warnings:
+            san = dict(new_inputs.get("sanity", {})) if isinstance(new_inputs.get("sanity"), dict) else {}
+            san["warnings"] = list(dict.fromkeys(warnings))
+            new_inputs["sanity"] = san
+            logger.warning(
+                "retirement eval sanity warnings (incomplete eval)",
+                extra={"structured": {"warnings": san["warnings"]}},
+            )
+        adjusted = replace(
+            ev,
+            current_assets=cur,
+            track_ratio=tr,
+            progress_pct=pp,
+            required_monthly_contribution=req,
+            inputs=new_inputs,
+        )
+        return adjusted, warnings
+
     cur = _finite_or_warn(ev.current_assets, name="current_assets", warnings=warnings, fallback=0.0)
     req = _finite_or_warn(
         ev.required_monthly_contribution,
@@ -330,7 +364,7 @@ def retirement_eval_sanity_check(ev: RetirementEval) -> Tuple[RetirementEval, Li
         warnings.append("progress_pct_unusually_high")
 
     h = ev.horizons
-    bucket_keys = ("1y", "5y", "10y", "20y", "retirement")
+    bucket_keys = ("1y", "5y", "10y", "retirement")
     series: List[Tuple[int, float]] = []
     for k in bucket_keys:
         if k not in h:

@@ -85,6 +85,12 @@ def test_refresh_retirement_writes_opportunity_json(tmp_path: Path) -> None:
             """,
             (asof,),
         )
+        con.execute("INSERT INTO ibkr_account(account_alias, base_currency) VALUES ('MAIN','USD');")
+        ibkr_id = con.execute("SELECT ibkr_account_id FROM ibkr_account WHERE account_alias='MAIN';").fetchone()["ibkr_account_id"]
+        con.execute(
+            "INSERT INTO ibkr_snapshot_daily(ibkr_account_id, asof_date, total_equity, cash, raw_json) VALUES (?, ?, ?, ?, ?);",
+            (ibkr_id, asof, 100_000.0, 5_000.0, "{}"),
+        )
         con.commit()
     finally:
         con.close()
