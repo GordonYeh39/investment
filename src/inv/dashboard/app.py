@@ -35,6 +35,7 @@ from inv.retirement.calc import (
 from inv.dashboard.services.snapshot_service import get_latest_snapshot, upsert_snapshot_and_refresh
 from inv.dashboard.services.overview_service import get_overview
 from inv.dashboard.services.retirement_overview_service import get_retirement_overview
+from inv.util.timeutil import today_in_tz
 
 
 class ManualBalanceIn(BaseModel):
@@ -108,12 +109,12 @@ def create_app() -> FastAPI:
 
     @app.get("/api/overview", response_model=OverviewResponse)
     def overview(asof: Optional[str] = None) -> OverviewResponse:
-        asof_d = date.fromisoformat(asof) if asof else date.today()
+        asof_d = date.fromisoformat(asof) if asof else today_in_tz(cfg.app.timezone)
         return get_overview(root=root, db_path=db_path, asof=asof_d)  # type: ignore[return-value]
 
     @app.get("/api/retirement/overview")
     def retirement_overview(asof: Optional[str] = None, plan_name: str = "Primary") -> dict[str, Any]:
-        asof_d = date.fromisoformat(asof) if asof else date.today()
+        asof_d = date.fromisoformat(asof) if asof else today_in_tz(cfg.app.timezone)
         return get_retirement_overview(db_path=db_path, asof=asof_d, plan_name=plan_name)
 
     @app.post("/api/manual-balances")
