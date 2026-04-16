@@ -154,57 +154,6 @@ export function App() {
       </header>
 
       <section className="section">
-        <div className="sectionTitle">Update snapshot (30 seconds)</div>
-        <div className="card">
-          <form className="form" onSubmit={submitSnapshot}>
-            <div className="formGrid">
-              <label>
-                <div className="k">As-of date</div>
-                <input name="asof_date" type="date" defaultValue={snap?.asof_date ?? data.asof_date} required />
-              </label>
-              <label>
-                <div className="k">Robinhood total</div>
-                <input name="robinhood_total" type="number" inputMode="decimal" defaultValue={snap?.robinhood_total ?? 0} />
-              </label>
-              <label>
-                <div className="k">Managed total</div>
-                <input name="managed_total" type="number" inputMode="decimal" defaultValue={snap?.managed_total ?? 0} />
-              </label>
-              <label>
-                <div className="k">BoA cash</div>
-                <input name="boa_cash" type="number" inputMode="decimal" defaultValue={snap?.boa_cash ?? 0} />
-              </label>
-              <label>
-                <div className="k">Chase cash</div>
-                <input name="chase_cash" type="number" inputMode="decimal" defaultValue={snap?.chase_cash ?? 0} />
-              </label>
-              <label>
-                <div className="k">This month contribution (actual)</div>
-                <input
-                  name="monthly_contribution_actual"
-                  type="number"
-                  inputMode="decimal"
-                  defaultValue={snap?.monthly_contribution_actual ?? 0}
-                />
-              </label>
-            </div>
-            <div className="formRow">
-              <button className="btn" type="submit" disabled={saving}>
-                {saving ? "Saving…" : "Save & refresh"}
-              </button>
-              <div className="muted">
-                Last updated: <span className="mono">{snap?.updated_at ?? "—"}</span>
-              </div>
-            </div>
-            <div className="muted footnote" style={{ marginTop: "0.75rem" }}>
-              IBKR portfolio value is not edited here. Use ingestion or{" "}
-              <span className="mono">POST /api/ibkr/snapshot</span>, then refresh.
-            </div>
-          </form>
-        </div>
-      </section>
-
-      <section className="section">
         <div className="sectionTitle">Retirement</div>
         <div className="card retirement">
           <div className="retTitle">Retirement progress</div>
@@ -267,6 +216,50 @@ export function App() {
           </div>
 
           <div className="retGuidance">
+            <div className="guidanceTitle">This month (behavior)</div>
+            <div className="horizons">
+              <div className="hCard">
+                <div className="hLabel">1m</div>
+                <div className="hValue">{money(ret.horizons["1m"].actual)}</div>
+                <div className={statusClass(ret.horizons["1m"].status)}>{ret.horizons["1m"].status}</div>
+                <div className="muted">
+                  This month: {money(ret.horizons["1m"].actual)} / {money(ret.horizons["1m"].expected)}
+                  {ret.horizons["1m"].ytd_contribution != null ? (
+                    <>
+                      <br />
+                      YTD: {money(ret.horizons["1m"].ytd_contribution)}
+                    </>
+                  ) : null}
+                  {ret.horizons["1m"].consistency ? (
+                    <>
+                      <br />
+                      Consistency: {ret.horizons["1m"].consistency.months_on_target}/{ret.horizons["1m"].consistency.months_total} (
+                      {pct(ret.horizons["1m"].consistency.score)})
+                    </>
+                  ) : null}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="retGuidance">
+            <div className="guidanceTitle">Trajectory</div>
+            <div className="horizons">
+              {(["1y", "5y", "10y", "retirement"] as const).map((k) => (
+                <div key={k} className="hCard">
+                  <div className="hLabel">{k}</div>
+                  <div className="hValue">{money(ret.horizons[k].projected_value)}</div>
+                  <div className={statusClass(ret.horizons[k].status)}>{ret.horizons[k].status}</div>
+                  <div className="muted">Gap vs plan: {ret.horizons[k].gap_pct == null ? "—" : pctSigned(ret.horizons[k].gap_pct)}</div>
+                </div>
+              ))}
+            </div>
+            <div className="muted">
+              Horizon trend: <span className="mono">{ret.horizons_trend.direction}</span>
+            </div>
+          </div>
+
+          <div className="retGuidance">
             <div className="guidanceTitle">Opportunity readiness</div>
             {data.opportunity ? (
               <>
@@ -286,46 +279,6 @@ export function App() {
                 <span className="mono">inv db migrate</span>.
               </div>
             )}
-          </div>
-
-          <div className="horizons">
-            {(["1m", "1y", "5y", "10y", "20y", "retirement"] as const).map((k) => (
-              <div key={k} className="hCard">
-                <div className="hLabel">{k}</div>
-                {k === "1m" ? (
-                  <div className="hValue">{money(ret.horizons["1m"].actual)}</div>
-                ) : (
-                  <div className="hValue">{money(ret.horizons[k].projected_value)}</div>
-                )}
-                <div className={statusClass(k === "1m" ? ret.horizons["1m"].status : ret.horizons[k].status)}>
-                  {k === "1m" ? ret.horizons["1m"].status : ret.horizons[k].status}
-                </div>
-                {k === "1m" ? (
-                  <div className="muted">
-                    This month: {money(ret.horizons["1m"].actual)} / {money(ret.horizons["1m"].expected)}
-                    {ret.horizons["1m"].ytd_contribution != null ? (
-                      <>
-                        <br />
-                        YTD: {money(ret.horizons["1m"].ytd_contribution)}
-                      </>
-                    ) : null}
-                    {ret.horizons["1m"].consistency ? (
-                      <>
-                        <br />
-                        Consistency: {ret.horizons["1m"].consistency.months_on_target}/{ret.horizons["1m"].consistency.months_total} (
-                        {pct(ret.horizons["1m"].consistency.score)})
-                      </>
-                    ) : null}
-                  </div>
-                ) : (
-                  <div className="muted">Gap vs plan: {ret.horizons[k].gap_pct == null ? "—" : pctSigned(ret.horizons[k].gap_pct)}</div>
-                )}
-              </div>
-            ))}
-          </div>
-
-          <div className="muted">
-            Horizon trend: <span className="mono">{ret.horizons_trend.direction}</span>
           </div>
 
           <div className="retGuidance">
@@ -355,7 +308,7 @@ export function App() {
       </section>
 
       <section className="section">
-        <div className="sectionTitle">Cash flow (last {data.cashflow.window_days} days)</div>
+        <div className="sectionTitle">Cash flow (optional)</div>
         <div className="card">
           <div className="kv">
             <div className="k">Inflows</div>
@@ -370,36 +323,55 @@ export function App() {
       </section>
 
       <section className="section">
-        <div className="sectionTitle">Important information</div>
+        <div className="sectionTitle">Snapshot editor (optional)</div>
         <div className="card">
-          {data.important.length === 0 ? (
-            <div className="muted">No major items for this date.</div>
-          ) : (
-            <ul className="list">
-              {data.important.map((e, idx) => (
-                <li key={idx} className={e.severity === "major" ? "major" : ""}>
-                  <div className="liTitle">{e.title}</div>
-                  <div className="footnote mono">
-                    {e.severity} · {e.kind}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="sectionTitle">Portfolio summary</div>
-        <div className="card">
-          <div className="kv">
-            <div className="k">Total assets</div>
-            <div className="v">{money(data.portfolio.total_assets)}</div>
-            <div className="k">IBKR</div>
-            <div className="v">{money(data.portfolio.ibkr_total)}</div>
-            <div className="k">Manual accounts</div>
-            <div className="v">{money(data.portfolio.manual_total)}</div>
-          </div>
+          <details>
+            <summary className="muted">Update non-IBKR balances + monthly contribution</summary>
+            <form className="form" onSubmit={submitSnapshot} style={{ marginTop: "1rem" }}>
+              <div className="formGrid">
+                <label>
+                  <div className="k">As-of date</div>
+                  <input name="asof_date" type="date" defaultValue={snap?.asof_date ?? data.asof_date} required />
+                </label>
+                <label>
+                  <div className="k">Robinhood total</div>
+                  <input name="robinhood_total" type="number" inputMode="decimal" defaultValue={snap?.robinhood_total ?? 0} />
+                </label>
+                <label>
+                  <div className="k">Managed total</div>
+                  <input name="managed_total" type="number" inputMode="decimal" defaultValue={snap?.managed_total ?? 0} />
+                </label>
+                <label>
+                  <div className="k">BoA cash</div>
+                  <input name="boa_cash" type="number" inputMode="decimal" defaultValue={snap?.boa_cash ?? 0} />
+                </label>
+                <label>
+                  <div className="k">Chase cash</div>
+                  <input name="chase_cash" type="number" inputMode="decimal" defaultValue={snap?.chase_cash ?? 0} />
+                </label>
+                <label>
+                  <div className="k">This month contribution (actual)</div>
+                  <input
+                    name="monthly_contribution_actual"
+                    type="number"
+                    inputMode="decimal"
+                    defaultValue={snap?.monthly_contribution_actual ?? 0}
+                  />
+                </label>
+              </div>
+              <div className="formRow">
+                <button className="btn" type="submit" disabled={saving}>
+                  {saving ? "Saving…" : "Save & refresh"}
+                </button>
+                <div className="muted">
+                  Last updated: <span className="mono">{snap?.updated_at ?? "—"}</span>
+                </div>
+              </div>
+              <div className="muted footnote" style={{ marginTop: "0.75rem" }}>
+                IBKR portfolio value is not edited here. Use ingestion or <span className="mono">POST /api/ibkr/snapshot</span>, then refresh.
+              </div>
+            </form>
+          </details>
         </div>
       </section>
     </div>
