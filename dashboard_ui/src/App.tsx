@@ -101,18 +101,22 @@ export function App() {
       (data.evaluation_state === undefined && data.assets_evaluation_complete !== false)) &&
     data.goals.every((g) => g.metrics_trusted !== false);
 
-  const integrityMsg =
-    data.evaluation_state === "PARTIAL_NO_IBKR"
-      ? "⚠️ Partial data (IBKR missing). Retirement progress unavailable."
-      : null;
+  const retirementBlocked =
+    data.evaluation_state === "PARTIAL_NO_IBKR" ||
+    data.retirement?.available === false ||
+    ret.available === false;
 
   return (
     <div className="page">
       <HeaderSection overview={data} />
 
-      {integrityMsg ? (
+      {retirementBlocked ? (
         <div className="integrityBanner footnote" style={{ marginBottom: "0.5rem" }}>
-          {integrityMsg}
+          <div>⚠️ Partial data (IBKR missing)</div>
+          <div>Retirement progress unavailable</div>
+          <div className="muted" style={{ marginTop: "0.25rem" }}>
+            Waiting for IBKR snapshot for this date.
+          </div>
         </div>
       ) : null}
 

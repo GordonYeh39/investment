@@ -6,8 +6,8 @@ from datetime import date, timedelta
 from pathlib import Path
 from typing import Any, Dict
 
-from inv.dashboard.evaluation_state import EVALUATION_FULL, evaluation_context
-from inv.dashboard.totals import consolidated_total_assets
+from inv.dashboard.evaluation_state import evaluation_context
+from inv.dashboard.totals import consolidated_total_assets, is_ibkr_complete
 from inv.db.connect import connect
 from inv.dashboard.queries.retirement import fetch_cashflow_sums, fetch_retirement_eval_daily
 from inv.dashboard.viewmodels.retirement_vm import build_retirement_overview
@@ -27,18 +27,18 @@ def get_retirement_overview(
 
     con: sqlite3.Connection = connect(db_path)
     try:
-        totals = consolidated_total_assets(con, asof=asof)
-        ctx = evaluation_context(totals=totals, asof=asof)
-
-        if ctx["evaluation_state"] != EVALUATION_FULL:
+        if not is_ibkr_complete(con, asof=asof):
             return {
                 "available": False,
                 "reason": "missing_ibkr",
                 "flag": "partial_data",
-                "evaluation_state": ctx["evaluation_state"],
-                "data_freshness": dict(ctx["data_freshness"]),
+                "evaluation_state": "PARTIAL_NO_IBKR",
+                "data_freshness": {"has_ibkr": False, "ibkr_date": None},
                 "status_explanation": "Retirement progress unavailable: add an IBKR snapshot for this date.",
             }
+
+        totals = consolidated_total_assets(con, asof=asof)
+        ctx = evaluation_context(totals=totals, asof=asof)
 
         row = fetch_retirement_eval_daily(con, plan_name=plan_name, asof=asof)
         if row is None:

@@ -3,6 +3,8 @@ from __future__ import annotations
 from datetime import date
 from typing import Any, Dict, Literal, TypedDict
 
+from inv.dashboard.totals import assets_evaluation_complete
+
 EvaluationState = Literal["FULL", "PARTIAL_NO_IBKR"]
 
 EVALUATION_FULL: EvaluationState = "FULL"
@@ -26,7 +28,7 @@ def evaluation_context(*, totals: Dict[str, Any], asof: date) -> EvaluationConte
     - FULL: at least one `ibkr_snapshot_daily` row for `asof` (see totals.ibkr_snapshot_status == "ok").
     - PARTIAL_NO_IBKR: otherwise. Never substitutes manual ibkr_total.
     """
-    has_ibkr = str(totals.get("ibkr_snapshot_status")) == "ok"
+    has_ibkr = assets_evaluation_complete(totals)
     ibkr_date: str | None = asof.isoformat() if has_ibkr else None
     state: EvaluationState = EVALUATION_FULL if has_ibkr else EVALUATION_PARTIAL_NO_IBKR
     return {

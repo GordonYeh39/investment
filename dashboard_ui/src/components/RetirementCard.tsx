@@ -22,8 +22,8 @@ export function RetirementCard({ overview, ret, snap }: Props) {
     (overview.assets_evaluation_complete !== false ? "FULL" : "PARTIAL_NO_IBKR");
   const retirementOk =
     es === "FULL" &&
-    ret.available !== false &&
-    (ret.available === true || (ret.available === undefined && ret.eval_complete !== false));
+    ret.available === true &&
+    (ret.eval_complete === undefined || ret.eval_complete !== false);
 
   const gv = ret.growth_velocity;
   const showGrowth =
@@ -45,7 +45,7 @@ export function RetirementCard({ overview, ret, snap }: Props) {
             <div className="muted productQuiet">Retirement progress unavailable</div>
             <div className="muted retExplain" style={{ marginTop: "0.5rem" }}>
               {ret.status_explanation ??
-                "Partial data: IBKR snapshot is missing or evaluation is not ready for this date."}
+                "Waiting for IBKR snapshot for this date (or run a retirement refresh after ingest)."}
             </div>
             <div className="footnote" style={{ marginTop: "0.75rem" }}>Evaluated as of {asofLabel}.</div>
           </div>
@@ -56,7 +56,9 @@ export function RetirementCard({ overview, ret, snap }: Props) {
                 {compactMoney(ret.current_assets!)} / {compactMoney(ret.target_net_worth!)}
               </div>
               <div className="retPct">
-                {ret.progress_pct != null ? `${(ret.progress_pct * 100).toFixed(1)}%` : "—"}
+                {ret.progress_pct != null && Number.isFinite(ret.progress_pct)
+                  ? `${(ret.progress_pct * 100).toFixed(1)}%`
+                  : "Not available"}
               </div>
             </div>
 
@@ -184,7 +186,14 @@ export function RetirementCard({ overview, ret, snap }: Props) {
                       <div className={statusClass(h.status)}>{h.status}</div>
                     )}
                     <div className="muted">
-                      Gap vs plan: {gap == null || !Number.isFinite(gap) ? "—" : pctSigned(gap)}
+                      Gap vs plan:{" "}
+                      {pv == null || !Number.isFinite(pv)
+                        ? "Not available"
+                        : gap == null || !Number.isFinite(gap)
+                          ? "—"
+                          : Math.abs(pv) < 1e-9 && gap <= -0.5
+                            ? "Waiting for IBKR snapshot"
+                            : pctSigned(gap)}
                     </div>
                   </div>
                 );

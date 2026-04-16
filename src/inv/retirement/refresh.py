@@ -11,7 +11,7 @@ from typing import Any, Dict, Optional
 
 from inv.config import load_configs
 from inv.dashboard.evaluation_state import EVALUATION_FULL, evaluation_context, retirement_metrics_allowed
-from inv.dashboard.totals import consolidated_total_assets
+from inv.dashboard.totals import consolidated_total_assets, is_ibkr_complete
 from inv.db.connect import connect
 from inv.retirement.calc import (
     RetirementEval,
@@ -63,10 +63,10 @@ def seed_example_retirement_plan(*, db_path: Path, asof: date) -> Dict[str, Any]
     try:
         plan_id = _ensure_default_plan(con, asof=asof)
         # If the plan start assets are 0, set them to current consolidated assets for a clean baseline.
-        totals = consolidated_total_assets(con, asof=asof)
-        if str(totals.get("ibkr_snapshot_status")) != "ok":
+        if not is_ibkr_complete(con, asof=asof):
             con.commit()
             return {"seeded": True, "plan_id": plan_id, "asof": asof.isoformat(), "plan_start_updated": False}
+        totals = consolidated_total_assets(con, asof=asof)
         current_assets = float(totals["total"])
         con.execute(
             """
