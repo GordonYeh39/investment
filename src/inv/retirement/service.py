@@ -53,6 +53,23 @@ def build_opportunity_payload(
     }
 
 
+def strong_market_signal(*, engine_state: str) -> bool:
+    """Deterministic rule: which signal engine states count as a strong accumulation context for opportunity copy."""
+    return engine_state in ("Aggressive accumulation", "Gradual accumulation")
+
+
+def opportunity_guidance_for_ui(*, engine_state: str, readiness: str) -> str:
+    """
+    Short UI line combining signal domain state + opportunity readiness (retirement extension).
+    Keep in retirement domain so view models only shape data.
+    """
+    if not strong_market_signal(engine_state=engine_state):
+        return "No strong signal — continue periodic ETF investing"
+    if readiness in ("Low", "Limited"):
+        return "Strong signal but low deployable capital"
+    return "Strong signal with deployable capital available"
+
+
 def opportunity_json_for_eval(*, con, root: Path, asof: date, current_assets: float) -> str:
     cash = consolidated_liquid_cash(con, asof=asof)
     floor = emergency_cash_floor_usd(root=root)

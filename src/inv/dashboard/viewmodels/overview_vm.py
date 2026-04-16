@@ -13,18 +13,7 @@ from inv.dashboard.schemas import (
     SignalSummary,
 )
 from inv.dashboard.settings import load_dashboard_settings
-
-
-def _strong_market_signal(*, engine_state: str) -> bool:
-    return engine_state in ("Aggressive accumulation", "Gradual accumulation")
-
-
-def _opportunity_guidance(*, engine_state: str, readiness: str) -> str:
-    if not _strong_market_signal(engine_state=engine_state):
-        return "No strong signal — continue periodic ETF investing"
-    if readiness in ("Low", "Limited"):
-        return "Strong signal but low deployable capital"
-    return "Strong signal with deployable capital available"
+from inv.retirement.service import opportunity_guidance_for_ui
 
 
 def build_overview_response(
@@ -153,7 +142,7 @@ def build_overview_response(
                 deployable_capital=float(opp_raw["deployable_capital"]),
                 dry_powder_ratio=float(opp_raw["dry_powder_ratio"]),
                 readiness=readiness,
-                guidance=_opportunity_guidance(engine_state=signal.engine_state, readiness=readiness),
+                guidance=opportunity_guidance_for_ui(engine_state=signal.engine_state, readiness=readiness),
             )
         except Exception:
             opportunity = None

@@ -1,9 +1,12 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date
+import logging
 import math
-from typing import Any, Dict, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
+
+logger = logging.getLogger(__name__)
 
 
 def years_between(d0: date, d1: date) -> float:
@@ -292,4 +295,96 @@ class RetirementEval:
     required_monthly_contribution: float
     horizons: Dict[str, Dict[str, float]]
     inputs: Dict[str, Any]
+
+
+def _finite_or_warn(x: float, *, name: str, warnings: List[str], fallback: float) -> float:
+    if not math.isfinite(float(x)):
+        warnings.append(f"non_finite_{name}")
+        return float(fallback)
+    return float(x)
+
+
+def retirement_eval_sanity_check(ev: RetirementEval) -> Tuple[RetirementEval, List[str]]:
+    """
+    Deterministic guards before persisting retirement_eval_daily.
+    - Clamps required monthly contribution to >= 0.
+    - Checks horizon projected values are non-decreasing when ordered by horizon months (excludes 1m).
+    - When assumed annual return is non-negative, retirement horizon projected value should be >= current assets.
+    - Records warnings under inputs['sanity']['warnings'] for audit; logs structured warnings in English.
+    """
+    warnings: List[str] = []
+    cur = _finite_or_warn(ev.current_assets, name="current_assets", warnings=warnings, fallback=0.0)
+    req = _finite_or_warn(
+        ev.required_monthly_contribution,
+        name="required_monthly_contribution",
+        warnings=warnings,
+        fallback=0.0,
+    )
+    if req < 0.0:
+        warnings.append("required_monthly_contribution_clamped_to_zero")
+        req = 0.0
+
+    tr = _finite_or_warn(ev.track_ratio, name="track_ratio", warnings=warnings, fallback=1.0)
+    pp = _finite_or_warn(ev.progress_pct, name="progress_pct", warnings=warnings, fallback=0.0)
+    if pp > 2.0:
+        warnings.append("progress_pct_unusually_high")
+
+    h = ev.horizons
+    bucket_keys = ("1y", "5y", "10y", "20y", "retirement")
+    series: List[Tuple[int, float]] = []
+    for k in bucket_keys:
+        if k not in h:
+            continue
+        entry = h[k]
+        try:
+            m = int(entry.get("months", 0))
+            pv = float(entry.get("projected_value", 0.0))
+        except (TypeError, ValueError):
+            warnings.append(f"horizon_malformed:{k}")
+            continue
+        if not math.isfinite(pv):
+            warnings.append(f"horizon_non_finite_projected_value:{k}")
+            continue
+        series.append((m, pv))
+    series.sort(key=lambda t: t[0])
+    for i in range(1, len(series)):
+        if series[i][0] <= series[i - 1][0]:
+            continue
+        if series[i][1] + 1e-6 < series[i - 1][1]:
+            warnings.append("horizon_projected_values_not_monotone_by_months")
+            break
+
+    plan = ev.inputs.get("plan", {}) if isinstance(ev.inputs, dict) else {}
+    try:
+        assumed = float(plan.get("assumed_annual_return", 0.0))
+    except (TypeError, ValueError):
+        assumed = 0.0
+    ret_h = h.get("retirement", {}) if isinstance(h, dict) else {}
+    try:
+        ret_m = int(ret_h.get("months", 0))
+        ret_pv = float(ret_h.get("projected_value", 0.0))
+    except (TypeError, ValueError):
+        ret_m, ret_pv = 0, 0.0
+    if assumed >= 0.0 and ret_m > 0 and math.isfinite(ret_pv) and ret_pv + 1e-6 < cur:
+        warnings.append("retirement_projected_value_below_current_assets")
+
+    new_inputs = dict(ev.inputs) if isinstance(ev.inputs, dict) else {}
+    if warnings:
+        san = dict(new_inputs.get("sanity", {})) if isinstance(new_inputs.get("sanity"), dict) else {}
+        san["warnings"] = list(dict.fromkeys(warnings))
+        new_inputs["sanity"] = san
+        logger.warning(
+            "retirement eval sanity warnings",
+            extra={"structured": {"warnings": san["warnings"]}},
+        )
+
+    adjusted = replace(
+        ev,
+        current_assets=cur,
+        track_ratio=tr,
+        progress_pct=pp,
+        required_monthly_contribution=req,
+        inputs=new_inputs,
+    )
+    return adjusted, warnings
 

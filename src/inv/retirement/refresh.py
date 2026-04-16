@@ -18,6 +18,7 @@ from inv.retirement.calc import (
     horizons_payload,
     future_value,
     months_between,
+    retirement_eval_sanity_check,
     solve_required_monthly_contribution,
     status_explanation,
     target_net_worth,
@@ -245,6 +246,7 @@ def refresh_retirement(*, root: Path, db_path: Path, asof: date, plan_name: str 
             plan_id = int(row["plan_id"])
 
         ev = _compute_eval(con, plan_id=plan_id, asof=asof)
+        ev, sanity_warnings = retirement_eval_sanity_check(ev)
         opportunity_json = opportunity_json_for_eval(
             con=con, root=root, asof=asof, current_assets=float(ev.current_assets)
         )
@@ -293,6 +295,7 @@ def refresh_retirement(*, root: Path, db_path: Path, asof: date, plan_name: str 
             "status": ev.status,
             "progress_pct": ev.progress_pct,
             "track_ratio": ev.track_ratio,
+            "sanity_warnings": sanity_warnings,
         }
     finally:
         con.close()
