@@ -36,6 +36,7 @@ def test_overview_partial_no_ibkr_retirement_unavailable(tmp_path: Path) -> None
 
     o = get_overview(root=root, db_path=db_path, asof=asof_d)
     assert o.evaluation_state == "PARTIAL_NO_IBKR"
+    assert o.has_ibkr is False
     assert o.data_freshness.has_ibkr is False
     assert o.retirement["available"] is False
     assert o.retirement["reason"] == "missing_ibkr"
@@ -76,6 +77,7 @@ def test_overview_full_when_ibkr_present(tmp_path: Path) -> None:
 
     o = get_overview(root=root, db_path=db_path, asof=asof_d)
     assert o.evaluation_state == "FULL"
+    assert o.has_ibkr is True
     assert o.data_freshness.has_ibkr is True
     assert o.data_freshness.ibkr_date == asof
     assert o.retirement.get("available") is True

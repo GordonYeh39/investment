@@ -158,8 +158,9 @@ def build_overview_response(
     has_ledger = abs(float(inflows)) + abs(float(outflows)) > 1e-9
 
     es = str(evaluation_state)
-    if es not in ("FULL", "PARTIAL_NO_IBKR", "STALE"):
+    if es not in ("FULL", "PARTIAL_NO_IBKR"):
         es = "PARTIAL_NO_IBKR"
+    has_ibkr_flag = bool(data_freshness.get("has_ibkr"))
 
     return OverviewResponse(
         asof_date=asof_date,
@@ -178,8 +179,9 @@ def build_overview_response(
         assets_evaluation_complete=trust,
         assets_evaluation_message=ae_message,
         evaluation_state=es,  # type: ignore[arg-type]
+        has_ibkr=has_ibkr_flag,
         data_freshness=DataFreshness(
-            has_ibkr=bool(data_freshness.get("has_ibkr")),
+            has_ibkr=has_ibkr_flag,
             ibkr_date=data_freshness.get("ibkr_date"),
         ),
         retirement=dict(retirement),

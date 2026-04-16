@@ -104,9 +104,7 @@ export function App() {
   const integrityMsg =
     data.evaluation_state === "PARTIAL_NO_IBKR"
       ? "⚠️ Partial data (IBKR missing). Retirement progress unavailable."
-      : data.evaluation_state === "STALE"
-        ? "⚠️ Evaluation date is outside the freshness window. Retirement progress unavailable."
-        : null;
+      : null;
 
   return (
     <div className="page">

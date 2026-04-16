@@ -315,7 +315,7 @@ def retirement_eval_sanity_check(ev: RetirementEval) -> Tuple[RetirementEval, Li
     """
     warnings: List[str] = []
     inp0 = ev.inputs if isinstance(ev.inputs, dict) else {}
-    if inp0.get("eval_complete") is False or inp0.get("evaluation_state") in ("PARTIAL_NO_IBKR", "STALE"):
+    if inp0.get("eval_complete") is False or inp0.get("evaluation_state") == "PARTIAL_NO_IBKR":
         cur = _finite_or_warn(ev.current_assets, name="current_assets", warnings=warnings, fallback=0.0)
         req = _finite_or_warn(
             ev.required_monthly_contribution,

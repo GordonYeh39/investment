@@ -78,6 +78,7 @@ class OverviewResponse(BaseModel):
     opportunity: Optional[OpportunityReadiness] = None
     assets_evaluation_complete: bool = True
     assets_evaluation_message: str = ""
-    evaluation_state: Literal["FULL", "PARTIAL_NO_IBKR", "STALE"]
+    evaluation_state: Literal["FULL", "PARTIAL_NO_IBKR"]
+    has_ibkr: bool = False
     data_freshness: DataFreshness
     retirement: Dict[str, Any] = Field(default_factory=dict)

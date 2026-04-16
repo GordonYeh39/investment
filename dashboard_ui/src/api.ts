@@ -50,7 +50,7 @@ export type Overview = {
   } | null;
   assets_evaluation_complete?: boolean;
   assets_evaluation_message?: string;
-  evaluation_state?: "FULL" | "PARTIAL_NO_IBKR" | "STALE";
+  evaluation_state?: "FULL" | "PARTIAL_NO_IBKR";
   data_freshness?: { has_ibkr: boolean; ibkr_date: string | null };
   retirement?: Record<string, unknown> & { available?: boolean; reason?: string; flag?: string };
 };

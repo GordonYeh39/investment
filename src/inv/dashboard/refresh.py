@@ -10,7 +10,6 @@ from typing import Any, Dict, Optional
 
 from inv.dashboard.goals import classify_status, expected_amount, required_monthly_contribution_if_behind
 from inv.dashboard.settings import default_thresholds, load_dashboard_settings
-from inv.config import load_configs
 from inv.dashboard.evaluation_state import EVALUATION_FULL, evaluation_context
 from inv.dashboard.totals import consolidated_total_assets
 from inv.db.connect import connect
@@ -87,8 +86,7 @@ def _materialize_goal_evals(con: sqlite3.Connection, *, root: Path, asof: date) 
 
     totals = consolidated_total_assets(con, asof=asof)
     actual_total = float(totals["total"])
-    tz = load_configs(root=root).app.timezone
-    ctx = evaluation_context(totals=totals, asof=asof, root=root, timezone=tz)
+    ctx = evaluation_context(totals=totals, asof=asof)
     trust_assets = ctx["evaluation_state"] == EVALUATION_FULL
 
     goals = con.execute(

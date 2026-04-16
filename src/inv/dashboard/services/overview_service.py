@@ -4,7 +4,6 @@ import sqlite3
 from datetime import date, timedelta
 from pathlib import Path
 
-from inv.config import load_configs
 from inv.dashboard.evaluation_state import EVALUATION_FULL, evaluation_context
 from inv.dashboard.totals import consolidated_total_assets
 from inv.db.connect import connect
@@ -23,8 +22,7 @@ def get_overview(*, root: Path, db_path: Path, asof: date) -> object:
     con: sqlite3.Connection = connect(db_path)
     try:
         totals = consolidated_total_assets(con, asof=asof)
-        cfg = load_configs(root=root)
-        ctx = evaluation_context(totals=totals, asof=asof, root=root, timezone=cfg.app.timezone)
+        ctx = evaluation_context(totals=totals, asof=asof)
         goal_rows = fetch_goal_eval_rows(con, asof=asof)
 
         window = 30
@@ -40,13 +38,9 @@ def get_overview(*, root: Path, db_path: Path, asof: date) -> object:
         else:
             retirement = {
                 "available": False,
-                "reason": "missing_ibkr" if ctx["evaluation_state"] == "PARTIAL_NO_IBKR" else "stale",
+                "reason": "missing_ibkr",
                 "flag": "partial_data",
-                "status_explanation": (
-                    "Retirement progress unavailable: add an IBKR snapshot for this date."
-                    if ctx["evaluation_state"] == "PARTIAL_NO_IBKR"
-                    else "Retirement progress unavailable: evaluation date is outside the configured freshness window."
-                ),
+                "status_explanation": "Retirement progress unavailable: add an IBKR snapshot for this date.",
             }
 
         return build_overview_response(
