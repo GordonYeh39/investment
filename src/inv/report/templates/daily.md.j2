@@ -1,0 +1,42 @@
+# Daily investment research report — {{ asof }}
+
+## Rule run
+{% if rule_run %}
+- **rule_run_id**: `{{ rule_run.rule_run_id }}`
+- **config_version**: `{{ rule_run.config_version }}`
+- **finished_at**: `{{ rule_run.finished_at }}`
+{% else %}
+- No successful rule run found for this date (run `inv rules run --asof {{ asof }}`).
+{% endif %}
+
+## Macro snapshot (latest available by series)
+{% if macro_latest %}
+| key | name | date | value |
+|---|---:|---:|---:|
+{% for r in macro_latest -%}
+| `{{ r.key }}` | {{ r.name }} | {{ r.date }} | {{ r.value }} |
+{% endfor %}
+{% else %}
+- (none ingested yet)
+{% endif %}
+
+## Economic calendar (next 7 days)
+{% if econ_next_7d %}
+| when | title | category | importance | period |
+|---|---|---|---|---|
+{% for e in econ_next_7d -%}
+| {{ e.scheduled_at }} | {{ e.title }} | {{ e.category }} | {{ e.importance }} | {{ e.period }} |
+{% endfor %}
+{% else %}
+- (none configured/ingested)
+{% endif %}
+
+## Findings (rules output)
+{% if findings %}
+{% for f in findings %}
+- **`{{ f.label }}`** [{{ f.severity }}/{{ f.horizon }}/{{ f.category }}] — `{{ f.finding_key }}`
+  - details: `{{ f.details | tojson }}`
+{% endfor %}
+{% else %}
+- (none)
+{% endif %}

@@ -1,0 +1,60 @@
+from __future__ import annotations
+
+from typing import Any, Dict, List, Optional
+
+from pydantic import BaseModel, Field
+
+
+class GoalCard(BaseModel):
+    goal_id: int
+    name: str
+    horizon_label: str
+    target_amount: float
+    expected_amount: float
+    actual_total_assets: float
+    progress_pct: float
+    status: str
+    gap_amount: float
+    required_monthly_contribution: Optional[float] = None
+
+
+class CashflowSummary(BaseModel):
+    window_days: int
+    inflows: float
+    outflows: float
+    net: float
+
+
+class ImportantEvent(BaseModel):
+    asof_date: str
+    kind: str
+    severity: str
+    title: str
+    details: Dict[str, Any] = Field(default_factory=dict)
+
+
+class PortfolioSummary(BaseModel):
+    asof_date: str
+    total_assets: float
+    ibkr_total: float
+    manual_total: float
+    ibkr_breakdown: Dict[str, float] = Field(default_factory=dict)
+    manual_breakdown: Dict[str, float] = Field(default_factory=dict)
+
+
+class SignalSummary(BaseModel):
+    asof_date: str
+    ui_title: str
+    ui_subtitle: str
+    engine_state: str
+    score: int
+    triggered: Dict[str, bool] = Field(default_factory=dict)
+
+
+class OverviewResponse(BaseModel):
+    asof_date: str
+    goals: List[GoalCard]
+    cashflow: CashflowSummary
+    important: List[ImportantEvent]
+    portfolio: PortfolioSummary
+    signal: SignalSummary

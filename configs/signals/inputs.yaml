@@ -1,0 +1,18 @@
+# Daily inputs used by the deterministic signal engine.
+#
+# Market symbols use Stooq daily endpoint conventions (typically `*.us` for US listings).
+# VIX on Stooq is commonly available as `^vix` (caret included).
+
+market_symbols:
+  spy: SPY
+  qqq: QQQ
+  soxx: SOXX
+  vix: "^vix"
+  # Optional (sector / single-name context); keep enabled=false unless you want it in outputs.
+  tsm:
+    symbol: TSM
+    enabled: false
+
+fred_series_keys:
+  us10y: US10Y
+  us2y: US2Y

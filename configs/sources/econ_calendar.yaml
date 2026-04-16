@@ -1,0 +1,17 @@
+events:
+  - title: CPI Release (example placeholder)
+    category: inflation
+    country: US
+    instances:
+      - scheduled_at: "2026-04-15T08:30:00-04:00"
+        period: "2026-03"
+        importance: high
+        source: manual_yaml
+  - title: FOMC Decision (example placeholder)
+    category: rates
+    country: US
+    instances:
+      - scheduled_at: "2026-04-16T14:00:00-04:00"
+        period: "2026-04"
+        importance: high
+        source: manual_yaml

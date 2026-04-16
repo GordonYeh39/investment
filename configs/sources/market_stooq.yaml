@@ -1,0 +1,13 @@
+source: stooq
+symbols:
+  # US ETFs on Stooq typically use the ".us" suffix (e.g., spy.us)
+  - symbol: SPY
+  - symbol: VOO
+  - symbol: QQQ
+  - symbol: QQQM
+  - symbol: SOXX
+  - symbol: TSM
+  - symbol: "^vix"
+  - symbol: VTI
+  - symbol: VXUS
+  - symbol: BND

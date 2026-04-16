@@ -1,0 +1,8 @@
+timezone: America/Los_Angeles
+log_level: INFO
+store_raw_payloads: false
+paths:
+  db_path: ./data/investment.sqlite3
+  reports_dir: ./reports
+  logs_dir: ./data/logs
+  raw_dir: ./data/raw

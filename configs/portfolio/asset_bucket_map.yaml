@@ -1,0 +1,20 @@
+portfolio_name: main
+rows:
+  - symbol: VTI
+    asset_type: ETF
+    bucket: CORE_US_EQUITY
+  - symbol: SPY
+    asset_type: ETF
+    bucket: CORE_US_EQUITY
+  - symbol: QQQ
+    asset_type: ETF
+    bucket: GROWTH
+  - symbol: VXUS
+    asset_type: ETF
+    bucket: INTERNATIONAL
+  - symbol: BND
+    asset_type: ETF
+    bucket: BONDS
+  - symbol: CASH
+    asset_type: CASH
+    bucket: CASH

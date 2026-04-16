@@ -1,0 +1,41 @@
+# Deterministic thresholds (edit freely; this file is part of signal_run.config_version).
+
+windows:
+  ma_fast: 50
+  ma_slow: 200
+  dd_high_days: 75          # between 60–90 trading days; pick one and keep stable
+  yield_change_days: 20     # trading days
+
+market_discount:
+  spy_below_ma50_pct: 3.0
+  vix_gt: 20
+
+strong_discount:
+  spy_below_ma200_pct: 5.0
+  spy_dd_pct: 10.0
+
+overheat:
+  spy_above_ma50_pct: 8.0
+  vix_lt: 13
+
+liquidity_tightening:
+  # Spec: "10Y yield increases > 0.5% over 20 trading days"
+  # Interpretation: absolute yield change in percentage points (e.g., 3.90% -> 4.50% is +0.60)
+  d10y_min_increase_pp: 0.5
+
+volatility_stress:
+  vix_stress: 25
+  vix_high_stress: 30
+
+semi_opportunity:
+  soxx_dd_pct: 12.0
+  spy_dd_max_pct: 5.0
+
+aggregation:
+  weights:
+    market_discount: 2
+    strong_discount: 3
+    stress: 2
+    high_stress: 3
+    overheat: -2
+    tightening: -2

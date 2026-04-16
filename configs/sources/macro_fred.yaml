@@ -1,0 +1,27 @@
+source: fred
+series:
+  - key: US10Y
+    fred_id: DGS10
+    name: "Market Yield on U.S. Treasury Securities at 10-Year Constant Maturity"
+    frequency: daily
+    units: percent
+  - key: US2Y
+    fred_id: DGS2
+    name: "Market Yield on U.S. Treasury Securities at 2-Year Constant Maturity"
+    frequency: daily
+    units: percent
+  - key: FEDFUNDS
+    fred_id: FEDFUNDS
+    name: Federal Funds Effective Rate
+    frequency: monthly
+    units: percent
+  - key: UNRATE
+    fred_id: UNRATE
+    name: Unemployment Rate
+    frequency: monthly
+    units: percent
+  - key: CPIAUCSL
+    fred_id: CPIAUCSL
+    name: "CPI for All Urban Consumers: All Items in U.S. City Average"
+    frequency: monthly
+    units: index

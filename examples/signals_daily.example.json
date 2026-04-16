@@ -1,0 +1,79 @@
+{
+  "asof": "2026-04-15",
+  "config_version": "(example only — real runs embed a sha256 of configs/signals/*.yaml)",
+  "interpretation_lines": [
+    "State: Gradual accumulation",
+    "Score: +2",
+    "Backdrop: mild discount conditions are present (short/intermediate weakness).",
+    "Volatility: not in a stress regime by VIX thresholds.",
+    "Levels: SPY close=510.20, VIX=22.40, SOXX close=210.10, 10Y=4.35%",
+    "Triggered rule evidence:",
+    "- market_discount: SPY/SPY-proxy dev vs MA50 is -3.10% (threshold: <= -3.00%) and VIX is 22.40 (> 20.00)"
+  ],
+  "metrics": {
+    "asof": "2026-04-15",
+    "symbols": {
+      "qqq": "QQQ",
+      "soxx": "SOXX",
+      "spy": "SPY",
+      "vix": "^vix"
+    },
+    "spy": {
+      "close": 510.2,
+      "dd_pct": -4.1,
+      "dev_ma200_pct": -1.2,
+      "dev_ma50_pct": -3.1,
+      "ma200": 516.0,
+      "ma50": 526.5
+    },
+    "vix": {
+      "close": 22.4,
+      "dd_pct": null,
+      "dev_ma200_pct": null,
+      "dev_ma50_pct": null,
+      "ma200": null,
+      "ma50": null
+    },
+    "soxx": {
+      "close": 210.1,
+      "dd_pct": -6.0,
+      "dev_ma200_pct": -6.0,
+      "dev_ma50_pct": -8.4,
+      "ma200": 223.4,
+      "ma50": 229.3
+    },
+    "macro": {
+      "d10y_change_pp": 0.12,
+      "us10y": 4.35,
+      "us2y": null
+    }
+  },
+  "reasons": {
+    "market_discount": "SPY/SPY-proxy dev vs MA50 is -3.10% (threshold: <= -3.00%) and VIX is 22.40 (> 20.00)"
+  },
+  "score": 2,
+  "score_breakdown": {
+    "market_discount": 2
+  },
+  "signals": {
+    "high_stress": false,
+    "market_discount": true,
+    "overheat": false,
+    "semi_opportunity": false,
+    "stress": false,
+    "strong_discount": false,
+    "tightening": false
+  },
+  "state": "Gradual accumulation",
+  "triggered": {
+    "market_discount": true
+  },
+  "weights": {
+    "high_stress": 3,
+    "market_discount": 2,
+    "overheat": -2,
+    "stress": 2,
+    "strong_discount": 3,
+    "tightening": -2
+  }
+}

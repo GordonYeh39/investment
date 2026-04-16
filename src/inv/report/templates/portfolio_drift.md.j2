@@ -1,0 +1,19 @@
+# Portfolio drift report — {{ asof }}
+
+## Rule run
+{% if rule_run %}
+- **rule_run_id**: `{{ rule_run.rule_run_id }}`
+- **config_version**: `{{ rule_run.config_version }}`
+{% else %}
+- No successful rule run found for this date.
+{% endif %}
+
+## Portfolio-related findings
+{% if portfolio_findings %}
+{% for f in portfolio_findings %}
+- **`{{ f.label }}`** [{{ f.severity }}/{{ f.horizon }}] — `{{ f.finding_key }}`
+  - details: `{{ f.details | tojson }}`
+{% endfor %}
+{% else %}
+- (none)
+{% endif %}

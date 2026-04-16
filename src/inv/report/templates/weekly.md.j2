@@ -1,0 +1,34 @@
+# Weekly summary — {{ week_start }} → {{ week_end }}
+
+## News volume (items ingested per day)
+{% if news_counts_by_day %}
+| date | items |
+|---:|---:|
+{% for r in news_counts_by_day -%}
+| {{ r.d }} | {{ r.c }} |
+{% endfor %}
+{% else %}
+- (no news items in range)
+{% endif %}
+
+## Macro snapshot (latest available by series)
+{% if macro_latest %}
+| key | name | date | value |
+|---|---:|---:|---:|
+{% for r in macro_latest -%}
+| `{{ r.key }}` | {{ r.name }} | {{ r.date }} | {{ r.value }} |
+{% endfor %}
+{% else %}
+- (none ingested yet)
+{% endif %}
+
+## Economic calendar (next 14 days after week end)
+{% if econ_next_14d %}
+| when | title | category | importance | period |
+|---|---|---|---|---|
+{% for e in econ_next_14d -%}
+| {{ e.scheduled_at }} | {{ e.title }} | {{ e.category }} | {{ e.importance }} | {{ e.period }} |
+{% endfor %}
+{% else %}
+- (none configured/ingested)
+{% endif %}

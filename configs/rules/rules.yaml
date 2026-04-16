@@ -1,0 +1,22 @@
+portfolio_name: main
+
+portfolio:
+  drift_warn_pp: 3.0
+  drift_alert_pp: 6.0
+  concentration_warn: 0.15
+  concentration_alert: 0.22
+  cash_bucket: CASH
+  cash_min_pct: 0.00
+  cash_max_pct: 0.10
+
+macro:
+  fed_funds_key: FEDFUNDS
+  unemployment_key: UNRATE
+  cpi_index_key: CPIAUCSL
+  fed_funds_elevated: 4.5
+  unemployment_3m_jump: 0.4
+  cpi_yoy_high: 3.5
+  watch_keys: []
+
+news:
+  max_items: 30

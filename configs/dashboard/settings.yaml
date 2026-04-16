@@ -1,0 +1,15 @@
+goal_status_thresholds:
+  # Compare actual vs expected (ratio = actual / expected)
+  ahead_min: 1.05
+  on_track_min: 0.97
+  slightly_behind_min: 0.93
+  behind_min: 0.88
+  # below behind_min => critical
+
+pmt:
+  # Used only when status is Behind/SlightlyBehind/Critical (conservative default)
+  annual_rate: 0.0
+
+ui_copy:
+  default_signal_title: "No strong signal"
+  default_signal_subtitle: "Continue periodic ETF investing"

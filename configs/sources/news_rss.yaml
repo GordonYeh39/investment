@@ -1,0 +1,15 @@
+sources:
+  # Prefer primary sources / official feeds where possible.
+  - name: Federal Reserve — Press Releases
+    rss_url: https://www.federalreserve.gov/feeds/press_all.xml
+    trust_tier: 1
+  - name: SEC — Press Releases
+    rss_url: https://www.sec.gov/news/pressreleases.rss
+    trust_tier: 2
+
+watchlist_symbols:
+  - SPY
+  - VTI
+  - QQQ
+  - VXUS
+  - BND

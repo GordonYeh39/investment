@@ -1,0 +1,41 @@
+rules:
+  - name: rates
+    item_type: rates
+    horizon: medium
+    patterns:
+      - \bFed\b
+      - Federal Reserve
+      - interest rate
+      - FOMC
+      - Treasury yields?
+      - \b10[- ]year\b
+  - name: inflation
+    item_type: inflation
+    horizon: long
+    patterns:
+      - \bCPI\b
+      - inflation
+      - PCE
+  - name: labor
+    item_type: macro
+    horizon: medium
+    patterns:
+      - unemployment
+      - payrolls
+      - jobless
+  - name: geopolitics
+    item_type: geopolitics
+    horizon: short
+    patterns:
+      - sanctions
+      - war
+      - conflict
+      - NATO
+  - name: earnings
+    item_type: earnings
+    horizon: short
+    patterns:
+      - earnings
+      - guidance
+      - revenue
+      - EPS

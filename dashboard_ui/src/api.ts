@@ -1,0 +1,133 @@
+export type GoalCard = {
+  goal_id: number;
+  name: string;
+  horizon_label: string;
+  target_amount: number;
+  expected_amount: number;
+  actual_total_assets: number;
+  progress_pct: number;
+  status: string;
+  gap_amount: number;
+  required_monthly_contribution?: number | null;
+};
+
+export type Overview = {
+  asof_date: string;
+  goals: GoalCard[];
+  cashflow: { window_days: number; inflows: number; outflows: number; net: number };
+  important: Array<{ asof_date: string; kind: string; severity: string; title: string; details: Record<string, unknown> }>;
+  portfolio: {
+    asof_date: string;
+    total_assets: number;
+    ibkr_total: number;
+    manual_total: number;
+    ibkr_breakdown: Record<string, number>;
+    manual_breakdown: Record<string, number>;
+  };
+  signal: {
+    asof_date: string;
+    ui_title: string;
+    ui_subtitle: string;
+    engine_state: string;
+    score: number;
+    triggered: Record<string, boolean>;
+  };
+};
+
+export async function fetchOverview(asof?: string): Promise<Overview> {
+  const url = asof ? `/api/overview?asof=${encodeURIComponent(asof)}` : "/api/overview";
+  const resp = await fetch(url);
+  if (!resp.ok) {
+    const text = await resp.text();
+    throw new Error(`overview fetch failed: ${resp.status} ${text}`);
+  }
+  return (await resp.json()) as Overview;
+}
+
+export type RetirementOverview = {
+  asof_date: string;
+  target_net_worth: number;
+  current_assets: number;
+  progress_pct: number; // 0..1
+  status: string;
+  status_explanation: string;
+  required_monthly_contribution: number;
+  monthly_contribution: number;
+  horizons: {
+    "1m": {
+      expected: number;
+      actual: number;
+      status: string;
+      ytd_contribution?: number;
+      consistency?: { months_on_target: number; months_total: number; score: number };
+    };
+    "1y": { projected_value: number; status: string; expected_value?: number; gap_pct?: number };
+    "5y": { projected_value: number; status: string; expected_value?: number; gap_pct?: number };
+    "10y": { projected_value: number; status: string; expected_value?: number; gap_pct?: number };
+    "20y": { projected_value: number; status: string; expected_value?: number; gap_pct?: number };
+    "retirement": { projected_value: number; status: string; expected_value?: number; gap_pct?: number };
+  };
+  horizons_trend: { direction: string; gaps: Record<string, number> };
+  action_layer: {
+    primary: string;
+    increase_contribution: { current_monthly: number; required_monthly: number; required_increase: number };
+    adjust_retirement_age:
+      | null
+      | { months_needed: number; years_needed: number; new_retirement_age: number; delta_years: number };
+  };
+  growth_velocity: { current_cagr: number | null; required_annual_return: number | null; assumed_annual_return: number };
+  scenario_analysis: { months_to_retirement: number; rows: Array<{ annual_return: number; projected_value: number; pct_of_target: number }> };
+  coast_fire_age: number | null;
+  cashflow_summary: { window_days: number; inflows: number; outflows: number; net: number };
+};
+
+export async function fetchRetirementOverview(asof?: string): Promise<RetirementOverview> {
+  const url = asof ? `/api/retirement/overview?asof=${encodeURIComponent(asof)}` : "/api/retirement/overview";
+  const resp = await fetch(url);
+  if (!resp.ok) {
+    const text = await resp.text();
+    throw new Error(`retirement overview fetch failed: ${resp.status} ${text}`);
+  }
+  return (await resp.json()) as RetirementOverview;
+}
+
+export type ManualSnapshot = {
+  exists: boolean;
+  asof_date?: string;
+  ibkr_total?: number;
+  robinhood_total?: number;
+  managed_total?: number;
+  boa_cash?: number;
+  chase_cash?: number;
+  monthly_contribution_actual?: number;
+  updated_at?: string;
+};
+
+export async function fetchLatestSnapshot(): Promise<ManualSnapshot> {
+  const resp = await fetch("/api/snapshot/latest");
+  if (!resp.ok) throw new Error(`snapshot latest failed: ${resp.status}`);
+  return (await resp.json()) as ManualSnapshot;
+}
+
+export type ManualSnapshotIn = {
+  asof_date: string;
+  ibkr_total: number;
+  robinhood_total: number;
+  managed_total: number;
+  boa_cash: number;
+  chase_cash: number;
+  monthly_contribution_actual: number;
+  notes?: string;
+};
+
+export async function upsertSnapshot(body: ManualSnapshotIn): Promise<void> {
+  const resp = await fetch("/api/snapshot", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  if (!resp.ok) {
+    const text = await resp.text();
+    throw new Error(`snapshot upsert failed: ${resp.status} ${text}`);
+  }
+}

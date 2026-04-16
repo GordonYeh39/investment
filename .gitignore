@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+data/investment.sqlite3
+data/raw/
+reports/
+data/logs/
+*.log
+
+.env
+.DS_Store
+
+dashboard_ui/node_modules/
+dashboard_ui/dist/
+
+# build artifacts
+src/*.egg-info/
+**/*.egg-info/
+
