@@ -51,6 +51,13 @@ class SignalSummary(BaseModel):
     triggered: Dict[str, bool] = Field(default_factory=dict)
 
 
+class OpportunityReadiness(BaseModel):
+    deployable_capital: float
+    dry_powder_ratio: float
+    readiness: str
+    guidance: str
+
+
 class OverviewResponse(BaseModel):
     asof_date: str
     goals: List[GoalCard]
@@ -58,3 +65,4 @@ class OverviewResponse(BaseModel):
     important: List[ImportantEvent]
     portfolio: PortfolioSummary
     signal: SignalSummary
+    opportunity: Optional[OpportunityReadiness] = None

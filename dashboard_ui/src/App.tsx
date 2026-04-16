@@ -260,6 +260,28 @@ export function App() {
             </div>
           </div>
 
+          <div className="retGuidance">
+            <div className="guidanceTitle">Opportunity readiness</div>
+            {data.opportunity ? (
+              <>
+                <div className="kv">
+                  <div className="k">Deployable capital</div>
+                  <div className="v">{money(data.opportunity.deployable_capital)}</div>
+                  <div className="k">Dry powder</div>
+                  <div className="v">{pct(data.opportunity.dry_powder_ratio)}</div>
+                  <div className="k">Readiness</div>
+                  <div className="v">{data.opportunity.readiness}</div>
+                </div>
+                <div className="muted">{data.opportunity.guidance}</div>
+              </>
+            ) : (
+              <div className="muted">
+                No opportunity snapshot for this date. Run <span className="mono">inv retirement refresh</span> after{" "}
+                <span className="mono">inv db migrate</span>.
+              </div>
+            )}
+          </div>
+
           <div className="horizons">
             {(["1m", "1y", "5y", "10y", "20y", "retirement"] as const).map((k) => (
               <div key={k} className="hCard">

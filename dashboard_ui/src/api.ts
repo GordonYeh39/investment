@@ -32,6 +32,12 @@ export type Overview = {
     score: number;
     triggered: Record<string, boolean>;
   };
+  opportunity?: {
+    deployable_capital: number;
+    dry_powder_ratio: number;
+    readiness: string;
+    guidance: string;
+  } | null;
 };
 
 export async function fetchOverview(asof?: string): Promise<Overview> {

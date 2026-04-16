@@ -51,6 +51,22 @@ def latest_ibkr_total_equity(con: sqlite3.Connection, *, asof: date) -> Tuple[fl
     return float(sum(by_alias.values())), by_alias
 
 
+def latest_ibkr_cash(con: sqlite3.Connection, *, asof: date) -> Tuple[float, Dict[str, float]]:
+    rows = con.execute(
+        """
+        SELECT a.account_alias, s.cash
+        FROM ibkr_snapshot_daily s
+        JOIN ibkr_account a ON a.ibkr_account_id = s.ibkr_account_id
+        WHERE s.asof_date = ?
+        ORDER BY a.account_alias ASC;
+        """,
+        (asof.isoformat(),),
+    ).fetchall()
+
+    by_alias: Dict[str, float] = {str(r[0]): float(r[1] or 0.0) for r in rows}
+    return float(sum(by_alias.values())), by_alias
+
+
 def latest_manual_total(con: sqlite3.Connection, *, asof: date) -> Tuple[float, Dict[str, float]]:
     rows = con.execute(
         """
@@ -71,6 +87,27 @@ def latest_manual_total(con: sqlite3.Connection, *, asof: date) -> Tuple[float, 
         by_name[str(name)] = amt
         total += amt
     return float(total), by_name
+
+
+def consolidated_liquid_cash(con: sqlite3.Connection, *, asof: date) -> Dict[str, Any]:
+    """
+    V1 liquid cash (opportunity readiness):
+    - Bank cash: BoA + Chase from manual_snapshot_daily when a row exists; otherwise 0.
+    - IBKR cash: sum(ibkr_snapshot_daily.cash) for the as-of date when snapshots exist; otherwise 0.
+    """
+    snap = manual_snapshot_row(con, asof=asof)
+    bank_cash = 0.0
+    if snap is not None:
+        bank_cash = float(snap["boa_cash"] or 0.0) + float(snap["chase_cash"] or 0.0)
+
+    ibkr_cash_total, ibkr_cash_by_alias = latest_ibkr_cash(con, asof=asof)
+    total_cash = float(bank_cash + ibkr_cash_total)
+    return {
+        "total_cash": total_cash,
+        "bank_cash": float(bank_cash),
+        "ibkr_cash": float(ibkr_cash_total),
+        "ibkr_cash_breakdown": ibkr_cash_by_alias,
+    }
 
 
 def consolidated_total_assets(con: sqlite3.Connection, *, asof: date) -> Dict[str, float]:

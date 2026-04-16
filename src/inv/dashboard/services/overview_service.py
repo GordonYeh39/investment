@@ -12,6 +12,7 @@ from inv.dashboard.queries.overview import (
     fetch_important_events,
     fetch_latest_signal_daily,
 )
+from inv.dashboard.queries.retirement import fetch_retirement_opportunity_json
 from inv.dashboard.viewmodels.overview_vm import build_overview_response
 
 
@@ -27,6 +28,7 @@ def get_overview(*, root: Path, db_path: Path, asof: date) -> object:
 
         important_rows = fetch_important_events(con, asof=asof, limit=25)
         sig_row = fetch_latest_signal_daily(con, asof=asof)
+        opportunity_json = fetch_retirement_opportunity_json(con, plan_name="Primary", asof=asof)
 
         return build_overview_response(
             root=root,
@@ -38,6 +40,7 @@ def get_overview(*, root: Path, db_path: Path, asof: date) -> object:
             outflows=float(cf["outflows"]),
             important_rows=important_rows,
             signal_row=sig_row,
+            opportunity_json=opportunity_json,
         )
     finally:
         con.close()

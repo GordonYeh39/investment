@@ -22,6 +22,7 @@ from inv.retirement.calc import (
     status_explanation,
     target_net_worth,
 )
+from inv.retirement.service import opportunity_json_for_eval
 
 logger = logging.getLogger(__name__)
 
@@ -244,6 +245,9 @@ def refresh_retirement(*, root: Path, db_path: Path, asof: date, plan_name: str 
             plan_id = int(row["plan_id"])
 
         ev = _compute_eval(con, plan_id=plan_id, asof=asof)
+        opportunity_json = opportunity_json_for_eval(
+            con=con, root=root, asof=asof, current_assets=float(ev.current_assets)
+        )
         con.execute(
             """
             INSERT INTO retirement_eval_daily(
@@ -251,8 +255,8 @@ def refresh_retirement(*, root: Path, db_path: Path, asof: date, plan_name: str 
               current_assets, target_net_worth, expected_assets_today,
               track_ratio, progress_pct, delta_assets,
               status, required_monthly_contribution,
-              horizons_json, inputs_json
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+              horizons_json, inputs_json, opportunity_json
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(plan_id, asof_date) DO UPDATE SET
               current_assets=excluded.current_assets,
               target_net_worth=excluded.target_net_worth,
@@ -263,7 +267,8 @@ def refresh_retirement(*, root: Path, db_path: Path, asof: date, plan_name: str 
               status=excluded.status,
               required_monthly_contribution=excluded.required_monthly_contribution,
               horizons_json=excluded.horizons_json,
-              inputs_json=excluded.inputs_json;
+              inputs_json=excluded.inputs_json,
+              opportunity_json=excluded.opportunity_json;
             """,
             (
                 plan_id,
@@ -278,6 +283,7 @@ def refresh_retirement(*, root: Path, db_path: Path, asof: date, plan_name: str 
                 ev.required_monthly_contribution,
                 json.dumps(ev.horizons, sort_keys=True),
                 json.dumps(ev.inputs, sort_keys=True),
+                opportunity_json,
             ),
         )
         con.commit()

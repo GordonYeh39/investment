@@ -7,11 +7,24 @@ from inv.dashboard.schemas import (
     CashflowSummary,
     GoalCard,
     ImportantEvent,
+    OpportunityReadiness,
     OverviewResponse,
     PortfolioSummary,
     SignalSummary,
 )
 from inv.dashboard.settings import load_dashboard_settings
+
+
+def _strong_market_signal(*, engine_state: str) -> bool:
+    return engine_state in ("Aggressive accumulation", "Gradual accumulation")
+
+
+def _opportunity_guidance(*, engine_state: str, readiness: str) -> str:
+    if not _strong_market_signal(engine_state=engine_state):
+        return "No strong signal — continue periodic ETF investing"
+    if readiness in ("Low", "Limited"):
+        return "Strong signal but low deployable capital"
+    return "Strong signal with deployable capital available"
 
 
 def build_overview_response(
@@ -25,6 +38,7 @@ def build_overview_response(
     outflows: float,
     important_rows,
     signal_row,
+    opportunity_json: str | None = None,
 ) -> OverviewResponse:
     goal_cards: List[GoalCard] = []
     for r in goal_rows:
@@ -114,6 +128,20 @@ def build_overview_response(
             triggered={k: bool(v) for k, v in triggered.items()},
         )
 
+    opportunity: OpportunityReadiness | None = None
+    if opportunity_json:
+        try:
+            opp_raw = json.loads(str(opportunity_json))
+            readiness = str(opp_raw["readiness"])
+            opportunity = OpportunityReadiness(
+                deployable_capital=float(opp_raw["deployable_capital"]),
+                dry_powder_ratio=float(opp_raw["dry_powder_ratio"]),
+                readiness=readiness,
+                guidance=_opportunity_guidance(engine_state=signal.engine_state, readiness=readiness),
+            )
+        except Exception:
+            opportunity = None
+
     return OverviewResponse(
         asof_date=asof_date,
         goals=goal_cards,
@@ -121,5 +149,6 @@ def build_overview_response(
         important=events,
         portfolio=portfolio,
         signal=signal,
+        opportunity=opportunity,
     )
 

@@ -13,3 +13,7 @@ pmt:
 ui_copy:
   default_signal_title: "No strong signal"
   default_signal_subtitle: "Continue periodic ETF investing"
+
+# Deployable capital = max(0, liquid_cash - floor). Liquid cash V1: BoA+Chase from manual snapshot + IBKR cash from snapshots.
+opportunity:
+  emergency_cash_floor_usd: 15000
