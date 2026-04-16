@@ -89,7 +89,6 @@ export function App() {
     const fd = new FormData(e.currentTarget);
     const body: ManualSnapshotIn = {
       asof_date: String(fd.get("asof_date") || ""),
-      ibkr_total: Number(fd.get("ibkr_total") || 0),
       robinhood_total: Number(fd.get("robinhood_total") || 0),
       managed_total: Number(fd.get("managed_total") || 0),
       boa_cash: Number(fd.get("boa_cash") || 0),
@@ -143,8 +142,15 @@ export function App() {
         <div>
           <div className="h1">Am I on track?</div>
           <div className="muted">As of {data.asof_date} · retirement progress</div>
+          {data.portfolio.ibkr_snapshot_status === "missing_for_asof" ? (
+            <div className="footnote" style={{ marginTop: "0.5rem", maxWidth: "42rem" }}>
+              {data.portfolio.ibkr_snapshot_message}
+            </div>
+          ) : null}
         </div>
-        <div className="pill">IBKR-first totals</div>
+        <div className="pill">
+          {data.portfolio.ibkr_snapshot_status === "missing_for_asof" ? "Totals: non-IBKR only" : "IBKR + non-IBKR totals"}
+        </div>
       </header>
 
       <section className="section">
@@ -155,10 +161,6 @@ export function App() {
               <label>
                 <div className="k">As-of date</div>
                 <input name="asof_date" type="date" defaultValue={snap?.asof_date ?? data.asof_date} required />
-              </label>
-              <label>
-                <div className="k">IBKR total</div>
-                <input name="ibkr_total" type="number" inputMode="decimal" defaultValue={snap?.ibkr_total ?? 0} />
               </label>
               <label>
                 <div className="k">Robinhood total</div>
@@ -193,6 +195,10 @@ export function App() {
               <div className="muted">
                 Last updated: <span className="mono">{snap?.updated_at ?? "—"}</span>
               </div>
+            </div>
+            <div className="muted footnote" style={{ marginTop: "0.75rem" }}>
+              IBKR portfolio value is not edited here. Use ingestion or{" "}
+              <span className="mono">POST /api/ibkr/snapshot</span>, then refresh.
             </div>
           </form>
         </div>

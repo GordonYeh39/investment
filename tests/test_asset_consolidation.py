@@ -14,7 +14,7 @@ def _migrate_tmp(db_path: Path) -> None:
     migrate(db_path, migrations_dir)
 
 
-def test_hybrid_prefers_ibkr_snapshot_over_manual_snapshot_ibkr_total(tmp_path: Path) -> None:
+def test_ibkr_equity_from_snapshot_only_manual_ibkr_total_ignored(tmp_path: Path) -> None:
     db_path = tmp_path / "t.sqlite3"
     _migrate_tmp(db_path)
     con = connect(db_path)
@@ -29,7 +29,7 @@ def test_hybrid_prefers_ibkr_snapshot_over_manual_snapshot_ibkr_total(tmp_path: 
             (ibkr_id, asof, 100.0, "{}"),
         )
 
-        # Manual snapshot also exists, but its ibkr_total should NOT override IBKR ingestion in HYBRID mode
+        # Manual snapshot also exists; ibkr_total must never affect consolidation when IBKR snapshots exist
         con.execute(
             """
             INSERT INTO manual_snapshot_daily(asof_date, ibkr_total, robinhood_total, managed_total, boa_cash, chase_cash, monthly_contribution_actual)
@@ -43,11 +43,13 @@ def test_hybrid_prefers_ibkr_snapshot_over_manual_snapshot_ibkr_total(tmp_path: 
         assert totals["ibkr_total"] == 100.0
         assert totals["manual_total"] == 33.0
         assert totals["total"] == 133.0
+        assert totals["ibkr_snapshot_status"] == "ok"
+        assert totals["data_gaps"] == []
     finally:
         con.close()
 
 
-def test_hybrid_falls_back_to_manual_snapshot_ibkr_when_no_ibkr_snapshot(tmp_path: Path) -> None:
+def test_no_ibkr_snapshot_rows_ibkr_zero_and_gap_flag(tmp_path: Path) -> None:
     db_path = tmp_path / "t2.sqlite3"
     _migrate_tmp(db_path)
     con = connect(db_path)
@@ -63,9 +65,42 @@ def test_hybrid_falls_back_to_manual_snapshot_ibkr_when_no_ibkr_snapshot(tmp_pat
         con.commit()
 
         totals = consolidated_total_assets(con, asof=date.fromisoformat(asof))
-        assert totals["ibkr_total"] == 111.0
+        assert totals["ibkr_total"] == 0.0
         assert totals["manual_total"] == 0.0
-        assert totals["total"] == 111.0
+        assert totals["total"] == 0.0
+        assert totals["ibkr_snapshot_status"] == "missing_for_asof"
+        assert "ibkr_snapshot_missing" in totals["data_gaps"]
+    finally:
+        con.close()
+
+
+def test_ibkr_snapshot_present_allows_zero_equity(tmp_path: Path) -> None:
+    db_path = tmp_path / "t3.sqlite3"
+    _migrate_tmp(db_path)
+    con = connect(db_path)
+    try:
+        asof = date(2026, 4, 15).isoformat()
+        con.execute("INSERT INTO ibkr_account(account_alias, base_currency) VALUES ('MAIN','USD');")
+        ibkr_id = con.execute("SELECT ibkr_account_id FROM ibkr_account WHERE account_alias='MAIN';").fetchone()["ibkr_account_id"]
+        con.execute(
+            "INSERT INTO ibkr_snapshot_daily(ibkr_account_id, asof_date, total_equity, cash, raw_json) VALUES (?, ?, ?, 0, ?);",
+            (ibkr_id, asof, 0.0, "{}"),
+        )
+        con.execute(
+            """
+            INSERT INTO manual_snapshot_daily(asof_date, ibkr_total, robinhood_total, managed_total, boa_cash, chase_cash, monthly_contribution_actual)
+            VALUES (?, 999.0, 5.0, 0.0, 0.0, 0.0, 0.0);
+            """,
+            (asof,),
+        )
+        con.commit()
+
+        totals = consolidated_total_assets(con, asof=date.fromisoformat(asof))
+        assert totals["ibkr_total"] == 0.0
+        assert totals["manual_total"] == 5.0
+        assert totals["total"] == 5.0
+        assert totals["ibkr_snapshot_status"] == "ok"
+        assert totals["data_gaps"] == []
     finally:
         con.close()
 

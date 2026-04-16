@@ -13,6 +13,8 @@ pmt:
 ui_copy:
   default_signal_title: "No strong signal"
   default_signal_subtitle: "Continue periodic ETF investing"
+  # Shown when ibkr_snapshot_daily has no rows for the overview as-of date.
+  ibkr_snapshot_missing_detail: "No IBKR snapshot for this date. Totals include non-IBKR balances only. Ingest IBKR (e.g. POST /api/ibkr/snapshot or your ingest job), then run refresh."
 
 # Deployable capital = max(0, liquid_cash - floor). Liquid cash V1: BoA+Chase from manual snapshot + IBKR cash from snapshots.
 opportunity:

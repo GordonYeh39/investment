@@ -75,6 +75,20 @@ def build_overview_response(
             )
         )
 
+    ui_defaults = load_dashboard_settings(root).get("ui_copy", {})
+    ibkr_status = str(totals.get("ibkr_snapshot_status", "ok"))
+    ibkr_msg = ""
+    if ibkr_status == "missing_for_asof":
+        ibkr_msg = str(
+            ui_defaults.get(
+                "ibkr_snapshot_missing_detail",
+                "No IBKR snapshot for this date. Totals include non-IBKR balances only.",
+            )
+        )
+
+    gaps_raw = totals.get("data_gaps")
+    data_gaps: list[str] = [str(x) for x in gaps_raw] if isinstance(gaps_raw, list) else []
+
     portfolio = PortfolioSummary(
         asof_date=asof_date,
         total_assets=float(totals["total"]),
@@ -82,9 +96,11 @@ def build_overview_response(
         manual_total=float(totals["manual_total"]),
         ibkr_breakdown=dict(totals["ibkr_breakdown"]),
         manual_breakdown=dict(totals["manual_breakdown"]),
+        ibkr_snapshot_status=ibkr_status,
+        ibkr_snapshot_message=ibkr_msg,
+        data_gaps=data_gaps,
     )
 
-    ui_defaults = load_dashboard_settings(root).get("ui_copy", {})
     default_title = str(ui_defaults.get("default_signal_title", "No strong signal"))
     default_sub = str(ui_defaults.get("default_signal_subtitle", "Continue periodic ETF investing"))
 

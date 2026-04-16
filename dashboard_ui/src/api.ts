@@ -23,6 +23,9 @@ export type Overview = {
     manual_total: number;
     ibkr_breakdown: Record<string, number>;
     manual_breakdown: Record<string, number>;
+    ibkr_snapshot_status: string;
+    ibkr_snapshot_message: string;
+    data_gaps: string[];
   };
   signal: {
     asof_date: string;
@@ -117,7 +120,6 @@ export async function fetchLatestSnapshot(): Promise<ManualSnapshot> {
 
 export type ManualSnapshotIn = {
   asof_date: string;
-  ibkr_total: number;
   robinhood_total: number;
   managed_total: number;
   boa_cash: number;

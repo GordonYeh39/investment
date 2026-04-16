@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import sqlite3
 from datetime import date
-from typing import Any, Dict, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 
 def manual_snapshot_row(con: sqlite3.Connection, *, asof: date) -> Optional[Dict[str, Any]]:
@@ -33,6 +33,14 @@ def manual_snapshot_non_ibkr_totals(*, snap: Dict[str, Any]) -> Tuple[float, Dic
             "Chase cash": float(chase),
         },
     )
+
+
+def ibkr_snapshot_row_count(con: sqlite3.Connection, *, asof: date) -> int:
+    row = con.execute(
+        "SELECT COUNT(*) AS n FROM ibkr_snapshot_daily WHERE asof_date = ?;",
+        (asof.isoformat(),),
+    ).fetchone()
+    return int(row["n"] if row is not None else 0)
 
 
 def latest_ibkr_total_equity(con: sqlite3.Connection, *, asof: date) -> Tuple[float, Dict[str, float]]:
@@ -110,33 +118,38 @@ def consolidated_liquid_cash(con: sqlite3.Connection, *, asof: date) -> Dict[str
     }
 
 
-def consolidated_total_assets(con: sqlite3.Connection, *, asof: date) -> Dict[str, float]:
+def consolidated_total_assets(con: sqlite3.Connection, *, asof: date) -> Dict[str, Any]:
     """
-    V1 (HYBRID mode) explicit source-of-truth rules:
+    Source-of-truth (V1):
 
-    - IBKR total: prefer `ibkr_snapshot_daily` for the as-of date.
-      Fallback: `manual_snapshot_daily.ibkr_total` if no IBKR snapshot exists for that date.
+    - IBKR: ONLY `ibkr_snapshot_daily.total_equity` rows for this as-of date (summed by account).
+      If there are no IBKR snapshot rows for this date, IBKR contributes 0 and `ibkr_snapshot_status`
+      is `missing_for_asof` (never substitute `manual_snapshot_daily.ibkr_total`).
 
-    - Non-IBKR balances (Robinhood/Managed/BoA/Chase): prefer `manual_snapshot_daily` for the as-of date.
-      Fallback: legacy `manual_balance` rows for that date.
+    - Non-IBKR: Robinhood / managed / bank cash from `manual_snapshot_daily` when present; else
+      legacy `manual_balance` for that date.
     """
     snap = manual_snapshot_row(con, asof=asof)
 
+    ibkr_rows = ibkr_snapshot_row_count(con, asof=asof)
     ibkr_total_from_ibkr, ibkr_breakdown_from_ibkr = latest_ibkr_total_equity(con, asof=asof)
-    if ibkr_total_from_ibkr > 0:
+    if ibkr_rows > 0:
         ibkr_total = float(ibkr_total_from_ibkr)
         ibkr_breakdown = ibkr_breakdown_from_ibkr
-    elif snap is not None:
-        ibkr_total = float(snap["ibkr_total"])
-        ibkr_breakdown = {"IBKR": float(ibkr_total)}
+        ibkr_snapshot_status = "ok"
     else:
         ibkr_total = 0.0
         ibkr_breakdown = {}
+        ibkr_snapshot_status = "missing_for_asof"
 
     if snap is not None:
         manual_total, manual_breakdown = manual_snapshot_non_ibkr_totals(snap=snap)
     else:
         manual_total, manual_breakdown = latest_manual_total(con, asof=asof)
+
+    data_gaps: List[str] = []
+    if ibkr_snapshot_status == "missing_for_asof":
+        data_gaps.append("ibkr_snapshot_missing")
 
     return {
         "total": float(ibkr_total + manual_total),
@@ -144,4 +157,6 @@ def consolidated_total_assets(con: sqlite3.Connection, *, asof: date) -> Dict[st
         "manual_total": float(manual_total),
         "ibkr_breakdown": ibkr_breakdown,
         "manual_breakdown": manual_breakdown,
+        "ibkr_snapshot_status": ibkr_snapshot_status,
+        "data_gaps": data_gaps,
     }

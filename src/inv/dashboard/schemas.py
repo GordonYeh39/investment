@@ -40,6 +40,9 @@ class PortfolioSummary(BaseModel):
     manual_total: float
     ibkr_breakdown: Dict[str, float] = Field(default_factory=dict)
     manual_breakdown: Dict[str, float] = Field(default_factory=dict)
+    ibkr_snapshot_status: str = "ok"
+    ibkr_snapshot_message: str = ""
+    data_gaps: List[str] = Field(default_factory=list)
 
 
 class SignalSummary(BaseModel):

@@ -27,7 +27,6 @@ def upsert_snapshot_and_refresh(
     root: Path,
     db_path: Path,
     asof_date: str,
-    ibkr_total: float,
     robinhood_total: float,
     managed_total: float,
     boa_cash: float,
@@ -37,10 +36,11 @@ def upsert_snapshot_and_refresh(
 ) -> Dict[str, Any]:
     con = connect(db_path)
     try:
+        # IBKR totals come only from ingestion (`ibkr_snapshot_daily`). Column `ibkr_total` is legacy NOT NULL; store 0.
         upsert_manual_snapshot(
             con,
             asof_date=asof_date,
-            ibkr_total=ibkr_total,
+            ibkr_total=0.0,
             robinhood_total=robinhood_total,
             managed_total=managed_total,
             boa_cash=boa_cash,

@@ -54,7 +54,10 @@ class IbkrSnapshotIn(BaseModel):
 
 class ManualSnapshotIn(BaseModel):
     asof_date: str
-    ibkr_total: float
+    ibkr_total: float = Field(
+        default=0.0,
+        deprecated="IBKR equity must come from ibkr_snapshot_daily via ingest or POST /api/ibkr/snapshot; this field is ignored.",
+    )
     robinhood_total: float = 0.0
     managed_total: float = 0.0
     boa_cash: float = 0.0
@@ -95,7 +98,6 @@ def create_app() -> FastAPI:
             root=root,
             db_path=db_path,
             asof_date=body.asof_date,
-            ibkr_total=body.ibkr_total,
             robinhood_total=body.robinhood_total,
             managed_total=body.managed_total,
             boa_cash=body.boa_cash,
