@@ -4,7 +4,7 @@ import json
 import os
 import sqlite3
 from datetime import date
-from typing import Any, Dict, Optional
+from typing import Any, Optional
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware

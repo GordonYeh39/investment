@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import date
-from typing import Any, Dict, Optional, Tuple
+from typing import Any, Dict, Optional
 
 
 def _months_between(start: date, end: date) -> int:
@@ -25,12 +25,13 @@ def expected_amount(*, plan_kind: str, start_date: date, target_date: date, star
         return float(start_amount + (target_amount - start_amount) * t)
 
     if plan_kind == "compound":
+        # Validation kept for caller contract; the on-track curve is geometric
+        # interpolation between (start_amount, target_amount) over the plan window,
+        # which is independent of the assumed annual return.
         if annual_assumed_return is None:
             raise ValueError("annual_assumed_return is required for compound goals")
-        r = float(annual_assumed_return)
         total_days = max((target_date - start_date).days, 1)
         elapsed_days = min(max((asof - start_date).days, 0), total_days)
-        # Simple exponential interpolation in time (transparent, not "optimized")
         growth = (target_amount / max(start_amount, 1e-9)) ** (elapsed_days / total_days)
         return float(max(start_amount, 1e-9) * growth)
 

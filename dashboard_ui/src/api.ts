@@ -85,7 +85,6 @@ export type RetirementOverview = {
   current_assets: number;
   progress_pct: number | null;
   status: string;
-  status_explanation: string;
   required_monthly_contribution: number | null;
   monthly_contribution: number;
   horizons: {

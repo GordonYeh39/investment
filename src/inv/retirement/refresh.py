@@ -3,13 +3,11 @@ from __future__ import annotations
 import json
 import logging
 import sqlite3
-import traceback
 from dataclasses import replace
-from datetime import date, timedelta
+from datetime import date
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any, Dict
 
-from inv.config import load_configs
 from inv.dashboard.evaluation_state import EVALUATION_FULL, evaluation_context, retirement_metrics_allowed
 from inv.dashboard.totals import consolidated_total_assets, is_ibkr_complete
 from inv.db.connect import connect
