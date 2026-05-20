@@ -176,10 +176,7 @@ export function App() {
 
           <section className="section">
             <div className="card">
-              <div className="sectionTitle">Current known assets</div>
-              <div className="muted" style={{ marginBottom: "6px", fontSize: "13px" }}>
-                Known assets (excluding IBKR)
-              </div>
+              <div className="sectionTitle">Known assets (excluding IBKR)</div>
               <div className="retAmount" style={{ fontSize: "1.85rem", lineHeight: 1.2 }}>
                 {data.portfolio.manual_total > 1e-6 ? (
                   money(data.portfolio.manual_total)
@@ -214,7 +211,13 @@ export function App() {
             <SignalBanner overview={data} />
           </div>
 
-          <SnapshotEditor overview={data} snap={snap} saving={saving} onSubmit={submitSnapshot} />
+          <SnapshotEditor
+            overview={data}
+            snap={snap}
+            saving={saving}
+            onSubmit={submitSnapshot}
+            defaultOpen
+          />
         </>
       )}
     </div>

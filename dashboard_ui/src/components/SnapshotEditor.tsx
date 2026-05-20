@@ -5,14 +5,15 @@ type Props = {
   snap: ManualSnapshot | null;
   saving: boolean;
   onSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
+  defaultOpen?: boolean;
 };
 
-export function SnapshotEditor({ overview, snap, saving, onSubmit }: Props) {
+export function SnapshotEditor({ overview, snap, saving, onSubmit, defaultOpen = false }: Props) {
   return (
     <section className="section sectionSecondary">
       <div className="sectionTitle">Manual snapshot</div>
       <div className="card cardQuiet">
-        <details>
+        <details open={defaultOpen}>
           <summary className="muted">Update non-IBKR balances + monthly contribution</summary>
           <form className="form" onSubmit={onSubmit} style={{ marginTop: "1rem" }}>
             <div className="formGrid">
