@@ -1,0 +1,86 @@
+{
+  "asof": "2026-12-10",
+  "books": {
+    "cash": {
+      "fees": 0.0,
+      "nav": 1000.0,
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        1000.0
+      ]
+    },
+    "core": {
+      "fees": 0.0,
+      "nav": 1000.0,
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        1000.0
+      ]
+    },
+    "spy": {
+      "fees": 0.0,
+      "nav": 1000.0,
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        1000.0
+      ]
+    }
+  },
+  "commit": "f6644f370a5826bde87177212bd78a5c9bb3da7f",
+  "deadline": "2026-12-14T14:30:00+00:00",
+  "distributions": {
+    "EFA": 41,
+    "GLD": 0,
+    "IEF": 264,
+    "SPY": 87
+  },
+  "engine": "65473901b01b8cba5144ac065b56cac9ec26303812422dfaaf822e3ae6dddfc6",
+  "frozen": "2026-12-11T22:21:25.943595+00:00",
+  "marked": null,
+  "pending": [
+    {
+      "target": "2026-12-14",
+      "weights": {
+        "cash": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "core": [
+          0.6,
+          0,
+          0.4,
+          0
+        ],
+        "spy": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "prefix": "6521c8f49edba6289431a4057a16590afa99b587481dc489afdb4c1d35dd701f",
+  "received": "2026-12-11T22:21:25.721789+00:00",
+  "run": "48888030687-1",
+  "sources": {
+    "EFA": "6451f620274e793ed0977d324569ac5c1c769e0d78fd4ef4c6aae834e9b77dad",
+    "GLD": "88d03a5c163ed48fe02131c97466566ed277361efa6045d4fa825d6b8c120db5",
+    "IEF": "2d85dce5e3ea274d55e080049c89bc35797ed1c65e27f45cbe0a86a8aa4b4b96",
+    "SPY": "e06a6bfab5f11578d35a1373911e3d68d707b2b9e4e7e5e8dc40a3da0463540c",
+    "checkbills": "d0132be9768ad57c18a6c6a1f395ff6dfb524ab13cdbfd838992aeaff6d913e5"
+  },
+  "start": "2026-12-14",
+  "target": "2026-12-14"
+}
