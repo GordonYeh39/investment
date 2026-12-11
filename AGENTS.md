@@ -25,3 +25,6 @@ Read this file, PLAN.md, STATE.md and REVIEWS.md at the start of each task, afte
 
 ## Mandatory prior-art gate
 Before selecting any new investment hypothesis or tuning parameters, read RESEARCH_PRIOR_ART.md and complete R0. Research existing institutional, academic and open-source evidence first; use an explicit adoption/rejection decision register. Do not substitute arbitrary brainstorming or backtest fishing for literature review. Infrastructure and safety work may proceed independently.
+
+## Primary evaluation contract
+Judge net, risk-adjusted relative performance under [the evaluation contract](research/PERFORMANCE.md). Freeze version, cohort sources, primary comparison, dates and risk limits before launch. Require synchronized controls, matched initial holdings and flows for interventions, and separate historical, receipt-backed forward and actual outcomes. Absolute profit never qualifies. No automatic promotion. Keep private inputs, plans, hashes and reports outside Git and public CI. Use synthetic fixtures only for evaluation CI.

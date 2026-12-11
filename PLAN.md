@@ -32,3 +32,6 @@ Update this plan only when scope or prioritization changes; append a dated ratio
 
 ## Owner amendment — research before experiment (2026-12-12)
 T05 is now a mandatory prerequisite R0 for any new strategy or parameter search: see RESEARCH_PRIOR_ART.md. Complete and review source register, opposing evidence, transferability and reuse/adapt/reject decisions before experiments. Existing negative controls stay frozen. T01/T02/T03/T04/T06 infrastructure/data/benchmark work may proceed independently; prioritize high-value research rather than inventing arbitrary rules.
+
+## 2026-12-11 UTC · relative performance amendment
+T03 priority expands to a provider-independent evaluation layer. Require A standalone vs total return, passive risk match and cash, B matched incumbent challenge, C combined portfolio with and without intervention. Freeze primary contrast and risk gates before launch. Accept only after synchronized validation, independent arithmetic checks, private runtime isolation and separate evidence provenance. [Methods](research/PERFORMANCE.md). Preserve earlier pilot versions and negative controls. This changes how incremental value is judged, without authorizing a strategy search.

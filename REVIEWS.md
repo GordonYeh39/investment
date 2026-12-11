@@ -40,3 +40,5 @@ R13 · frozen pilot anchor and attempt metadata checked against the repository. 
 R05/R12 · Partial issuer parity is not validation of fills. Source pages describe iShares closing prices since August 2020 and State Street midpoint returns. SPY variance requires decomposition before attribution.
 
 R05/R12 · [issuer follow-up](research/R0-fund-conventions.md) confirms 87 SPY event dates, one outlying payment amount, 11 of 12 market comparisons within reporting precision. SPY market gap persists after payment timing. No forced reconciliation. The model is a close proxy only. R13 synthetic missing/altered metadata and delayed holiday accounting checks plus first observed-record digest are in tests/test_benchmark_contract.py. Passing fixtures do not attest to future settlement. R0 still requires independent review.
+
+R14 · Open at 125ce2a. Positive paper profit cannot isolate market exposure or deposits. Require frozen matched comparisons, risk limits, independent return checks and a profitable underperformance regression. See research/PERFORMANCE.md.
