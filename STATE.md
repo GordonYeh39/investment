@@ -35,3 +35,10 @@ T01/T03 · prospective core-v1 launch protocol frozen before first run. Uses a f
 R0 PRIOR-ART GATE OPEN: initial public source map saved in RESEARCH_PRIOR_ART.md; systematic institutional/academic/open-source review, decision register and reviewer sign-off not completed. Next research task is R0/T05, not arbitrary strategy tests. Existing infrastructure/data fixes may proceed.
 
 R0 timing · amendment e4949e6 fetched after preregistration and local evaluation. EXP-003 is exploratory, outside the newly required review. No candidate trial or tuning until source review.
+
+## 2026-12-11 UTC / current checkpoint
+
+* T01/T03 PARTIAL. f6644f3 → [run 48888030687](https://github.com/GordonYeh39/investment/actions/runs/48888030687) → 8d6d86b. One valid pre-open benchmark freeze, cash/SPY/60-40 at $1,000 each. No fills. Use observe benchmarks after each close. Verify the next receipt and first mark when observable, never backfill. E3 BLOCKED pending future closes. Candidates not active.
+* T02 PASS for the two frozen historical archives. Owner-only off-host storage, clean restore and exact replay in separate environment under network restriction. No automatic backup. Ephemeral runner raw payloads remain a gap. E1 PARTIAL, T06 FAIL pending historical source adjudication.
+* E0 PASS for exercised read-only workflow and mobile trigger. E2 PARTIAL. T04 bill math and T08 Holm independently checked. T07 exploratory superiority FAIL. See [EXP-003](EXP003.md) and hashed evidence. R0 BLOCKED until independent review of [source and decision register](PRIOR_ART_REGISTER.md). No sign-off inferred. E4 BLOCKED, E5 prospective performance unavailable.
+* Resume by checking remote changes and Actions, reviewing R0 gaps and verifying publication receipts against the frozen benchmark code. No scheduled or real-money action.

@@ -2,6 +2,12 @@
 
 **Agent handoff and project control:** [AGENTS.md](AGENTS.md) · [PLAN.md](PLAN.md) · [STATE.md](STATE.md) · [REVIEWS.md](REVIEWS.md) · [RESEARCH_PRIOR_ART.md](RESEARCH_PRIOR_ART.md). Read these before development and update the checkpoint after verified work.
 
+[EXP-003 outcomes](EXP003.md) · [R0 register for review](PRIOR_ART_REGISTER.md) · [Prospective protocol](FORWARD-003.md)
+
+**Phone control** — use the commit message `observe benchmarks` on the runner branch to observe only simulated cash, SPY and 60/40 after each NYSE close and before the following open. Allow one publication session. Check the [pilot records](prospective/benchmark-v1/records/) and Actions summary. No scheduled runs. New candidates are held for R0 review.
+
+### Earlier SPY controls
+
 Research only. All balances are simulations. No brokerage connection is needed.
 
 1. Select [research/experiment-runner](https://github.com/GordonYeh39/investment/tree/research/experiment-runner) in a phone browser. Edit [RUN.md](https://github.com/GordonYeh39/investment/edit/research/experiment-runner/RUN.md) and commit to that branch with a message starting with `run research`.
