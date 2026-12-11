@@ -31,3 +31,7 @@ UTC / task ID / branch and commit / exact action / expected vs actual / test or 
 2026-12-11 UTC · T02 original ZIP recovered from owner-only storage and validated byte-identically in isolated environment under sandbox network restrictions. T06 FAIL on conflicting long-run price records. T07/T08 [EXP-003](evidence/exp003.json) used c589bc9 preregistration checkpoint and 5,513 sessions. Both candidate tests FAIL superiority vs 60/40. No threshold changes.
 
 T01/T03 · prospective core-v1 launch protocol frozen before first run. Uses a fixed publication lag and separate ledgers. T02 EXP-003 second owner-only archive independently restored and replayed offline with identical results.
+## Owner amendment
+R0 PRIOR-ART GATE OPEN: initial public source map saved in RESEARCH_PRIOR_ART.md; systematic institutional/academic/open-source review, decision register and reviewer sign-off not completed. Next research task is R0/T05, not arbitrary strategy tests. Existing infrastructure/data fixes may proceed.
+
+R0 timing · amendment e4949e6 fetched after preregistration and local evaluation. EXP-003 is exploratory, outside the newly required review. No candidate trial or tuning until source review.

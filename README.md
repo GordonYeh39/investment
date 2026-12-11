@@ -1,6 +1,6 @@
 # Investment research from a phone
 
-**Agent handoff and project control:** [AGENTS.md](AGENTS.md) · [PLAN.md](PLAN.md) · [STATE.md](STATE.md) · [REVIEWS.md](REVIEWS.md). Read these before development and update the checkpoint after verified work.
+**Agent handoff and project control:** [AGENTS.md](AGENTS.md) · [PLAN.md](PLAN.md) · [STATE.md](STATE.md) · [REVIEWS.md](REVIEWS.md) · [RESEARCH_PRIOR_ART.md](RESEARCH_PRIOR_ART.md). Read these before development and update the checkpoint after verified work.
 
 Research only. All balances are simulations. No brokerage connection is needed.
 

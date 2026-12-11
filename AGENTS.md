@@ -22,3 +22,6 @@ Read this file, PLAN.md, STATE.md and REVIEWS.md at the start of each task, afte
 - Preserve temporal causality and point-in-time data. Before simulated execution freeze a decision and verify its receipt before deadline. Close-price modeled fills are not actual executable quotes.
 - Retain failed strategies as controls. Report uncertainty, costs, turnover, exposure, risk, benchmark comparison and limitations. Do not optimize a failed rule merely to improve backtest or satisfy frequency.
 - Explicit PASS / FAIL / BLOCKED for each acceptance gate. Engineering correctness is necessary, not sufficient for a release.
+
+## Mandatory prior-art gate
+Before selecting any new investment hypothesis or tuning parameters, read RESEARCH_PRIOR_ART.md and complete R0. Research existing institutional, academic and open-source evidence first; use an explicit adoption/rejection decision register. Do not substitute arbitrary brainstorming or backtest fishing for literature review. Infrastructure and safety work may proceed independently.
