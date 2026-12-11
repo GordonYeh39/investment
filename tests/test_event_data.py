@@ -24,3 +24,8 @@ def test_reject_bad_sessions(defect):
         v.loc[0,"CLOSE"] = float("nan")
     with pytest.raises(ValueError):
         align(s,v,"2024-07-03","2024-07-08")
+
+
+def test_non_session_boundaries():
+    spy, vix = inputs()
+    assert len(align(spy.iloc[:2], vix.iloc[:2], "2024-07-03", "2024-07-07")) == 2

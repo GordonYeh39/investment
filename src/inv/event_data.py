@@ -14,7 +14,7 @@ SPY_URL = "https://stooq.com/q/d/l/?s=spy.us&i=d"
 
 def align(spy: pd.DataFrame, vix: pd.DataFrame, start: str, end: str) -> pd.DataFrame:
     calendar = xcals.get_calendar("XNYS", start=start, end=end)
-    expected = pd.DatetimeIndex(calendar.sessions_in_range(start, end)).tz_localize(None).normalize()
+    expected = pd.DatetimeIndex(calendar.sessions).tz_localize(None).normalize()
     def normalize(frame, columns):
         f = frame.rename(columns=str.lower).copy()
         f["date"] = pd.to_datetime(f["date"], errors="raise").dt.normalize()

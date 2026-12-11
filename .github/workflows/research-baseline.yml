@@ -43,15 +43,10 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -c research.lock -e '.[research]'
       - name: Simulate and replay both cohorts
-        run: |
-          status=0
-          for v in combined-v1 combined-v2; do
-            echo "### $v" >> "$GITHUB_STEP_SUMMARY"
-            echo '~~~' >> "$GITHUB_STEP_SUMMARY"
-            python -m inv.experiment "$v" --registry registry >> "$GITHUB_STEP_SUMMARY" || status=1
-            echo '~~~' >> "$GITHUB_STEP_SUMMARY"
-          done
-          exit "$status"
+        run: ./research.sh
+      - name: Phone summary
+        if: always()
+        run: python -m inv.research_summary >> "$GITHUB_STEP_SUMMARY"
       - name: Preserve public experiment metadata including failed attempts
         if: always() && hashFiles('registry/*.json') != ''
         run: |
