@@ -6,6 +6,12 @@ Research only. All balances are simulations. No brokerage connection is needed.
 2. Open [Actions](https://github.com/GordonYeh39/investment/actions/workflows/research-baseline.yml). The run summary compares each independent $1,000 paper account and its historical simulation with buy-and-hold. Check the end date and replay status. Wait for the registry commit before starting another run.
 3. For development, edit files in GitHub or use a connected coding agent on a topic branch and open a PR. PR tests have read-only permissions. Ordinary pushes to the runner branch run tests only. Manual dispatch becomes available once the workflow exists on the default branch. Only the runner branch writes [public metadata](registry/).
 
+## Longer history and automation
+
+[SPY dividend study, cost sensitivity and private replay](HISTORY.md) covers 2000 onward. It runs separately from the two forward index portfolios.
+
+The workflow includes a Tuesday–Saturday 15:37 UTC trigger for the previous US session. GitHub requires the workflow on the default branch before scheduled execution starts. Until then use the phone trigger above. Scheduled jobs test and update the dedicated runner branch. Protect its write access and keep that branch available. Holidays can repeat a cutoff without adding fills.
+
 ## Reproduce from a Git checkout
 
 Use Python 3.12 on Linux in a clean virtual environment.

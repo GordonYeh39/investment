@@ -100,3 +100,22 @@ def test_round_trip_stats_and_no_trades():
     assert r["win_rate"] == 0.5 and r["closed"] == 2
     assert r["profit_factor"] == round(100 / 55, 4)
     assert r["exposure"] == round(10 / 15, 6)
+
+
+def test_public_evidence_and_fresh_mismatch(monkeypatch, tmp_path):
+    from pathlib import Path
+
+    from inv import history_verify
+
+    ref = Path("evidence/spy-2026-12-10.json")
+    data = json.loads(ref.read_text())
+    costs = data["result"]["per_side_bps"]
+    for version in [*experiment.HOLDS, "benchmark"]:
+        assert (
+            costs["0"][version]["nav"] > costs["10"][version]["nav"] > costs["25"][version]["nav"]
+        )
+    altered = tmp_path / "altered.json"
+    altered.write_text('{"result":{}}')
+    monkeypatch.setattr(history_verify, "run", lambda end: altered)
+    with pytest.raises(ValueError, match="differs"):
+        history_verify.verify(ref, fresh=True)
