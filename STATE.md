@@ -27,3 +27,5 @@ T01 source availability and T02 private backup; if blocked, proceed with T04 cas
 UTC / task ID / branch and commit / exact action / expected vs actual / test or run IDs / source/config hashes / status PASS FAIL BLOCKED / limitations and RCA / next executable action. Keep private specifics out of public docs.
 
 2026-12-11 UTC · T05 · a884afd frozen before ETF panel extraction. Reconciled ead1c34 after a non-fast-forward refusal. No results yet.
+
+2026-12-11 UTC · T02 original ZIP recovered from owner-only storage and validated byte-identically in isolated environment under sandbox network restrictions. T06 FAIL on conflicting long-run price records. T07/T08 [EXP-003](evidence/exp003.json) used c589bc9 preregistration checkpoint and 5,513 sessions. Both candidate tests FAIL superiority vs 60/40. No threshold changes.

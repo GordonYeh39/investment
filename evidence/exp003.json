@@ -1,0 +1,146 @@
+{
+  "distributions": {
+    "EFA": 41,
+    "GLD": 0,
+    "IEF": 263,
+    "SPY": 87
+  },
+  "long_history": {
+    "SPX": {
+      "excluded": [
+        "1985-09-27"
+      ],
+      "expected": 12605,
+      "max_difference": 0.023806387943103746,
+      "missing": [
+        "1999-12-31"
+      ],
+      "over_10bp": 15,
+      "paired": 12604,
+      "status": "quarantined",
+      "worst": "2000-12-22"
+    },
+    "nasdaq": {
+      "excluded": [
+        "2019-04-19"
+      ],
+      "expected": 12605,
+      "max_difference": 0.04676257830116004,
+      "missing": [],
+      "over_10bp": 286,
+      "paired": 12605,
+      "status": "quarantined",
+      "worst": "1984-12-10"
+    }
+  },
+  "preregistration": "a884afd",
+  "sessions": 5513,
+  "sources": {
+    "%5EGSPC": "e7b5539b547604acddd0792a8de75e52f99ee33e4a303d5500e9d3788412cfb6",
+    "%5EIXIC": "be06e2aeb33b713bc9c6a7df242e7080936d802ef117459e27a663c47374c621",
+    "EFA": "0936a60701a89d65294342ef8df414dcb2f2170aa80ba247045e326ba700ab64",
+    "GLD": "47c42703cc8ea4e992ca6d8a2488f26b17c3750a7a36b3fa8d37b1c8e6260a23",
+    "IEF": "60e66ca53aa0b908ef52d06161fda8538e3242cd722ddc663e71cef3a0399f68",
+    "SPY": "a42a86a3674c16002d425b272881e55518fe1a16ad93d65dd42bf3ee99b45e2f",
+    "checkSPX": "adccf9f515f0ececb1900a9d5c95f84106c61b4516d22624852d21a1be9d21a9",
+    "checkbills": "d0132be9768ad57c18a6c6a1f395ff6dfb524ab13cdbfd838992aeaff6d913e5",
+    "checknasdaq": "ea19eb0319e3daf4d645b3180f8dcaef455db92b50e62151f1840d8c8b25a3b0"
+  },
+  "study": {
+    "entries": 48,
+    "months": 251,
+    "months_with_2_or_3_entries": 4,
+    "results": {
+      "cash": {
+        "cagr": 0.017770644064681873,
+        "cost_usd": 0.0,
+        "drawdown": -2.4998529437603167e-06,
+        "exposure": 0.0,
+        "nav": 1445.48,
+        "sharpe": null,
+        "since_2016_cagr": 0.0237089073626795,
+        "stress_nav": {
+          "1": 1445.48,
+          "25": 1445.48
+        },
+        "turnover_usd": 0.0
+      },
+      "core": {
+        "cagr": 0.08074418697603658,
+        "cost_usd": 16.999796249640447,
+        "drawdown": -0.3221994497423223,
+        "exposure": 1.0,
+        "nav": 5074.24,
+        "sharpe": 0.6977527889629472,
+        "since_2016_cagr": 0.09125028109708344,
+        "stress_nav": {
+          "1": 5106.16,
+          "25": 5021.47
+        },
+        "turnover_usd": 16999.796249640447
+      },
+      "equal": {
+        "cagr": 0.07761415005562378,
+        "cost_usd": 19.60947745774219,
+        "drawdown": -0.3016832491262277,
+        "exposure": 1.0,
+        "nav": 4775.55,
+        "sharpe": 0.6363827264623836,
+        "since_2016_cagr": 0.09130670079727032,
+        "stress_nav": {
+          "1": 4811.78,
+          "25": 4715.78
+        },
+        "test": {
+          "annual_difference": -0.0023826651171271656,
+          "ci95": [
+            -0.021932416339183865,
+            0.017975137326487773
+          ],
+          "holm": 1.0,
+          "p": 0.5898410158984102
+        },
+        "turnover_usd": 19609.477457742192
+      },
+      "spy": {
+        "cagr": 0.107315518414141,
+        "cost_usd": 9.440981467481814,
+        "drawdown": -0.5520142834962469,
+        "exposure": 1.0,
+        "nav": 8433.54,
+        "sharpe": 0.639604025457496,
+        "since_2016_cagr": 0.142305069068702,
+        "stress_nav": {
+          "1": 8448.73,
+          "25": 8408.28
+        },
+        "turnover_usd": 9440.981467481814
+      },
+      "trend": {
+        "cagr": 0.06291344226467799,
+        "cost_usd": 57.911135334259704,
+        "drawdown": -0.11569328666307821,
+        "exposure": 0.6775952171468426,
+        "nav": 3583.01,
+        "sharpe": 0.6865069206322919,
+        "since_2016_cagr": 0.06066334871511647,
+        "stress_nav": {
+          "1": 3676.66,
+          "25": 3432.16
+        },
+        "test": {
+          "annual_difference": -0.01876068457392508,
+          "ci95": [
+            -0.04956612439384237,
+            0.01636675451315851
+          ],
+          "holm": 1.0,
+          "p": 0.879012098790121
+        },
+        "turnover_usd": 57911.1353342597
+      }
+    },
+    "switches": 97
+  },
+  "through": "2026-11-30"
+}

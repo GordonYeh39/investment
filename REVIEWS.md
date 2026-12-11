@@ -24,3 +24,5 @@ Evidence: [latest 64-test run](https://github.com/GordonYeh39/investment/actions
 For each open finding, record containment, cause or unknown, corrective change, regression case, actual execution evidence and independent review. A proposed fix is not CLOSED. Reopen when assumptions fail. Reviewer and developer may use this file as asynchronous handoff, not as a claim of direct session messaging. Do not include private details.
 
 R03/R06 · EXP-003 protocol a884afd preregistered. Multiplicity and realized outcomes pending.
+
+R04 · FAIL long-history consistency. Quarantined both indices. R06/R08 · 251 months, two prespecified contrasts, neither rejects after Holm. 48 new sleeve entries excluding inception. R07 · original snapshot recovered from off-host storage, exact offline replay. R10 remains open pending a timestamped live observation.
