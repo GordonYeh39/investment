@@ -34,3 +34,5 @@ R05/R10/R12 · six matched simulated portfolios implemented. Pre-open receipt an
 R03/R06 · [R0 second pass](research/R0-evidence.md) recovered the Kim–Tse–Wald and Cederburg critiques, the JKP source/data contract, a primary Nasdaq methodology and FTSE rules. Access failures and contrary findings retained. Independent review OPEN. R04 remains quarantined. No release change.
 
 R04 update · [T06](research/T06-source-review.md) reproduces original counts and isolates 35 disputed closes without third-source coverage. Seven new parser and classification cases PASS. Historical-vintage sign-off remains OPEN. Keep direct COMP response local and manual corrections disabled.
+
+R13 · frozen pilot anchor and attempt metadata checked against the repository. Additional tests cover altered receipt inputs and independent synthetic two-mark arithmetic. Remaining boundaries include trusted Git writers, production CPU rounding and unavailable future marks. R05 · compare issuer return conventions before inferring anything from published performance comparisons.
