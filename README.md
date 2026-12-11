@@ -1,23 +1,32 @@
-# investment — mobile-first investment research experiments
+# Investment research from a phone
 
-**Development branch; research only. No brokerage execution.** Goal: a reproducible research loop controllable from a phone through connected development tools, using existing cloud CI instead of new infrastructure. The original local monitoring system remains below.
+Research only. All balances are simulations. No brokerage connection is needed.
 
-## Status and evidence
-- Existing cloud baseline: [30 passing tests](https://github.com/GordonYeh39/investment/actions/runs/48877916613).
-- EXP-001: exploratory SPY drawdown/VIX event study; next-session entry, 5/20/60 session horizons, illustrative 20 bp round-trip cost. Not a validated strategy or portfolio simulation.
-- Strict NYSE calendar alignment and source hashes; public data access and price semantics still require verification.
-- Current work: inspect [Actions](https://github.com/GordonYeh39/investment/actions). No live or paper portfolio yet. No automatic trading, no schedule required.
-- Target: independent $1,000 forward paper cohorts, matched benchmark, then separately approved user-executed $100 live evaluation. Research target 2–3 opportunities per month, never a quota.
-- Keep private financial data and secrets outside this public repository and public CI artifacts.
+1. Select [research/experiment-runner](https://github.com/GordonYeh39/investment/tree/research/experiment-runner) in a phone browser. Edit [RUN.md](https://github.com/GordonYeh39/investment/edit/research/experiment-runner/RUN.md) and commit to that branch with a message starting with `run research`.
+2. Open [Actions](https://github.com/GordonYeh39/investment/actions/workflows/research-baseline.yml). The run summary compares each independent $1,000 paper account and its historical simulation with buy-and-hold. Check the end date and replay status. Wait for the registry commit before starting another run.
+3. For development, edit files in GitHub or use a connected coding agent on a topic branch and open a PR. PR tests have read-only permissions. Ordinary pushes to the runner branch run tests only. Manual dispatch becomes available once the workflow exists on the default branch. Only the runner branch writes [public metadata](registry/).
 
-## Reproduce (research runner)
+## Reproduce from a Git checkout
+
+Use Python 3.12 on Linux in a clean virtual environment.
+
 ```bash
-pip install -e '.[dev,dashboard,research]'
+python -m pip install -c research.lock -e '.[dev,dashboard,research]'
 python -m pytest -q
-python -m inv.event_data exp001 --start 2010-01-01 --end 2025-12-31
-python -m inv.event_study exp001/aligned.csv exp001/result.json
+python -m inv.experiment combined-v1
+python -m inv.experiment combined-v2
+python -m inv.research_summary
 ```
-Use a new directory for each run; source files and hashes are retained locally. Do not publish vendor data without license review. If required data is missing, stop rather than interpolate. Historical results are exploratory; no claim of alpha. Preserve failed experiments, compare baselines, and add complexity only when evidence warrants it.
+
+Single-version commands register private local runs in ignored `.research/` and replay immediately. The summary reads the public Git registry. To update a local copy of those public cohorts run `./research.sh`. To replay one public observation without advancing it run
+
+```bash
+python -m inv.experiment combined-v1 --replay registry/20261211T214409446877Z-554b7e8964db4b6fb86f0e0ec511d810.json
+```
+
+[Architecture, assumptions, experiments and recovery](RESEARCH.md) · [Verified Actions run](https://github.com/GordonYeh39/investment/actions/runs/48882033217)
+
+Keep financial data, vendor files and credentials out of Git and Actions. The legacy local tools below are separate from the research workflow.
 
 ---
 
