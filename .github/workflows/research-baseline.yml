@@ -1,7 +1,8 @@
 name: Research runtime baseline
 on:
   push:
-    branches: [research/runtime-baseline]
+    branches: [research/runtime-baseline, research/experiment-runner, main]
+  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,27 +17,47 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install existing project
-        run: python -m pip install -e '.[dev,dashboard,research]'
-      - name: Capture runtime
-        run: |
-          python --version
-          python -m pip freeze
-          git rev-parse HEAD
-      - name: Existing unit tests
-        run: python -m pytest -q --junitxml=baseline.xml
-      - name: Public data source probe and exploratory event study
-        run: |
-          python -m inv.event_data exp001 --start 2010-01-01 --end 2025-12-31
-          python -m inv.event_study exp001/aligned.csv exp001/result.json
-          python -m inv.event_study exp001/aligned.csv exp001/replay.json
-          cmp exp001/result.json exp001/replay.json
-          python -c 'import json; r=json.load(open("exp001/result.json")); print(json.dumps({h:{k:{a:b for a,b in v.items() if a!="events"} for k,v in d.items()} for h,d in r["horizons"].items()}, indent=2))'
-      - name: Synthetic test evidence
+      - run: python -m pip install -c research.lock -e '.[dev,dashboard,research]'
+      - run: python -m pytest -q --junitxml=baseline.xml
+      - uses: actions/upload-artifact@v4
         if: always()
-        uses: actions/upload-artifact@v4
         with:
           name: baseline-test-evidence
           path: baseline.xml
-          if-no-files-found: ignore
           retention-days: 7
+  research:
+    needs: baseline
+    if: >-
+      github.ref == 'refs/heads/research/experiment-runner' &&
+      (github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'push' && startsWith(github.event.head_commit.message, 'run research')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    concurrency: research-registry
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -c research.lock -e '.[research]'
+      - name: Simulate and replay both cohorts
+        run: |
+          status=0
+          for v in combined-v1 combined-v2; do
+            echo "### $v" >> "$GITHUB_STEP_SUMMARY"
+            echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+            python -m inv.experiment "$v" --registry registry >> "$GITHUB_STEP_SUMMARY" || status=1
+            echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+          done
+          exit "$status"
+      - name: Preserve public experiment metadata including failed attempts
+        if: always() && hashFiles('registry/*.json') != ''
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- registry/*.json
+          git diff --cached --quiet && exit 0
+          git commit -m 'Record public simulation evidence'
+          git push origin HEAD:research/experiment-runner

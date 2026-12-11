@@ -20,3 +20,5 @@ dashboard_ui/dist/
 src/*.egg-info/
 **/*.egg-info/
 
+.research/
+exp001/
