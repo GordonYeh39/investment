@@ -3,34 +3,25 @@
 Research only. All balances are simulations. No brokerage connection is needed.
 
 1. Select [research/experiment-runner](https://github.com/GordonYeh39/investment/tree/research/experiment-runner) in a phone browser. Edit [RUN.md](https://github.com/GordonYeh39/investment/edit/research/experiment-runner/RUN.md) and commit to that branch with a message starting with `run research`.
-2. Open [Actions](https://github.com/GordonYeh39/investment/actions/workflows/research-baseline.yml). The run summary compares each independent $1,000 paper account and its historical simulation with buy-and-hold. Check the end date and replay status. Wait for the registry commit before starting another run.
-3. For development, edit files in GitHub or use a connected coding agent on a topic branch and open a PR. PR tests have read-only permissions. Ordinary pushes to the runner branch run tests only. Manual dispatch becomes available once the workflow exists on the default branch. Only the runner branch writes [public metadata](registry/).
+2. Open [Actions](https://github.com/GordonYeh39/investment/actions/workflows/research-baseline.yml). Run after an XNYS close and **before the next open**. Allow time for publication and the workflow commit. WAITING means incomplete data and zero new evidence. Retry in the same window when available. Use a fresh run after the next close to settle a previously frozen decision.
+3. For an independent historical check, use the message `verify history` instead. It fetches public sources in a read-only job. Normal development commits and PRs run offline tests. No recurring trigger is configured.
 
-## Longer history and automation
+[Current protocol and results](VALIDATION.md) · [Prospective attempts](prospective/attempts) · [Historical audit](evidence/validation-2026-12-10.json)
 
-[SPY dividend study, cost sensitivity and private replay](HISTORY.md) covers 2000 onward. It runs separately from the two forward index portfolios.
+The archived [registry](registry/) includes fields named paper from an earlier reconstruction model. **All legacy records are retrospective.** Two new $1,000 simulated SPY books start only on the first valid observation. Historical runs cannot advance them.
 
-The workflow includes a Tuesday–Saturday 15:37 UTC trigger for the previous US session. GitHub requires the workflow on the default branch before scheduled execution starts. Until then use the phone trigger above. Scheduled jobs test and update the dedicated runner branch. Protect its write access and keep that branch available. Holidays can repeat a cutoff without adding fills.
+## Reproduce locally
 
-## Reproduce from a Git checkout
-
-Use Python 3.12 on Linux in a clean virtual environment.
+Use Python 3.12 on Linux in a clean environment with a private working directory. The last two commands need the original private snapshot restored as described in [HISTORY.md](HISTORY.md).
 
 ```bash
-python -m pip install -c research.lock -e '.[dev,dashboard,research]'
+python -m pip install -c research.lock -r reference.lock -e '.[dev,dashboard,research]'
 python -m pytest -q
-python -m inv.experiment combined-v1
-python -m inv.experiment combined-v2
-python -m inv.research_summary
+python -m inv.history_verify evidence/spy-2026-12-10.json
+python -m inv.validate_research --check
 ```
 
-Single-version commands register private local runs in ignored `.research/` and replay immediately. The summary reads the public Git registry. To update a local copy of those public cohorts run `./research.sh`. To replay one public observation without advancing it run
-
-```bash
-python -m inv.experiment combined-v1 --replay registry/20261211T214409446877Z-554b7e8964db4b6fb86f0e0ec511d810.json
-```
-
-[Architecture, assumptions, experiments and recovery](RESEARCH.md) · [Verified Actions run](https://github.com/GordonYeh39/investment/actions/runs/48882033217)
+Without the snapshot, use `python -m inv.history_verify evidence/spy-2026-12-10.json --fresh` and pass the first printed manifest path to `python -m inv.validate_research PATH --check`. Vendor revisions may prevent matching. The legacy index study remains documented in [RESEARCH.md](RESEARCH.md).
 
 Keep financial data, vendor files and credentials out of Git and Actions. The legacy local tools below are separate from the research workflow.
 

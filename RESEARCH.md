@@ -1,3 +1,5 @@
+> Archived experiment. All index cohort and paper fields below are retrospective. See [current protocol](VALIDATION.md).
+
 # Research architecture and evidence
 
 ## EXP-001 · event study

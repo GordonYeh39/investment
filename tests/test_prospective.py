@@ -70,3 +70,76 @@ def test_control_limits(frame):
     adj = frame.adj.to_numpy()
     assert kernel.constant_mix(adj, 0)["nav"] == 1000
     assert kernel.constant_mix(adj, 1)["nav"] == round(2000 * 0.999 / 1.001, 2)
+
+
+def test_training_control_does_not_see_future(frame):
+    frame.index = pd.bdate_range("2019-08-01", periods=len(frame))
+    base = kernel.evaluate(frame)
+    frame.loc["2020":, "VIX"] = 80.0
+    frame.loc["2020":, "SPX"] = 60.0
+    changed = kernel.evaluate(frame)
+    for v in kernel.VERSIONS:
+        assert base[v]["training_weight"] == changed[v]["training_weight"]
+        assert base[v]["training"] == changed[v]["training"]
+        assert base[v]["training_mix"] == changed[v]["training_mix"]
+        assert base[v]["entries"] != changed[v]["entries"]
+
+
+def test_separate_workflow_attempts(frame, monkeypatch, tmp_path):
+    import json
+    from datetime import datetime
+
+    class Clock(datetime):
+        instant = after(frame, 74)
+
+        @classmethod
+        def now(cls, tz=None):
+            return cls.instant
+
+    class Receipt:
+        def raise_for_status(self):
+            return self
+
+        def json(self):
+            return {
+                "head_sha": "parent",
+                "head_branch": "research/experiment-runner",
+                "conclusion": "success",
+                "updated_at": str(after(frame, 74) + pd.Timedelta(minutes=1)),
+                "run_started_at": str(after(frame, 74) - pd.Timedelta(minutes=1)),
+            }
+
+    def metadata(*args):
+        if "--format=%cI" in args:
+            return str(after(frame, 74))
+        if "--format=%ce" in args:
+            return "41898282+github-actions[bot]@users.noreply.github.com"
+        return "parent"
+
+    for key, value in {
+        "GITHUB_ACTIONS": "true",
+        "GITHUB_REF": "refs/heads/research/experiment-runner",
+        "GITHUB_RUN_ATTEMPT": "1",
+        "GITHUB_REPOSITORY": "test/test",
+        "GH_TOKEN": "dummy",
+    }.items():
+        monkeypatch.setenv(key, value)
+    monkeypatch.setattr(p, "datetime", Clock)
+    monkeypatch.setattr(p, "ROOT", tmp_path / "ledger")
+    monkeypatch.setattr(p.history, "ROOT", tmp_path / "local")
+    monkeypatch.setattr(p, "git", metadata)
+    monkeypatch.setattr(p.httpx, "get", lambda *args, **kwargs: Receipt())
+    monkeypatch.setattr(p, "download", lambda k: b"observation_date,value\n2024-07-12,1\n")
+    monkeypatch.setattr(p.history, "fetch", lambda url: b"fixture")
+    monkeypatch.setattr(p.history, "market", lambda raw, day: (frame.loc[:day], {}))
+    for i in [74, 75]:
+        Clock.instant = after(frame, i)
+        monkeypatch.setenv("GITHUB_RUN_ID", str(i))
+        p.main()
+    paths = sorted((p.ROOT / "decisions").glob("*.json"))
+    assert len(paths) == 2
+    first, last = [json.loads(path.read_bytes()) for path in paths]
+    for v in kernel.VERSIONS:
+        assert first["books"][v]["fills"] == 0
+        assert last["books"][v]["settled"] == "buy"
+        assert last["books"][v]["fills"] == 1

@@ -1,3 +1,5 @@
+> Archived experiment. All index cohort and paper fields below are retrospective. See [current protocol](VALIDATION.md).
+
 # SPY dividend study · 2000 to December 10, 2026
 
 [Machine-readable results](evidence/spy-2026-12-10.json) · [Hosted portfolio verification](https://github.com/GordonYeh39/investment/actions/runs/48883897720)
