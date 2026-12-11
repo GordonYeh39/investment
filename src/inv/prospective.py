@@ -90,6 +90,41 @@ def git(*args):
     return subprocess.check_output(["git", *args], text=True).strip()
 
 
+def receipt_for(last: Path, engine: str):
+    previous = json.loads(last.read_bytes())
+    if git("log", "-1", "--format=%P", "--", str(last)) != previous["commit"]:
+        raise ValueError("decision edited or invalid parent")
+    if previous["engine"] != engine:
+        raise ValueError("new version required")
+    committed = pd.Timestamp(git("log", "-1", "--format=%cI", "--", str(last)))
+    run_id, attempt = previous["run"].split("-")
+    if not run_id.isdigit() or not attempt.isdigit():
+        raise ValueError("invalid run id")
+    receipt = (
+        httpx.get(
+            f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{run_id}/attempts/{attempt}",
+            headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"]},
+            timeout=20,
+        )
+        .raise_for_status()
+        .json()
+    )
+    if (
+        receipt["head_sha"] != previous["commit"]
+        or receipt["conclusion"] != "success"
+        or receipt["head_branch"] != "research/experiment-runner"
+        or git("log", "-1", "--format=%ce", "--", str(last))
+        != "41898282+github-actions[bot]@users.noreply.github.com"
+    ):
+        raise ValueError("unverified prior workflow")
+    published = pd.Timestamp(receipt["updated_at"])
+    if not pd.Timestamp(receipt["run_started_at"]) <= pd.Timestamp(previous["frozen"]) <= published:
+        raise ValueError("timestamp outside originating run")
+    if published >= CAL.session_open(previous["target"]):
+        committed = None
+    return previous, committed
+
+
 def main():
     if (
         os.getenv("GITHUB_ACTIONS") != "true"
@@ -117,42 +152,8 @@ def main():
         files = sorted(path.parent.glob("*.json"))
         if files:
             last = files[-1]
-            previous = json.loads(last.read_bytes())
-            if git("log", "-1", "--format=%P", "--", str(last)) != previous["commit"]:
-                raise ValueError("decision edited or invalid parent")
-            if previous["engine"] != engine:
-                raise ValueError("new version required")
-            committed = pd.Timestamp(git("log", "-1", "--format=%cI", "--", str(last)))
             stage = "prior workflow receipt"
-            run_id, attempt = previous["run"].split("-")
-            if not run_id.isdigit() or not attempt.isdigit():
-                raise ValueError("invalid run id")
-            receipt = (
-                httpx.get(
-                    f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{run_id}/attempts/{attempt}",
-                    headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"]},
-                    timeout=20,
-                )
-                .raise_for_status()
-                .json()
-            )
-            if (
-                receipt["head_sha"] != previous["commit"]
-                or receipt["conclusion"] != "success"
-                or receipt["head_branch"] != "research/experiment-runner"
-                or git("log", "-1", "--format=%ce", "--", str(last))
-                != "41898282+github-actions[bot]@users.noreply.github.com"
-            ):
-                raise ValueError("unverified prior workflow")
-            published = pd.Timestamp(receipt["updated_at"])
-            if (
-                not pd.Timestamp(receipt["run_started_at"])
-                <= pd.Timestamp(previous["frozen"])
-                <= published
-            ):
-                raise ValueError("timestamp outside originating run")
-            if published >= CAL.session_open(previous["target"]):
-                committed = None
+            previous, committed = receipt_for(last, engine)
             log["prior"] = digest(last.read_bytes())
         raw = {}
         urls = history.urls(day)

@@ -30,7 +30,7 @@ jobs:
     if: >-
       (github.ref == 'refs/heads/research/experiment-runner' &&
       (github.event_name == 'workflow_dispatch' ||
-      (github.event_name == 'push' && startsWith(github.event.head_commit.message, 'run research'))))
+      (github.event_name == 'push' && (startsWith(github.event.head_commit.message, 'run research') || startsWith(github.event.head_commit.message, 'observe core')))))
     runs-on: ubuntu-latest
     timeout-minutes: 12
     concurrency: research-registry
@@ -47,11 +47,12 @@ jobs:
       - run: python -m pip install -c research.lock -e '.[research]'
       - name: Observe one prospective session
         env:
+          CORE_RUN: ${{ startsWith(github.event.head_commit.message, 'observe core') }}
           GH_TOKEN: ${{ github.token }}
         run: ./research.sh | tee -a "$GITHUB_STEP_SUMMARY"
         shell: bash
       - name: Preserve attempts and frozen decisions
-        if: always() && hashFiles('prospective/attempts/*.json') != ''
+        if: always() && hashFiles('prospective/**/attempts/*.json') != ''
         run: |
           git config user.name github-actions[bot]
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

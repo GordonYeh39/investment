@@ -29,3 +29,5 @@ UTC / task ID / branch and commit / exact action / expected vs actual / test or 
 2026-12-11 UTC · T05 · a884afd frozen before ETF panel extraction. Reconciled ead1c34 after a non-fast-forward refusal. No results yet.
 
 2026-12-11 UTC · T02 original ZIP recovered from owner-only storage and validated byte-identically in isolated environment under sandbox network restrictions. T06 FAIL on conflicting long-run price records. T07/T08 [EXP-003](evidence/exp003.json) used c589bc9 preregistration checkpoint and 5,513 sessions. Both candidate tests FAIL superiority vs 60/40. No threshold changes.
+
+T01/T03 · prospective core-v1 launch protocol frozen before first run. Uses a fixed publication lag and separate ledgers. T02 EXP-003 second owner-only archive independently restored and replayed offline with identical results.

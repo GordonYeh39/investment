@@ -26,3 +26,5 @@ For each open finding, record containment, cause or unknown, corrective change, 
 R03/R06 · EXP-003 protocol a884afd preregistered. Multiplicity and realized outcomes pending.
 
 R04 · FAIL long-history consistency. Quarantined both indices. R06/R08 · 251 months, two prespecified contrasts, neither rejects after Holm. 48 new sleeve entries excluding inception. R07 · original snapshot recovered from off-host storage, exact offline replay. R10 remains open pending a timestamped live observation.
+
+R05/R10/R12 · six matched simulated portfolios implemented. Pre-open receipt and missed-mark rejection covered by synthetic tests. Real observation and future settlement pending.
