@@ -42,3 +42,7 @@ R0 timing · amendment e4949e6 fetched after preregistration and local evaluatio
 * T02 PASS for the two frozen historical archives. Owner-only off-host storage, clean restore and exact replay in separate environment under network restriction. No automatic backup. Ephemeral runner raw payloads remain a gap. E1 PARTIAL, T06 FAIL pending historical source adjudication.
 * E0 PASS for exercised read-only workflow and mobile trigger. E2 PARTIAL. T04 bill math and T08 Holm independently checked. T07 exploratory superiority FAIL. See [EXP-003](EXP003.md) and hashed evidence. R0 BLOCKED until independent review of [source and decision register](PRIOR_ART_REGISTER.md). No sign-off inferred. E4 BLOCKED, E5 prospective performance unavailable.
 * Resume by checking remote changes and Actions, reviewing R0 gaps and verifying publication receipts against the frozen benchmark code. No scheduled or real-money action.
+
+## 2026-12-11 UTC · R0 evidence checkpoint
+
+Fetched d026ccb and verified a clean baseline, 70 tests. [R0 supplement](research/R0-evidence.md) contrasts implementable results with spanning alpha, reviews opposing replication findings and checks licensed data boundaries. No strategy trial, schedule or ledger update. R0 BLOCKED on independent review. Next independent task is T06 integrity localization on frozen source pairs, before any use of the 50-year series. Compare missing and extra dates, concentration by era, adjacent-session alignment and rounding. Do not fill, shift, splice or choose the most favorable source.

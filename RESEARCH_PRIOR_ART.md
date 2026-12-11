@@ -28,3 +28,7 @@ Existing SPY drawdown/VIX 5/20-day rules are negative controls, not privileged c
 ## Source register schema
 ID | citation/URL | date/version | institution/authors | strategy family | exact rule available? | dataset/code/license | empirical scope | cost/lag assumptions | contradictory evidence | transfer constraints | disposition | necessary incremental test | reviewer.
 Keep generic public citations only here; private portfolio relevance and account data stay private. No secrets or proprietary documents in public Git.
+
+## Research supplements
+
+Read the [initial decision register](PRIOR_ART_REGISTER.md) with the [cross-source evidence and review questions](research/R0-evidence.md). The latter resolves selected access gaps including the Nasdaq methodology and independent volatility-management critiques. R0 is pending independent review. No new allocation test is approved.
