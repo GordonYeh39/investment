@@ -1,5 +1,7 @@
 # Investment research from a phone
 
+**Agent handoff and project control:** [AGENTS.md](AGENTS.md) · [PLAN.md](PLAN.md) · [STATE.md](STATE.md) · [REVIEWS.md](REVIEWS.md). Read these before development and update the checkpoint after verified work.
+
 Research only. All balances are simulations. No brokerage connection is needed.
 
 1. Select [research/experiment-runner](https://github.com/GordonYeh39/investment/tree/research/experiment-runner) in a phone browser. Edit [RUN.md](https://github.com/GordonYeh39/investment/edit/research/experiment-runner/RUN.md) and commit to that branch with a message starting with `run research`.

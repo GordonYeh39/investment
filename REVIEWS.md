@@ -1,0 +1,24 @@
+# Independent review and corrective actions
+
+Review checkpoint 2026-12-12, anchor ddad648. Findings are engineering/research review, not evidence of direct access to Codex session. Verify against current HEAD before implementation. Preserve findings after closure; attach commit/run and remaining limitations.
+
+| ID | Status | Finding and acceptance |
+|---|---|---|
+| R01 | IMPLEMENTED, forward not yet proven | Separate hindsight replay and actual prospective observations; shared receipt-gated path, no reconstructed fills; prove first real observation and settlement (T01) |
+| R02 | IMPLEMENTED for active kernel | Historical and prospective share Book/signals/settle; compare against frozen legacy and Backtrader; retain temporal-isolation tests |
+| R03 | PARTIAL | Backtrader parity confirmed; research literature and reference implementations for new candidates before extending custom logic (T05) |
+| R04 | PARTIAL | 26+ years actual SPY study and independent hosted audit; pre-2020 cross-source assurance weaker, 50-year SPX/Nasdaq target outstanding (T06) |
+| R05 | PARTIAL | Exposure matched historical control; add prospective benchmark ledger, cash yield, executable price/latency realism (T03/T04) |
+| R06 | OPEN | All historical dates previously viewed; preregister future tests and quantify uncertainty/multiplicity, no retrospective OOS claims (T05/T08) |
+| R07 | PARTIAL | Private local restore reported; off-host private backup and independent offline replay not proven (T02) |
+| R08 | OPEN | 0.274/0.107 monthly entries far below research objective; preserve negative controls, research broader candidates rather than force frequency (T05/T07) |
+| R09 | IMPLEMENTED | Recurring workflow removed; keep on-demand. Public registry only non-sensitive generic metadata; protect private assets |
+| R10 | OPEN | Forward attempt WAITING due to stale FRED; resolve observed publication latency without weakening source gate (T01) |
+| R11 | OPEN | Portfolio core + tactical research, cash/reallocation, risk attribution and matched alternatives not yet implemented (T07) |
+| R12 | OPEN | Code inspection: active prospective Book uses total-return proxy and modeled close; do not label as quote-executable paper; verify explicit accounting and synchronized benchmarks before E3 pass |
+| R13 | OPEN | Verify prospective receipt trust boundary, stale or altered state, workflow failure propagation, no write path, and content hashes across dependency versions; add targeted tests (T09) |
+
+Evidence: [latest 64-test run](https://github.com/GordonYeh39/investment/actions/runs/48886115070), [historical audit](https://github.com/GordonYeh39/investment/actions/runs/48885727542), [validation](VALIDATION.md), [kernel](src/inv/kernel.py), [prospective](src/inv/prospective.py).
+
+## Review loop
+For each open finding, record containment, cause or unknown, corrective change, regression case, actual execution evidence and independent review. A proposed fix is not CLOSED. Reopen when assumptions fail. Reviewer and developer may use this file as asynchronous handoff, not as a claim of direct session messaging. Do not include private details.
