@@ -22,3 +22,5 @@ Evidence: [latest 64-test run](https://github.com/GordonYeh39/investment/actions
 
 ## Review loop
 For each open finding, record containment, cause or unknown, corrective change, regression case, actual execution evidence and independent review. A proposed fix is not CLOSED. Reopen when assumptions fail. Reviewer and developer may use this file as asynchronous handoff, not as a claim of direct session messaging. Do not include private details.
+
+R03/R06 · EXP-003 protocol a884afd preregistered. Multiplicity and realized outcomes pending.

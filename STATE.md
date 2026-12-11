@@ -25,3 +25,5 @@ T01 source availability and T02 private backup; if blocked, proceed with T04 cas
 
 ## Checkpoint template (append or update current section, retain evidence)
 UTC / task ID / branch and commit / exact action / expected vs actual / test or run IDs / source/config hashes / status PASS FAIL BLOCKED / limitations and RCA / next executable action. Keep private specifics out of public docs.
+
+2026-12-11 UTC · T05 · a884afd frozen before ETF panel extraction. Reconciled ead1c34 after a non-fast-forward refusal. No results yet.
