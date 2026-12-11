@@ -46,3 +46,5 @@ R0 timing · amendment e4949e6 fetched after preregistration and local evaluatio
 ## 2026-12-11 UTC · R0 evidence checkpoint
 
 Fetched d026ccb and verified a clean baseline, 70 tests. [R0 supplement](research/R0-evidence.md) contrasts implementable results with spanning alpha, reviews opposing replication findings and checks licensed data boundaries. No strategy trial, schedule or ledger update. R0 BLOCKED on independent review. Next independent task is T06 integrity localization on frozen source pairs, before any use of the 50-year series. Compare missing and extra dates, concentration by era, adjacent-session alignment and rounding. Do not fill, shift, splice or choose the most favorable source.
+
+2026-12-11 UTC · T06 after 81e3968. [Source audit](research/T06-source-review.md) and independent Decimal recount agree. Third-source coverage resolves which values are corroborated, not original vintage or cause. Both indices still FAIL unrestricted use. 77 local tests PASS. No change to the frozen histories, portfolios or plan. Next R0 task is checking methodology against actual implementation and documenting what the evidence cannot authorize.
