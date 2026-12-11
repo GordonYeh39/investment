@@ -90,7 +90,11 @@ def spy(raw, days):
     expected = close / (close.shift() - dividends.reindex(days, fill_value=0)) - 1
     if not np.allclose(adj.pct_change().iloc[1:], expected.iloc[1:], rtol=0, atol=0.00001):
         raise ValueError("adjustment mismatch")
-    return adj, len(divs)
+    # Construct a stable reinvested series. Vendor adjustment rounding varies across requests.
+    # Reinvest distributions at the ex-date close with fractional shares.
+    gross = (close + dividends.reindex(days, fill_value=0)) / close.shift()
+    growth = gross.fillna(1).cumprod()
+    return valid(growth, days), len(divs)
 
 
 def market(raw, end):
@@ -119,10 +123,17 @@ def market(raw, end):
 def stats(nav):
     values = np.r_[1000.0, nav]
     returns = values[1:] / values[:-1] - 1
+    downside = np.sqrt(np.mean(np.minimum(returns, 0) ** 2))
+    cagr = (nav[-1] / 1000) ** (252 / len(nav)) - 1
+    drawdown = (values / np.maximum.accumulate(values) - 1).min()
     return {
+        "sortino_zero": round(float(returns.mean() / downside * np.sqrt(252)), 4)
+        if downside
+        else None,
+        "calmar": round(float(cagr / -drawdown), 4) if drawdown else None,
         "nav": round(float(nav[-1]), 2),
-        "cagr": round(float((nav[-1] / 1000) ** (252 / len(nav)) - 1), 6),
-        "max_drawdown": round(float((values / np.maximum.accumulate(values) - 1).min()), 6),
+        "cagr": round(float(cagr), 6),
+        "max_drawdown": round(float(drawdown), 6),
         "sharpe_zero": round(float(returns.mean() / returns.std(ddof=1) * np.sqrt(252)), 4)
         if returns.std(ddof=1) > 0
         else None,
@@ -133,17 +144,33 @@ def portfolio(adj, signals, hold, bps):
     cost = bps / 10000
     cash, units, exit_at = 1000.0, 0.0, None
     curve = []
+    exposure = 0
+    entry = 0.0
+    closed = []
     fills = []
     for i in range(75, len(adj)):
         if units and i == exit_at:
             cash, units = units * adj[i] * (1 - cost), 0.0
+            closed.append(cash - entry)
             fills.append([i, "sell"])
         elif not units and signals[i - 1]:
+            entry = cash
             units, cash = cash / (adj[i] * (1 + cost)), 0.0
             exit_at = i + hold
             fills.append([i, "buy"])
+        exposure += int(units > 0)
         curve.append(cash + units * adj[i] * (1 - cost))
-    return {**stats(curve), "fills": len(fills), "trajectory": digest(encode([curve, fills]))}
+    gains = sum(x for x in closed if x > 0)
+    losses = -sum(x for x in closed if x < 0)
+    return {
+        **stats(curve),
+        "exposure": round(exposure / len(curve), 6),
+        "closed": len(closed),
+        "win_rate": round(sum(x > 0 for x in closed) / len(closed), 6) if closed else None,
+        "profit_factor": round(float(gains / losses), 4) if losses else None,
+        "fills": len(fills),
+        "trajectory": digest(encode([curve, fills])),
+    }
 
 
 def study(raw, end):
@@ -156,7 +183,19 @@ def study(raw, end):
             name: portfolio(adj, signal, hold, cost) for name, hold in HOLDS.items()
         }
         results[str(cost)]["benchmark"] = portfolio(adj, np.ones(len(adj), bool), len(adj), cost)
-    return {"audit": audit, "per_side_bps": results}
+    windows = {}
+    for year in (2000, 2010, 2020):
+        start = max(75, int(f.index.searchsorted(pd.Timestamp(year, 1, 1))))
+        stop = int(f.index.searchsorted(pd.Timestamp(year + 10, 1, 1)))
+        segment = adj[start - 75 : stop]
+        flags = signal[start - 75 : stop]
+        windows[str(year)] = {
+            name: portfolio(segment, flags, hold, 10) for name, hold in HOLDS.items()
+        }
+        windows[str(year)]["benchmark"] = portfolio(
+            segment, np.ones(len(segment), bool), len(segment), 10
+        )
+    return {"audit": audit, "per_side_bps": results, "independent_windows": windows}
 
 
 def run(end, replay=None, root=ROOT):

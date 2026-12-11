@@ -86,3 +86,17 @@ def test_reference_mismatch(monkeypatch):
         raw[k] = pd.DataFrame({"observation_date": days, k: price}).to_csv(index=False).encode()
     with pytest.raises(ValueError, match="disagreement"):
         history.market(raw, "2020-06-30")
+
+
+def test_round_trip_stats_and_no_trades():
+    adj = np.ones(90) * 100.0
+    flags = np.zeros(90, dtype=bool)
+    idle = history.portfolio(adj, flags, 5, 10)
+    assert idle["exposure"] == 0 and idle["win_rate"] is None and idle["calmar"] is None
+    flags[[74, 80]] = True
+    adj[80] = 110
+    adj[86] = 95
+    r = history.portfolio(adj, flags, 5, 0)
+    assert r["win_rate"] == 0.5 and r["closed"] == 2
+    assert r["profit_factor"] == round(100 / 55, 4)
+    assert r["exposure"] == round(10 / 15, 6)
