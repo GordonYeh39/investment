@@ -20,12 +20,12 @@ def summary(root):
             print("No run" if not row else "Failed at " + " / ".join(map(str, row["failure"])))
             continue
         result = row["result"]
-        print(f"Through {result['end']} · paper start {row['anchor']}\n")
+        print(f"Through {result['end']} · retrospective reconstruction from {row['anchor']}\n")
         print("| USD | Strategy | Index | Fills |")
         print("|---|---:|---:|---:|")
         for key in ("paper", "historical"):
             r = result[key]
-            print(f"| {key} | {r['nav']:.2f} | {r['benchmark']:.2f} | {r['fills']} |")
+            print(f"| legacy {key} | {r['nav']:.2f} | {r['benchmark']:.2f} | {r['fills']} |")
         print("\n" + ("Replay verified" if "replay" in row else "Replay pending"))
         print()
 

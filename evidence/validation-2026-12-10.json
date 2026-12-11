@@ -1,0 +1,136 @@
+{
+  "backtrader": "1.9.78.123",
+  "chronological": {
+    "buy_hold": {
+      "cagr": 0.133276,
+      "calmar": 0.3955,
+      "max_drawdown": -0.336998,
+      "nav": 2378.22,
+      "sharpe_zero": 0.7227,
+      "sortino_zero": 1.0201
+    },
+    "cash_zero": {
+      "cagr": 0.0,
+      "calmar": null,
+      "max_drawdown": 0.0,
+      "nav": 1000.0,
+      "sharpe_zero": null,
+      "sortino_zero": null
+    },
+    "spy-20-v1": {
+      "cost_stress": {
+        "0": 1139.72,
+        "10": 1119.39,
+        "25": 1089.57,
+        "5": 1129.51
+      },
+      "diagnostic_realized_mix": {
+        "cagr": 0.01413,
+        "calmar": 0.3772,
+        "max_drawdown": -0.037457,
+        "nav": 1102.04,
+        "sharpe_zero": 0.7133,
+        "sortino_zero": 1.0059
+      },
+      "entries": 9,
+      "entries_per_month": 0.1071,
+      "months": 84,
+      "test": {
+        "cagr": 0.016421,
+        "calmar": 0.058,
+        "max_drawdown": -0.283002,
+        "nav": 1119.39,
+        "sharpe_zero": 0.1882,
+        "sortino_zero": 0.2734
+      },
+      "test_exposure": 0.0991404011461318,
+      "training": {
+        "cagr": 0.009032,
+        "calmar": 0.0226,
+        "max_drawdown": -0.39927,
+        "nav": 1193.44,
+        "sharpe_zero": 0.1341,
+        "sortino_zero": 0.198
+      },
+      "training_mix": {
+        "cagr": 0.016663,
+        "calmar": 0.3777,
+        "max_drawdown": -0.044122,
+        "nav": 1121.24,
+        "sharpe_zero": 0.7135,
+        "sortino_zero": 1.0062
+      },
+      "training_weight": 0.11702986279257466
+    },
+    "spy-5-v1": {
+      "cost_stress": {
+        "0": 1259.58,
+        "10": 1202.95,
+        "25": 1122.74,
+        "5": 1230.94
+      },
+      "diagnostic_realized_mix": {
+        "cagr": 0.009411,
+        "calmar": 0.3765,
+        "max_drawdown": -0.024999,
+        "nav": 1067.01,
+        "sharpe_zero": 0.7129,
+        "sortino_zero": 1.0054
+      },
+      "entries": 23,
+      "entries_per_month": 0.2738,
+      "months": 84,
+      "test": {
+        "cagr": 0.027043,
+        "calmar": 0.102,
+        "max_drawdown": -0.265051,
+        "nav": 1202.95,
+        "sharpe_zero": 0.2784,
+        "sortino_zero": 0.4214
+      },
+      "test_exposure": 0.0659025787965616,
+      "training": {
+        "cagr": -0.012515,
+        "calmar": -0.0232,
+        "max_drawdown": -0.539852,
+        "nav": 780.61,
+        "sharpe_zero": -0.0572,
+        "sortino_zero": -0.0802
+      },
+      "training_mix": {
+        "cagr": 0.010513,
+        "calmar": 0.3766,
+        "max_drawdown": -0.027911,
+        "nav": 1075.1,
+        "sharpe_zero": 0.713,
+        "sortino_zero": 1.0055
+      },
+      "training_weight": 0.07364810330912026
+    }
+  },
+  "end": "2026-12-10",
+  "inputs": {
+    "SPX_excluded": 1,
+    "SPX_max_difference": 0.07,
+    "VIX_excluded": 35,
+    "VIX_max_difference": 0.0,
+    "cross_checked": 1745,
+    "data": "7ed4efa8379d9b2f00d91310acdba69bc86aa5a2f4ddae4dee3a1ad0cf528366",
+    "dividends": 108,
+    "sessions": 6776
+  },
+  "reference": {
+    "spy-20-v1": {
+      "fills": 75,
+      "marks": 6701,
+      "max_error_usd": 3.4583536034915596e-10,
+      "nav": 1335.92
+    },
+    "spy-5-v1": {
+      "fills": 192,
+      "marks": 6701,
+      "max_error_usd": 3.9256065065274015e-10,
+      "nav": 939.03
+    }
+  }
+}
