@@ -7,3 +7,7 @@ Use the prior XNYS session's validated ETF distributions, split checks and cash 
 Submit an on-demand observation after each close before the following open. The decision is eligible only if the initiating workflow succeeded and the receipt and commit precede its deadline. Settlement becomes observable after the following session's close because of the publication lag. Missing a required daily mark blocks continuity. Keep the history and review gaps before creating another version. A green freeze alone proves no performance.
 
 Log all observed paths including failures. First descriptive checkpoint after twelve complete observed months. Use the preregistered pair of comparisons and block-based inference only after sufficient independent observations and reviewer agreement on power and risk limits. Treat correlated sleeve switches as dependent. Report distinct opportunity months separately. No approval to trade and no automatic promotion.
+
+## R0 hold before launch
+
+The hosted workflow can observe only the cash, SPY and 60/40 benchmark pilot. No candidate targets are computed by this path. The full six-book protocol is synthetic-test only until review. Any subsequently approved comparison must start all six together under a separate version. Do not compare candidate returns to the earlier pilot as if synchronized.

@@ -67,3 +67,9 @@ def test_month_end_and_no_lookahead():
 def test_bootstrap_null():
     tests = core.inference(np.zeros((24, 2)))
     assert all(x["holm"] == 1 and x["annual_difference"] == 0 for x in tests)
+
+
+def test_benchmark_only_excludes_unreviewed_candidates():
+    f = fixture().loc[:"2026-12-10"]
+    record = live.observe(f, pd.Timestamp("2026-12-11T22:00Z"), benchmarks_only=True)
+    assert set(record["books"]) == set(record["pending"][0]["weights"]) == {"cash", "core", "spy"}

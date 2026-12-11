@@ -11,7 +11,7 @@ from inv import core, history, kernel
 from inv import prospective as p
 from inv.experiment import digest, encode, save
 
-ROOT = Path("prospective/core-v1")
+ROOT = Path("prospective/benchmark-v1")
 NAMES = ("cash", "spy", "core", "equal", "trend", "matched")
 
 
@@ -39,13 +39,14 @@ def weights(data: pd.DataFrame) -> dict:
     }
 
 
-def observe(data: pd.DataFrame, now, prior=None, receipt=None) -> dict:
+def observe(data: pd.DataFrame, now, prior=None, receipt=None, *, benchmarks_only=False) -> dict:
     asof, target, deadline = cutoff(now)
     if now >= deadline or str(data.index[-1].date()) != asof:
         raise ValueError("stale or late")
     launch = prior is None
     queue = []
-    books = {name: {"values": [0, 0, 0, 0, 1000.0], "nav": 1000.0, "fees": 0.0} for name in NAMES}
+    cohort = NAMES[:3] if benchmarks_only else NAMES
+    books = {name: {"values": [0, 0, 0, 0, 1000.0], "nav": 1000.0, "fees": 0.0} for name in cohort}
     marked = None
     start = target
     if prior:
@@ -57,6 +58,8 @@ def observe(data: pd.DataFrame, now, prior=None, receipt=None) -> dict:
             or (old, oldtarget) != (prior["asof"], prior["target"])
         ):
             raise ValueError("unverified prior receipt")
+        if set(prior["books"]) != set(cohort):
+            raise ValueError("cohort changed")
         start = prior["start"]
         if asof <= old or (
             asof >= start
@@ -87,7 +90,11 @@ def observe(data: pd.DataFrame, now, prior=None, receipt=None) -> dict:
                 }
     # Monthly rebalances use the last completed month and execute two sessions later.
     if launch or data.index[-1].month != p.CAL.next_session(asof).month:
-        w = weights(data)
+        w = (
+            {"cash": [0] * 4, "spy": [1, 0, 0, 0], "core": [0.6, 0, 0.4, 0]}
+            if benchmarks_only
+            else weights(data)
+        )
         if not launch:
             w.pop("spy")
         queue.append({"target": target, "weights": w})
@@ -147,7 +154,7 @@ def main():
         stage = "validation"
         data, events = core.panel(folder, asof)
         stage = "observation"
-        record = observe(data, datetime.now(timezone.utc), prior, receipt)
+        record = observe(data, datetime.now(timezone.utc), prior, receipt, benchmarks_only=True)
         save(path, encode({**record, **log, "engine": engine, "distributions": events}))
         log["status"] = "recorded"
         print(
