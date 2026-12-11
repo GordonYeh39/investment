@@ -60,3 +60,5 @@ Fetched d026ccb and verified a clean baseline, 70 tests. [R0 supplement](researc
 **Next:** independent R0 review of the linked decision tables, especially nominal exposure vs portfolio risk, payable cash and permitted source vintages. T06 needs provider-vintage records. T01 needs a future eligible close. Use the frozen on-demand pilot only, after close and before next open. Check for revisions and receipt failure first. E3/E4 remain BLOCKED. No new experimental authorization. PLAN priorities unchanged.
 
 2026-12-11 UTC · Relative measurement R0 methods reviewed at 125ce2a. Baseline 86 tests PASS. Next implement synthetic synchronized comparisons and isolated private adapter. New strategy gate still BLOCKED.
+
+2026-12-11 UTC · R14 implementation after cda9572. 96 local tests PASS. Separate synthetic private runtime PASS outside sandbox. Next verify Actions install and reproducibility, document provider trust boundary. No actual or prospective observations.
