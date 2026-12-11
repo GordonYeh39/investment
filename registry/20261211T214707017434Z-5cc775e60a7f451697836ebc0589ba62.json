@@ -1,0 +1,34 @@
+{
+  "anchor": "2026-12-11",
+  "commit": "48b005925b635b354539c4798d8e409566b0ed94",
+  "engine": "e05b7ef9b858e69298f2f797610a56ac4ae3362080bcb4774a960770e4357d0b",
+  "replay": "20261211T214647655465Z-944315e99bbd4f579f5482b97ea48880.json",
+  "result": {
+    "data": "6df5ce7c89ca0f88f026ba9696271fd9f12d3a4911720af8fbfdd1df514b6077",
+    "end": "2026-12-10",
+    "historical": {
+      "benchmark": 2569.83,
+      "drawdown": -0.093584,
+      "fills": 15,
+      "nav": 1285.72,
+      "position": "long",
+      "sessions": 1670,
+      "trajectory": "1b9d00b7a68e63182b5c69616515ce2ded77446b36b44332e85dd70b3a728836"
+    },
+    "paper": {
+      "benchmark": 1000,
+      "drawdown": 0.0,
+      "fills": 0,
+      "nav": 1000,
+      "position": "cash",
+      "sessions": 0,
+      "trajectory": "586ffb909b0bba2aacc4d34937062d2b3c9cb6c81d2f794c686ad550b192d8dc"
+    }
+  },
+  "sources": {
+    "SP500": "d8f0eda649f088e882280d56c00770264028bf39cde2b8db624f128ef898cb60",
+    "VIXCLS": "5410fe41200f1e95dbdf871ac74ea311220a30fa78821837257399fca19aa55a"
+  },
+  "utc": "2026-12-11T21:47:07.017434+00:00",
+  "version": "combined-v2"
+}
