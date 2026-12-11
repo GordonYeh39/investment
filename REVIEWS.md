@@ -36,3 +36,7 @@ R03/R06 · [R0 second pass](research/R0-evidence.md) recovered the Kim–Tse–W
 R04 update · [T06](research/T06-source-review.md) reproduces original counts and isolates 35 disputed closes without third-source coverage. Seven new parser and classification cases PASS. Historical-vintage sign-off remains OPEN. Keep direct COMP response local and manual corrections disabled.
 
 R13 · frozen pilot anchor and attempt metadata checked against the repository. Additional tests cover altered receipt inputs and independent synthetic two-mark arithmetic. Remaining boundaries include trusted Git writers, production CPU rounding and unavailable future marks. R05 · compare issuer return conventions before inferring anything from published performance comparisons.
+
+R05/R12 · Partial issuer parity is not validation of fills. Source pages describe iShares closing prices since August 2020 and State Street midpoint returns. SPY variance requires decomposition before attribution.
+
+R05/R12 · [issuer follow-up](research/R0-fund-conventions.md) confirms 87 SPY event dates, one outlying payment amount, 11 of 12 market comparisons within reporting precision. SPY market gap persists after payment timing. No forced reconciliation. The model is a close proxy only. R13 synthetic missing/altered metadata and delayed holiday accounting checks plus first observed-record digest are in tests/test_benchmark_contract.py. Passing fixtures do not attest to future settlement. R0 still requires independent review.

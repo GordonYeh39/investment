@@ -32,3 +32,5 @@ Keep generic public citations only here; private portfolio relevance and account
 ## Research supplements
 
 Read the [initial decision register](PRIOR_ART_REGISTER.md) with the [cross-source evidence and review questions](research/R0-evidence.md). The latter resolves selected access gaps including the Nasdaq methodology and independent volatility-management critiques. R0 is pending independent review. No new allocation test is approved.
+
+The [ETF convention check](research/R0-fund-conventions.md) compares issuer reports to existing inputs, with a specific SPY exception and decision implications. [Index adjudication](research/T06-source-review.md) documents the unresolved 50-year quarantine. These are data and methodology checks only.
