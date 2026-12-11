@@ -1,0 +1,31 @@
+# Development and research plan — v0.5
+
+Baseline: independent review of ddad648, 2026-12-12. Generic public engineering mirror; private portfolio analysis and governance remain private. This plan is an ordered backlog, not authorization to trade.
+
+## Goal
+Build a mobile-first, reproducible research system for long-term core allocation and tactical opportunity discovery. Optimize time to reliable evidence and total risk-adjusted wealth, not code volume, backtest return or trade count. Target roughly 2–3 distinct tactical opportunities/month for research, never a required trade count.
+
+## Active backlog
+| ID | Priority | Task | Acceptance evidence |
+|---|---|---|---|
+| T01 | P0 | Prospective source availability | Validate actual after-close publication/receipt times across sessions; fail closed if late; observe real valid frozen decision before next open and subsequent modeled settlement; no retrospective fill |
+| T02 | P0 | Private off-host persistence | Authorized private snapshot backup, hashes, restore to clean independent environment with network disabled, exact replay; no public raw data |
+| T03 | P1 | Matched forward cohorts | Same start date/capital/state, incumbent/candidate + cash, total-return index and risk-matched controls; record daily NAV, holdings/cash, costs, corporate actions, stale marks, missed observations |
+| T04 | P1 | Cash yields and costs | Historical available-at-time cash yield, explicit accrual and execution assumptions, cost stress, independent accounting tests |
+| T05 | P1 | Research candidate selection | Review primary papers and mature implementations, document prior art, hypothesis, primary metric, search budget, risk, preregistered split and benchmark before testing |
+| T06 | P1 | Long history data | Target 1976–2025 SPX and Nasdaq Composite (50 years); verify inception, missing sessions, corporate actions, cross-source overlap, data vintages, index vs investable proxy distinctions |
+| T07 | P1 | Portfolio research | Generic core allocation and tactical overlay interfaces; matched hold/cash/reallocation alternatives, factor/sector overlap, turnover, concentration, stress. Private actual portfolio input only through authorized private channel |
+| T08 | P1 | Statistical validation | Block bootstrap uncertainty, walk-forward, appropriate purge/embargo, multiple testing / DSR / PBO when suitable; no viewed data labeled untouched |
+| T09 | P1 | Operational hardening | Negative fault tests, versioned typed manifests, independent calculation parity, receipt/provenance audit, mobile controls, record genuine failures separately from WAITING |
+| T10 | P2 | Forward evaluation | Predefine horizon, independent event sufficiency and risk/pass criteria before release; monitor matched frozen cohorts, preserve negative results, never promote on calendar alone |
+| T11 | BLOCKED | Future micro-live | Separate explicit approval and operational readiness; user-executed fills only in current phase. No brokerage write path or automatic promotion |
+
+T01/T02 are genuine external-data/storage gates. Continue independent research tasks T04–T08 when blocked; do not expand infrastructure unnecessarily. Existing SPY 5/20-day rules are negative controls; do not optimize them repeatedly. Proposed new strategies must pass hypothesis review first.
+
+## Acceptance gates
+E0 runtime, replay, read-only enforcement and mobile control; E1 source integrity, availability and durable private storage; E2 historical benchmark/risk/uncertainty and independent reference validation; E3 actual forward frozen paper reconciliation; E4 future micro-live readiness and separate authorization; E5 outcome attribution and RCA. All gates need linked execution evidence. Numeric risk limits, statistical sufficiency and release criteria require explicit review, not invented thresholds.
+
+## Shared artifacts
+AGENTS.md is the operating contract; STATE.md is the current checkpoint; REVIEWS.md tracks independent findings and corrective actions. VALIDATION.md, HISTORY.md and evidence/ contain public aggregate experiment evidence. The old RESEARCH.md is retrospective. Private governance supersedes any conflicting public mirror; report conflict and use stricter safety rule. Never expose private links/data in public docs.
+
+Update this plan only when scope or prioritization changes; append a dated rationale. Maintain STATE on every meaningful checkpoint and REVIEWS for finding resolution. Do not change frozen experimental history.
