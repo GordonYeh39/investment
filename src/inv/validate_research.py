@@ -1,5 +1,6 @@
 """Offline actual-data audit. Backtrader runs only in its simulated broker."""
 
+import argparse
 import json
 from pathlib import Path
 
@@ -94,4 +95,21 @@ def audit(manifest):
 
 
 if __name__ == "__main__":
-    print(encode(audit(Path("evidence/spy-2026-12-10.json"))).decode())
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "manifest", type=Path, nargs="?", default=Path("evidence/spy-2026-12-10.json")
+    )
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    result = audit(args.manifest)
+    if args.check:
+        expected = json.loads(Path("evidence/validation-2026-12-10.json").read_bytes())
+        for report in (expected, result):
+            for row in report["reference"].values():
+                if row.pop("max_error_usd") > 1e-6:
+                    raise ValueError("reference exceeds tolerance")
+        if result != expected:
+            raise ValueError("audit differs from frozen evidence")
+        print("Verified SPY history, both strategies, Backtrader and chronological controls.")
+    else:
+        print(encode(result).decode())
