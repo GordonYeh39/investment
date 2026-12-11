@@ -29,7 +29,12 @@ def align(spy: pd.DataFrame, vix: pd.DataFrame, start: str, end: str) -> pd.Data
         extra = f.index.difference(expected)
         if len(missing) or len(extra):
             raise ValueError(f"{name}: missing={len(missing)} {list(missing[:5])}; extra={len(extra)} {list(extra[:5])}")
-    return s.join(v, validate="one_to_one").reset_index()
+    result = s.join(v, validate="one_to_one").reset_index()
+    for c in ["open", "close", "vix"]:
+        result[c] = pd.to_numeric(result[c], errors="raise")
+        if not result[c].map(lambda x: 0 < x < float("inf")).all():
+            raise ValueError(f"invalid {c} observations")
+    return result
 
 def main():
     p = argparse.ArgumentParser()
@@ -41,11 +46,12 @@ def main():
     sources = {}
     frames = {}
     for name, url in [("spy", SPY_URL), ("vix", VIX_URL)]:
-        response = httpx.get(url, timeout=60, follow_redirects=True)
+        response = httpx.get(url, timeout=30, follow_redirects=True)
         response.raise_for_status()
         raw = response.content
         (a.output / (name + ".csv")).write_bytes(raw)
         sources[name] = {"url": url, "sha256": hashlib.sha256(raw).hexdigest()}
+        (a.output / "sources.json").write_text(json.dumps(sources, sort_keys=True, indent=2))
         frames[name] = pd.read_csv(io.BytesIO(raw))
     (a.output / "sources.json").write_text(json.dumps(sources, sort_keys=True, indent=2))
     aligned = align(frames["spy"], frames["vix"], a.start, a.end)

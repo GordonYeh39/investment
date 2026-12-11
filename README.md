@@ -1,3 +1,28 @@
+# investment — mobile-first investment research experiments
+
+**Development branch; research only. No brokerage execution.** Goal: a reproducible research loop controllable from a phone through connected development tools, using existing cloud CI instead of new infrastructure. The original local monitoring system remains below.
+
+## Status and evidence
+- Existing cloud baseline: [30 passing tests](https://github.com/GordonYeh39/investment/actions/runs/48877916613).
+- EXP-001: exploratory SPY drawdown/VIX event study; next-session entry, 5/20/60 session horizons, illustrative 20 bp round-trip cost. Not a validated strategy or portfolio simulation.
+- Strict NYSE calendar alignment and source hashes; public data access and price semantics still require verification.
+- Current work: inspect [Actions](https://github.com/GordonYeh39/investment/actions). No live or paper portfolio yet. No automatic trading, no schedule required.
+- Target: independent $1,000 forward paper cohorts, matched benchmark, then separately approved user-executed $100 live evaluation. Research target 2–3 opportunities per month, never a quota.
+- Keep private financial data and secrets outside this public repository and public CI artifacts.
+
+## Reproduce (research runner)
+```bash
+pip install -e '.[dev,dashboard,research]'
+python -m pytest -q
+python -m inv.event_data exp001 --start 2010-01-01 --end 2025-12-31
+python -m inv.event_study exp001/aligned.csv exp001/result.json
+```
+Use a new directory for each run; source files and hashes are retained locally. Do not publish vendor data without license review. If required data is missing, stop rather than interpolate. Historical results are exploratory; no claim of alpha. Preserve failed experiments, compare baselines, and add complexity only when evidence warrants it.
+
+---
+
+## Legacy monitoring system
+
 ## investment — local-first investment research system (V1)
 
 Deterministic, rules-based, auditable personal investment research system for long-term index investing.

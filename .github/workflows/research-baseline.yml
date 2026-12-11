@@ -17,7 +17,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install existing project
-        run: python -m pip install -e '.[dev,dashboard]'
+        run: python -m pip install -e '.[dev,dashboard,research]'
       - name: Capture runtime
         run: |
           python --version
@@ -25,6 +25,13 @@ jobs:
           git rev-parse HEAD
       - name: Existing unit tests
         run: python -m pytest -q --junitxml=baseline.xml
+      - name: Public data source probe and exploratory event study
+        run: |
+          python -m inv.event_data exp001 --start 2010-01-01 --end 2025-12-31
+          python -m inv.event_study exp001/aligned.csv exp001/result.json
+          python -m inv.event_study exp001/aligned.csv exp001/replay.json
+          cmp exp001/result.json exp001/replay.json
+          python -c 'import json; r=json.load(open("exp001/result.json")); print(json.dumps({h:{k:{a:b for a,b in v.items() if a!="events"} for k,v in d.items()} for h,d in r["horizons"].items()}, indent=2))'
       - name: Synthetic test evidence
         if: always()
         uses: actions/upload-artifact@v4
