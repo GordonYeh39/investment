@@ -27,3 +27,6 @@ T01 source availability and T02 private backup; if blocked, proceed with T04 cas
 UTC / task ID / branch and commit / exact action / expected vs actual / test or run IDs / source/config hashes / status PASS FAIL BLOCKED / limitations and RCA / next executable action. Keep private specifics out of public docs.
 
 2026-12-11 UTC · T05 · a884afd frozen before ETF panel extraction. Reconciled ead1c34 after a non-fast-forward refusal. No results yet.
+
+## Owner amendment
+R0 PRIOR-ART GATE OPEN: initial public source map saved in RESEARCH_PRIOR_ART.md; systematic institutional/academic/open-source review, decision register and reviewer sign-off not completed. Next research task is R0/T05, not arbitrary strategy tests. Existing infrastructure/data fixes may proceed.

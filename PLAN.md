@@ -29,3 +29,6 @@ E0 runtime, replay, read-only enforcement and mobile control; E1 source integrit
 AGENTS.md is the operating contract; STATE.md is the current checkpoint; REVIEWS.md tracks independent findings and corrective actions. VALIDATION.md, HISTORY.md and evidence/ contain public aggregate experiment evidence. The old RESEARCH.md is retrospective. Private governance supersedes any conflicting public mirror; report conflict and use stricter safety rule. Never expose private links/data in public docs.
 
 Update this plan only when scope or prioritization changes; append a dated rationale. Maintain STATE on every meaningful checkpoint and REVIEWS for finding resolution. Do not change frozen experimental history.
+
+## Owner amendment — research before experiment (2026-12-12)
+T05 is now a mandatory prerequisite R0 for any new strategy or parameter search: see RESEARCH_PRIOR_ART.md. Complete and review source register, opposing evidence, transferability and reuse/adapt/reject decisions before experiments. Existing negative controls stay frozen. T01/T02/T03/T04/T06 infrastructure/data/benchmark work may proceed independently; prioritize high-value research rather than inventing arbitrary rules.
