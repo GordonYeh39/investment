@@ -10,6 +10,7 @@ import empyrical as ep
 import exchange_calendars as xc
 import numpy as np
 import pyxirr
+from dateutil.relativedelta import relativedelta
 from scipy.stats import linregress
 
 from .contracts import (
@@ -33,6 +34,7 @@ BASE = 1000.0
 class Performance(Record):
     twr: float
     wealth: float
+    period_mwr: float | None
     annual_mwr: float | None
     sharpe: float | None
     sortino: float | None
@@ -68,19 +70,29 @@ class Report(Record):
     criteria_met: bool
 
 
-def _mwr(times, flows, terminal):
+def _mwr(times, flows, terminal) -> tuple[float | None, float | None]:
+    """Report horizon return and suppress annualized investor results before one year."""
+    dates = [t.date() for t in times]
+    years = (dates[-1] - dates[0]).days / 365
+    full_year = dates[-1] >= dates[0] + relativedelta(years=1)
     amounts = -flows.copy()
     amounts[0] = -BASE
     amounts[-1] += terminal
+    # No intermediate flows. Avoid ill-conditioned annualization of short windows.
+    if not amounts[1:-1].any():
+        growth = amounts[-1] / BASE
+        return growth - 1, growth ** (1 / years) - 1 if full_year else None
     signs = np.sign(amounts[amounts != 0])
     if signs[-1] < 0 or np.count_nonzero(np.diff(signs)) != 1:
-        return None
-    dates = [t.date() for t in times]
+        return None, None
     rate = pyxirr.xirr(dates, amounts, day_count=pyxirr.DayCount.ACT_365F, silent=True)
     if rate is None or not math.isfinite(rate) or rate <= -1:
-        return None
+        return None, None
     residual = pyxirr.xnpv(rate, dates, amounts)
-    return rate if abs(residual) < 1e-6 else None
+    if not abs(residual) < 1e-6:
+        return None, None
+    period = math.expm1(math.log1p(rate) * years)
+    return period, rate if full_year else None
 
 
 def _ratio(value):
@@ -154,10 +166,12 @@ class Path:
             sortino = (
                 ep.sortino_ratio(excess, annualization=YEAR) if np.min(excess) < -1e-14 else np.nan
             )
+        period, annual = _mwr(self.times, self.flows, self.terminal)
         return Performance(
             twr=twr,
             wealth=BASE * (1 + twr),
-            annual_mwr=_mwr(self.times, self.flows, self.terminal),
+            period_mwr=period,
+            annual_mwr=annual,
             sharpe=_ratio(sharpe),
             sortino=_ratio(sortino),
             max_drawdown=ep.max_drawdown(self.r),

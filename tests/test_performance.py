@@ -22,7 +22,7 @@ from inv.performance.contracts import (
     PortfolioSnapshot,
     Position,
 )
-from inv.performance.evaluation import evaluate
+from inv.performance.evaluation import _mwr, evaluate
 from inv.performance.providers import Bundle, Reference, combined, private_snapshot
 
 # Includes US Thanksgiving, the shortened Friday and a weekend.
@@ -136,7 +136,8 @@ def test_profitable_underperformance_and_independent_math():
     a, m = result.candidate, result.comparisons[0]
     assert a.wealth == pytest.approx(1006)
     assert m.excess == pytest.approx(-0.009)
-    assert a.annual_mwr == pytest.approx(1.006 ** (365 / 7) - 1)
+    assert a.period_mwr == pytest.approx(0.006)
+    assert a.annual_mwr is None
     assert a.max_drawdown == pytest.approx(-1 / 1002)
     assert a.es05 == pytest.approx(-1 / 1002)
     assert a.mean_exposure == pytest.approx(0.6)
@@ -163,14 +164,14 @@ def test_mwr_flow_timing_and_income():
     plan, bundle = example(candidate=book(values=(1000, 1502, 1502, 1500, 1405), flows=flows))
     result = run(plan, bundle).candidate
     assert result.twr == pytest.approx(1.002 * 1505 / 1502 - 1)
-    assert result.annual_mwr == pytest.approx(
-        brentq(lambda x: -1000 - 500 / (1 + x) ** (1 / 365) + 1505 / (1 + x) ** (7 / 365), -0.99, 2)
+    assert result.period_mwr == pytest.approx(
+        brentq(lambda x: -1000 - 500 / (1 + x) ** (1 / 7) + 1505 / (1 + x), -0.99, 2)
     )
     ambiguous = book(
         values=(1000, 900, 1000, 1001, 1002),
         flows=(Flow(at=TIMES[1], amount=-100), Flow(at=TIMES[2], amount=100)),
     )
-    assert run(*example(candidate=ambiguous)).candidate.annual_mwr is None
+    assert run(*example(candidate=ambiguous)).candidate.period_mwr is None
 
 
 @pytest.mark.parametrize("level", ["B", "C"])
@@ -293,3 +294,20 @@ def test_misbound_sources_and_inconsistent_aggregate():
         refs[index] = change(ref, data=change(ref.data, **edits))
         with pytest.raises(ValueError, match=expected):
             run(plan, change(data, references=refs))
+
+
+def test_gips_22_a_9_and_full_year():
+    # GIPS asset owners handbook, synthetic worked example scaled by 1/1000.
+    dates = tuple(datetime(2020, 9, d, tzinfo=timezone.utc) for d in (1, 10, 30))
+    period, annual = _mwr(dates, np.array([0.0, 75.0, 0.0]), 1100)
+    assert round(period * 100, 2) == 2.38
+    assert annual is None
+    end = dates[0] + timedelta(days=730)
+    period, annual = _mwr((dates[0], end), np.zeros(2), 1210)
+    assert period == pytest.approx(0.21)
+    assert annual == pytest.approx(0.1)
+    period, annual = _mwr(
+        (dates[0], dates[0] + timedelta(days=365), end), np.array([0.0, 100.0, 0.0]), 1320
+    )
+    assert period == pytest.approx(0.21)
+    assert annual == pytest.approx(0.1)
