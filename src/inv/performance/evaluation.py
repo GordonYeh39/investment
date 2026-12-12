@@ -44,6 +44,7 @@ class Performance(Record):
     gross_turnover: float | None
     normalized_cost: float | None
     mean_exposure: float | None
+    last_session_return: float | None = None
 
 
 class Contrast(Record):
@@ -195,6 +196,7 @@ class Path:
             gross_turnover=self.turnover,
             normalized_cost=self.cost,
             mean_exposure=self.exposure,
+            last_session_return=self.r[-1],
         )
 
 

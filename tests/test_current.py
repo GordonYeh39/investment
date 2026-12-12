@@ -46,6 +46,15 @@ def test_separate_cohorts_only_consume_their_own_references():
         )
         result, ledger = run_cohort(single, single.digest(), subset, (*data.market, *refs))
         assert ledger.portfolios == subset
+        candidate = next(p for p in subset if p.book.role == "candidate")
+        prior, current = candidate.decisions[-2:]
+        assert result.latest.decision_digest == prior.digest()
+        assert result.latest.pending_digest == current.digest()
+        assert result.latest.action == "HOLD"
+        assert (result.latest.start, result.latest.end) == TIMES[-2:]
+        old, new = candidate.book.nav.values[-2:]
+        benchmark_growth = {"A": 101.5 / 101, "B": 1010 / 1006, "C": new / old}
+        assert result.latest.excess == pytest.approx(new / old - benchmark_growth[plan.level])
         results.append(result.report.evidence_digest)
     assert len(set(results)) == 3
     with pytest.raises(ValueError, match="sources"):

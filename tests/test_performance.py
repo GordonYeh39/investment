@@ -163,6 +163,7 @@ def test_mwr_flow_timing_and_income():
     flows = (Flow(at=TIMES[1], amount=500), Flow(at=TIMES[-1], amount=-100))
     plan, bundle = example(candidate=book(values=(1000, 1502, 1502, 1500, 1405), flows=flows))
     result = run(plan, bundle).candidate
+    assert result.last_session_return == pytest.approx(5 / 1500)
     assert result.twr == pytest.approx(1.002 * 1505 / 1502 - 1)
     assert result.period_mwr == pytest.approx(
         brentq(lambda x: -1000 - 500 / (1 + x) ** (1 / 7) + 1505 / (1 + x), -0.99, 2)

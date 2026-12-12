@@ -119,7 +119,19 @@ class Ledger(Artifact):
     portfolios: tuple[Paper, ...]
 
 
+class SessionFeedback(Record):
+    """Net portfolio change after a target close, without claiming trade attribution."""
+
+    decision_digest: str
+    action: Literal["BUY", "SELL", "WAIT", "HOLD"]
+    start: AwareDatetime
+    end: AwareDatetime
+    excess: float
+    pending_digest: str
+
+
 class Result(Record):
+    latest: SessionFeedback | None = None  # Absent on archived results.
     plan: Plan
     report: Report
     verdict: Literal["UNDERPERFORM", "REVIEW", "INSUFFICIENT"]
