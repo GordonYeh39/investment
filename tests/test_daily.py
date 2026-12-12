@@ -174,3 +174,14 @@ def test_forward_increment_requires_prior_and_attestations():
         assert after.decisions[:-1] == before.decisions
         assert after.fills == before.fills
     assert run(*args, synthetic=False, prior=records[1], receipts=Mock())[-1].status == "BLOCKED"
+
+
+def test_sale_requires_prior_inventory_even_with_matching_receipt():
+    from inv.daily.pipeline import check_history
+
+    paper = load()[2].papers[0]
+    sale = edit(paper.decisions[0], action="SELL")
+    fill = edit(paper.fills[0], side="SELL", decision_digest=sale.digest())
+    invalid = edit(paper, decisions=(sale, *paper.decisions[1:]), fills=(fill,))
+    with pytest.raises(ValueError, match="no prior long"):
+        check_history(invalid, None)

@@ -320,3 +320,82 @@ def test_gips_22_a_9_and_full_year():
     )
     assert period == pytest.approx(0.21)
     assert annual == pytest.approx(0.1)
+
+
+def test_closed_cycles_match_ibkr_after_entry_and_adjust_flows():
+    from inv.performance.cycles import Close, Tape, evaluate_cycles
+    from inv.prospective import CAL
+
+    def mark(i, action, qty, px, **extra):
+        day = CAL.minute_to_session(TIMES[i], direction="previous")
+        return Close(
+            at=TIMES[i],
+            frozen=CAL.session_open(day) - timedelta(hours=1),
+            action=action,
+            units=qty,
+            price=px,
+            cost=int(bool(qty)),
+            dividend_per_unit=0,
+            actions_reconciled=True,
+            **extra,
+        )
+
+    def tape(*rows):
+        return Tape(version="paper", asset="sample", ibkr_version="all", closes=rows)
+
+    wait = mark(0, "WAIT", 0, 99)
+    buy = mark(1, "BUY", 5, 100)
+    partial = mark(2, "SELL", 2, 105)
+    sell = mark(3, "SELL", 3, 110)
+    pending = evaluate_cycles(tape(wait, buy, partial))
+    assert not pending.cycles and pending.open_units == 3
+    complete = tape(wait, buy, partial, sell, mark(4, "HOLD", 0, 300))
+    assert evaluate_cycles(complete).cycles[0].verdict == "NO_IBKR"
+    # Ignore the gain on entry day, 500 deposit, and subsequent loss.
+    incumbent = book(
+        "all",
+        "actual",
+        (1000, 1100, 1600, 1680, 1400),
+        flows=(Flow(at=TIMES[2], amount=500),),
+        role="ibkr",
+    )
+    result = evaluate_cycles(complete, incumbent)
+    (trade,) = result.cycles
+    assert result.nav == 1037 and trade.net_pnl == 37
+    assert trade.ibkr_twr == pytest.approx(0.05)
+    assert trade.excess == pytest.approx(-0.013) and trade.verdict == "NOT_AHEAD"
+    with pytest.raises(ValueError):
+        evaluate_cycles(complete, change(incumbent, role="robinhood"))
+    with pytest.raises(ValueError):
+        tape(wait, partial)
+    with pytest.raises(ValueError):
+        tape(change(wait, frozen=wait.at))
+    for invalid in [
+        tape(wait, change(buy, action="SELL")),
+        tape(wait, buy, change(partial, units=6)),
+        tape(wait, buy, change(partial, action="COVER")),
+        tape(wait, change(buy, units=10)),
+    ]:
+        with pytest.raises(ValueError):
+            evaluate_cycles(invalid)
+
+    short = change(buy, action="SHORT", borrow_available=True)
+    cover = change(partial, action="COVER", units=5, price=90, dividend_per_unit=2, borrow_cost=3)
+    borrowed = tape(wait, short, cover)
+    with pytest.raises(ValueError):
+        evaluate_cycles(borrowed)
+    enabled = change(borrowed, short_enabled=True)
+    assert evaluate_cycles(enabled).cycles[0].net_pnl == 50 - 10 - 3 - 2
+    no_carry = change(cover, dividend_per_unit=0, borrow_cost=0)
+    assert evaluate_cycles(change(enabled, closes=(wait, short, no_carry))).cycles[0].net_pnl == 48
+    reopened = change(buy, at=TIMES[4], frozen=CAL.session_open("2024-12-02") - timedelta(hours=1))
+    new = evaluate_cycles(tape(wait, buy, partial, sell, reopened), incumbent)
+    assert new.cycles == result.cycles and new.open_units == 5
+    for invalid in [
+        change(short, borrow_available=False),
+        change(cover, borrow_cost=None),
+        change(cover, units=6),
+    ]:
+        rows = (wait, invalid, cover) if invalid.at == short.at else (wait, short, invalid)
+        with pytest.raises(ValueError):
+            evaluate_cycles(change(enabled, closes=rows))
