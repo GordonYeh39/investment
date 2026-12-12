@@ -1,5 +1,7 @@
 # Investment research from a phone
 
+[Unified lifecycle v1](research/LIFECYCLE.md) · Independent daily valuation, multiple pre-open batches, opportunity records and forecast review. No active AI paper account.
+
 **First daily task** · [Freeze point-in-time information](research/POINT-IN-TIME.md) on a private host even if AI or settlement is blocked. No timer is active.
 
 **Current research** · [AI Portfolio plan and evidence](research/AI-2026-12-12.md) · [Paper v2 operating protocol](research/PAPER-V2.md) · [decision mandate](research/AI-PORTFOLIO-1.md). Independent launch approval pending. The existing benchmark workflow does not run the AI portfolio.

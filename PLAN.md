@@ -1,5 +1,8 @@
 # Development and research plan — v0.5
 
+## Current priority · daily continuity and lifecycle
+Use [life-v1](research/LIFECYCLE.md) for new multi-order cohorts. Collect even with zero decisions. Preserve date indexes and verify private Drive copies. Before activation independently review revised batch mandate, authenticated provider and receipt binding. Next evidence is the Dec 14 premarket freeze and later independent close. No timer authorized.
+
 ## Immediate priority · Dec 14 readiness
 1. Run the [private collector](research/POINT-IN-TIME.md) at 08:40 New York on session days. Keep interim packets too. Preserve source pins separately. Obtain owner approval before scheduling or selecting persistent off-host storage.
 2. Run post-close observation independently. Track missing items even when model access or settlement is unavailable.

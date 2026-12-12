@@ -1,5 +1,8 @@
 # Agent operating contract
 
+## Unified lifecycle v1
+Follow [the lifecycle contract](research/LIFECYCLE.md) for new life-v1 versions. Session counts are independent of batches, orders and fills. Preserve each packet, thesis revision, forecast window and rejected amount. Never infer intraday fills or end forecasts on sale. Check daily wealth, opportunity attribution and prediction maturity separately. Keep Drive private and verify readback before claiming persistence.
+
 ## First operational priority · preserve the information set
 Follow [Point-in-Time v1](research/POINT-IN-TIME.md). Collect independently before each XNYS session on demand. Keep source versions, observed times and gaps. Never treat publication alone as availability. Freeze once per attempt and preserve every pin. Keep outcomes and model records separate. No inference from later observations, private uploads to CI, automated schedule or paper launch by implication.
 

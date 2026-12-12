@@ -17,6 +17,7 @@ from scipy.stats import linregress
 from .contracts import (
     INCUMBENTS,
     BenchmarkDataProvider,
+    BatchProof,
     Book,
     Index,
     Plan,
@@ -315,10 +316,27 @@ def evaluate(
             proof.plan_digest != pinned_digest
             or proof.evidence_digest != evidence
             or proof.registered >= opens.iloc[0]
-            or len(proof.decisions) != len(times) - 1
         ):
             raise ValueError("invalid forward registration or coverage")
-        for close, opening, decision in zip(times, opens.iloc[1:], proof.decisions):
+        targets = [t.date() for t in times[1:]]
+        if plan.version.startswith("life-v1-"):
+            if (
+                not isinstance(proof, BatchProof)
+                or len(set(proof.batch_ids)) != len(proof.decisions)
+                or len(proof.batch_ids) != len(proof.decisions)
+            ):
+                raise ValueError("missing batch receipts")
+            targets = proof.targets
+        if len(targets) != len(proof.decisions):
+            raise ValueError("invalid forward registration or coverage")
+        windows = {
+            t.date(): (close, opening)
+            for t, close, opening in zip(times[1:], times, opens.iloc[1:])
+        }
+        for target, decision in zip(targets, proof.decisions, strict=True):
+            if target not in windows:
+                raise ValueError("outside registered window")
+            close, opening = windows[target]
             if not close <= decision.frozen <= decision.accepted < opening:
                 raise ValueError("late or backdated forward decision")
     cash = refs["cash"].r
