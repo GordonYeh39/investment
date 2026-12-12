@@ -10,7 +10,14 @@
 
 [EXP-003 outcomes](EXP003.md) · [R0 evidence and decisions](RESEARCH_PRIOR_ART.md#research-supplements) · [Prospective protocol](FORWARD-003.md)
 
-**Phone control** — use the commit message `observe benchmarks` on the runner branch to observe only simulated cash, SPY and 60/40 after each NYSE close and before the following open. Allow one publication session. Check the [pilot records](prospective/benchmark-v1/records/) and Actions summary. No scheduled runs. New candidates are held for R0 review.
+## Phone control
+Open [Actions → Run workflow](https://github.com/GordonYeh39/investment/actions/workflows/research-baseline.yml) and select `research/experiment-runner`.
+
+* **review** (default) verifies the last published receipt and reports benchmark NAV, drawdown, costs and gaps. Read only. See the benchmark section, separate from the synthetic test summary.
+* **observe-benchmarks** records one eligible observation after a US session closes and before the next open. Allow publication and commit time. After success, run **review** to verify publication. No automatic schedule.
+* **legacy-spy** is a separate experiment. Do not use it for the benchmark pilot.
+
+[Paper rules and evaluation](FORWARD-003.md#benchmark-v1-operator-guide) · [Pilot records](prospective/benchmark-v1/records/). Existing commit triggers remain available.
 
 ### Earlier SPY controls
 

@@ -74,3 +74,5 @@ R20 · The aggregate verdict hid simultaneous risk breaches and short samples. R
 R21 · Ruff B023 flagged the CSV parser closing over the current row. Pass the row explicitly. Ruff lint PASS, 15 focused format checks PASS, 119 tests PASS. Avoid unrelated formatting of 49 legacy files. Markdown checks cover local inline file links only.
 
 R22 · End-of-session NAV alone could invite attributing a return to the instruction targeting that very close. Link the prior decision and mark the latest pending. Reuse net returns in Path. Cross-check three different primary controls, Friday to Monday alignment and a 100 withdrawal from a 1,500 starting NAV with 1,405 ending NAV (net +5/1,500). Synthetic checks only.
+
+R23 · Manual dispatch previously routed to the legacy SPY experiment. Split read-only review, benchmark observation and legacy dispatch. Kept commit triggers and all fingerprinted sources unchanged. Synthetic opening costs, following session, holiday, missing mark and late publication checks PASS. Real receipt review PENDING with zero performance observations. No simulated or real order submitted externally.
