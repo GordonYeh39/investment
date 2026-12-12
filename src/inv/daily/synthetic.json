@@ -1,0 +1,302 @@
+{
+  "schema_version": "incumbents-v1",
+  "origin": "synthetic",
+  "profile": {
+    "currency": "USD",
+    "mandate": "synthetic comparison only",
+    "nasdaq_applicable": true,
+    "risk_match_method": "same initial proxy weight"
+  },
+  "close": "2024-12-02T21:00:00Z",
+  "generated": "2024-12-02T21:55:00Z",
+  "sources": [
+    {
+      "role": "sp500_tr",
+      "revision": "synthetic-1",
+      "available": "2024-12-02T21:50:00Z",
+      "sha256": "bc949718685845190450cca1313d7bf9b5174bd4e04b9a5c9c516e2328e84b36"
+    },
+    {
+      "role": "nasdaq100_tr",
+      "revision": "synthetic-1",
+      "available": "2024-12-02T21:50:00Z",
+      "sha256": "90a9cb121a1048358877b5bcf9fb346fe0152d9052be1e7f743fd6644ccf0ad3"
+    },
+    {
+      "role": "cash",
+      "revision": "synthetic-1",
+      "available": "2024-12-02T21:50:00Z",
+      "sha256": "5abcbc36f914be5fa462b571d51f363be7ee9b94183b3c897db99b3fd8ba8e63"
+    },
+    {
+      "role": "ibkr",
+      "revision": "synthetic-1",
+      "available": "2024-12-02T21:50:00Z",
+      "sha256": "66f98ec0d81e61710c3f2e6433047223b86c249b7d42ac4110ff96cd224777eb"
+    },
+    {
+      "role": "robinhood",
+      "revision": "synthetic-1",
+      "available": "2024-12-02T21:50:00Z",
+      "sha256": "c7be7318f69cb840002d134e04af27d8122fd16da6445d818691c089ee02b4d0"
+    }
+  ],
+  "ibkr": {
+    "role": "ibkr",
+    "risk_match_method": null,
+    "scope": "actual",
+    "version": "ibkr-v1",
+    "currency": "USD",
+    "basis": "net_total_return",
+    "holdings": {
+      "snapshots": [
+        {
+          "at": "2024-11-25T21:00:00Z",
+          "cash": 1000.0,
+          "holdings": [],
+          "cost": 0.0,
+          "traded": 0.0,
+          "actions_reconciled": true
+        },
+        {
+          "at": "2024-11-26T21:00:00Z",
+          "cash": 0.0,
+          "holdings": [
+            {
+              "asset": "sample",
+              "value": 1000.0
+            }
+          ],
+          "cost": 0.0,
+          "traded": 1000.0,
+          "actions_reconciled": true
+        },
+        {
+          "at": "2024-11-27T21:00:00Z",
+          "cash": 0.0,
+          "holdings": [
+            {
+              "asset": "sample",
+              "value": 999.0
+            }
+          ],
+          "cost": 0.0,
+          "traded": 0.0,
+          "actions_reconciled": true
+        },
+        {
+          "at": "2024-11-29T18:00:00Z",
+          "cash": 0.0,
+          "holdings": [
+            {
+              "asset": "sample",
+              "value": 1006.0
+            }
+          ],
+          "cost": 0.0,
+          "traded": 0.0,
+          "actions_reconciled": true
+        },
+        {
+          "at": "2024-12-02T21:00:00Z",
+          "cash": 0.0,
+          "holdings": [
+            {
+              "asset": "sample",
+              "value": 1010.0
+            }
+          ],
+          "cost": 0.0,
+          "traded": 0.0,
+          "actions_reconciled": true
+        }
+      ]
+    },
+    "external": {
+      "flows": []
+    },
+    "nav": {
+      "closes": [
+        "2024-11-25T21:00:00Z",
+        "2024-11-26T21:00:00Z",
+        "2024-11-27T21:00:00Z",
+        "2024-11-29T18:00:00Z",
+        "2024-12-02T21:00:00Z"
+      ],
+      "values": [
+        1000.0,
+        1000.0,
+        999.0,
+        1006.0,
+        1010.0
+      ]
+    },
+    "core": null
+  },
+  "robinhood": {
+    "role": "robinhood",
+    "risk_match_method": null,
+    "scope": "actual",
+    "version": "robinhood-v1",
+    "currency": "USD",
+    "basis": "net_total_return",
+    "holdings": {
+      "snapshots": [
+        {
+          "at": "2024-11-25T21:00:00Z",
+          "cash": 500.0,
+          "holdings": [],
+          "cost": 0.0,
+          "traded": 0.0,
+          "actions_reconciled": true
+        },
+        {
+          "at": "2024-11-26T21:00:00Z",
+          "cash": 0.0,
+          "holdings": [
+            {
+              "asset": "sample",
+              "value": 500.0
+            }
+          ],
+          "cost": 0.0,
+          "traded": 500.0,
+          "actions_reconciled": true
+        },
+        {
+          "at": "2024-11-27T21:00:00Z",
+          "cash": 0.0,
+          "holdings": [
+            {
+              "asset": "sample",
+              "value": 500.0
+            }
+          ],
+          "cost": 0.0,
+          "traded": 0.0,
+          "actions_reconciled": true
+        },
+        {
+          "at": "2024-11-29T18:00:00Z",
+          "cash": 0.0,
+          "holdings": [
+            {
+              "asset": "sample",
+              "value": 501.0
+            }
+          ],
+          "cost": 0.0,
+          "traded": 0.0,
+          "actions_reconciled": true
+        },
+        {
+          "at": "2024-12-02T21:00:00Z",
+          "cash": 0.0,
+          "holdings": [
+            {
+              "asset": "sample",
+              "value": 502.0
+            }
+          ],
+          "cost": 0.0,
+          "traded": 0.0,
+          "actions_reconciled": true
+        }
+      ]
+    },
+    "external": {
+      "flows": []
+    },
+    "nav": {
+      "closes": [
+        "2024-11-25T21:00:00Z",
+        "2024-11-26T21:00:00Z",
+        "2024-11-27T21:00:00Z",
+        "2024-11-29T18:00:00Z",
+        "2024-12-02T21:00:00Z"
+      ],
+      "values": [
+        500.0,
+        500.0,
+        500.0,
+        501.0,
+        502.0
+      ]
+    },
+    "core": null
+  },
+  "market": [
+    {
+      "binding": {
+        "role": "sp500_tr",
+        "version": "sp500_tr-v1"
+      },
+      "currency": "USD",
+      "basis": "total_return",
+      "nav": {
+        "closes": [
+          "2024-11-25T21:00:00Z",
+          "2024-11-26T21:00:00Z",
+          "2024-11-27T21:00:00Z",
+          "2024-11-29T18:00:00Z",
+          "2024-12-02T21:00:00Z"
+        ],
+        "values": [
+          100.0,
+          100.5,
+          100.4,
+          101.0,
+          101.5
+        ]
+      }
+    },
+    {
+      "binding": {
+        "role": "nasdaq100_tr",
+        "version": "nasdaq100_tr-v1"
+      },
+      "currency": "USD",
+      "basis": "total_return",
+      "nav": {
+        "closes": [
+          "2024-11-25T21:00:00Z",
+          "2024-11-26T21:00:00Z",
+          "2024-11-27T21:00:00Z",
+          "2024-11-29T18:00:00Z",
+          "2024-12-02T21:00:00Z"
+        ],
+        "values": [
+          100.0,
+          101.0,
+          100.0,
+          102.0,
+          103.0
+        ]
+      }
+    },
+    {
+      "binding": {
+        "role": "cash",
+        "version": "cash-v1"
+      },
+      "currency": "USD",
+      "basis": "total_return",
+      "nav": {
+        "closes": [
+          "2024-11-25T21:00:00Z",
+          "2024-11-26T21:00:00Z",
+          "2024-11-27T21:00:00Z",
+          "2024-11-29T18:00:00Z",
+          "2024-12-02T21:00:00Z"
+        ],
+        "values": [
+          100.0,
+          100.01,
+          100.02,
+          100.04,
+          100.07
+        ]
+      }
+    }
+  ]
+}

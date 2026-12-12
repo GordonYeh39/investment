@@ -4,10 +4,14 @@ import hashlib
 import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 import pytest
 from test_performance import example, run
 
+from inv.daily.demo import load
+from inv.daily.models import Export
+from inv.daily.pipeline import private_daily
 from inv.performance.providers import private_snapshot
 
 
@@ -44,6 +48,21 @@ def check():
         path.write_bytes(raw)
         path.with_name("alias").hardlink_to(path)
         rejects(path)
+        # Synthetic transport probe only. No brokerage data or genuine decision.
+        sample, _, study, pins, now = load()
+        export = Export.model_validate_json(sample).model_copy(update={"origin": "private"})
+        daily = path.with_name("daily")
+        daily.touch(mode=0o600)
+        daily.write_bytes(export.model_dump_json().encode())
+        sha = hashlib.sha256(daily.read_bytes()).hexdigest()
+        with patch("inv.daily.pipeline.datetime") as clock:
+            clock.now.return_value = now
+            result = private_daily(daily, sha, study, pins)
+            assert result[0].mode == "private" and result[0].status == "HOLD"
+            assert private_daily(daily, sha, study, pins) == result
+            daily.chmod(0o644)
+            assert private_daily(daily, sha, study, pins)[0].status == "BLOCKED"
+    print("PASS synthetic daily export transport, replay and permission rejection")
     print("PASS synthetic private replay and six rejection checks")
 
 

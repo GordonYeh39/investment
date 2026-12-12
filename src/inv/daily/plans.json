@@ -1,0 +1,183 @@
+[
+  {
+    "version": "demo-v2",
+    "profile": {
+      "currency": "USD",
+      "mandate": "synthetic comparison only",
+      "nasdaq_applicable": true,
+      "risk_match_method": "same initial proxy weight"
+    },
+    "level": "A",
+    "scope": "historical",
+    "start": "2024-11-25",
+    "end": "2024-12-02",
+    "cohorts": [
+      {
+        "role": "sp500_tr",
+        "version": "sp500_tr-v1"
+      },
+      {
+        "role": "nasdaq100_tr",
+        "version": "nasdaq100_tr-v1"
+      },
+      {
+        "role": "cash",
+        "version": "cash-v1"
+      },
+      {
+        "role": "ibkr",
+        "version": "ibkr-v1"
+      },
+      {
+        "role": "robinhood",
+        "version": "robinhood-v1"
+      },
+      {
+        "role": "combined",
+        "version": "combined-v1"
+      },
+      {
+        "role": "passive",
+        "version": "passive-v1"
+      },
+      {
+        "role": "previous",
+        "version": "previous-v1"
+      }
+    ],
+    "primary": "sp500_tr",
+    "previous_version": "previous-v1",
+    "criteria": {
+      "min_periods": 20,
+      "block": 2,
+      "min_excess": 0.0,
+      "min_ir": 0.0,
+      "max_tracking_error": 0.2,
+      "max_drawdown_loss": 0.1,
+      "max_tail_loss": 0.03
+    },
+    "core_version": "demo-core"
+  },
+  {
+    "version": "demo-v2",
+    "profile": {
+      "currency": "USD",
+      "mandate": "synthetic comparison only",
+      "nasdaq_applicable": true,
+      "risk_match_method": "same initial proxy weight"
+    },
+    "level": "B",
+    "scope": "historical",
+    "start": "2024-11-25",
+    "end": "2024-12-02",
+    "cohorts": [
+      {
+        "role": "sp500_tr",
+        "version": "sp500_tr-v1"
+      },
+      {
+        "role": "nasdaq100_tr",
+        "version": "nasdaq100_tr-v1"
+      },
+      {
+        "role": "cash",
+        "version": "cash-v1"
+      },
+      {
+        "role": "ibkr",
+        "version": "ibkr-v1"
+      },
+      {
+        "role": "robinhood",
+        "version": "robinhood-v1"
+      },
+      {
+        "role": "combined",
+        "version": "combined-v1"
+      },
+      {
+        "role": "passive",
+        "version": "passive-v1"
+      },
+      {
+        "role": "previous",
+        "version": "previous-v1"
+      }
+    ],
+    "primary": "ibkr",
+    "previous_version": "previous-v1",
+    "criteria": {
+      "min_periods": 20,
+      "block": 2,
+      "min_excess": 0.0,
+      "min_ir": 0.0,
+      "max_tracking_error": 0.2,
+      "max_drawdown_loss": 0.1,
+      "max_tail_loss": 0.03
+    },
+    "core_version": "demo-core"
+  },
+  {
+    "version": "demo-v2",
+    "profile": {
+      "currency": "USD",
+      "mandate": "synthetic comparison only",
+      "nasdaq_applicable": true,
+      "risk_match_method": "same initial proxy weight"
+    },
+    "level": "C",
+    "scope": "historical",
+    "start": "2024-11-25",
+    "end": "2024-12-02",
+    "cohorts": [
+      {
+        "role": "sp500_tr",
+        "version": "sp500_tr-v1"
+      },
+      {
+        "role": "nasdaq100_tr",
+        "version": "nasdaq100_tr-v1"
+      },
+      {
+        "role": "cash",
+        "version": "cash-v1"
+      },
+      {
+        "role": "ibkr",
+        "version": "ibkr-v1"
+      },
+      {
+        "role": "robinhood",
+        "version": "robinhood-v1"
+      },
+      {
+        "role": "combined",
+        "version": "combined-v1"
+      },
+      {
+        "role": "passive",
+        "version": "passive-v1"
+      },
+      {
+        "role": "previous",
+        "version": "previous-v1"
+      },
+      {
+        "role": "without_ai",
+        "version": "without_ai-v1"
+      }
+    ],
+    "primary": "without_ai",
+    "previous_version": "previous-v1",
+    "criteria": {
+      "min_periods": 20,
+      "block": 2,
+      "min_excess": 0.0,
+      "min_ir": 0.0,
+      "max_tracking_error": 0.2,
+      "max_drawdown_loss": 0.1,
+      "max_tail_loss": 0.03
+    },
+    "core_version": "demo-core"
+  }
+]
