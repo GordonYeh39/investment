@@ -1,5 +1,10 @@
 # Development and research plan — v0.5
 
+## Immediate priority · Dec 14 readiness
+1. Run the [private collector](research/POINT-IN-TIME.md) at 08:40 New York on session days. Keep interim packets too. Preserve source pins separately. Obtain owner approval before scheduling or selecting persistent off-host storage.
+2. Run post-close observation independently. Track missing items even when model access or settlement is unavailable.
+3. Verify the model runtime and reviewer receipts in parallel. Use identical frozen input for version comparisons. Never replay a gap into forward evidence.
+
 ## First priority · agent-centric evaluation
 1. Review [AI v1](research/AI-PORTFOLIO-1.md) independently under [v2](research/PAPER-V2.md). Verify actual model, effort, decision packet and independent receipt runtime. Only then register synchronized arms before the funding open.
 2. On demand review the [current watch](research/AI-2026-12-12.md), update eligible daily marks and outcomes. Preserve every blocked day. Review decisions at exits, process weekly and full portfolios monthly. Hold older control policies fixed.

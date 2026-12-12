@@ -1,5 +1,8 @@
 # Agent operating contract
 
+## First operational priority · preserve the information set
+Follow [Point-in-Time v1](research/POINT-IN-TIME.md). Collect independently before each XNYS session on demand. Keep source versions, observed times and gaps. Never treat publication alone as availability. Freeze once per attempt and preserve every pin. Keep outcomes and model records separate. No inference from later observations, private uploads to CI, automated schedule or paper launch by implication.
+
 ## Primary direction · AI Portfolio v1
 Follow [Paper v2](research/PAPER-V2.md) and the [mandate](research/AI-PORTFOLIO-1.md) ahead of older priorities. Evaluate the entire agent including discovery, allocation, revisions, cash and exits. A measures the whole portfolio, B diagnoses every material decision and C isolates funded owner impact. Preserve the older incumbent API and experiments. A blocked model never counts as WAIT. Preserve losing paths and prior versions. An engineering merge cannot approve a mandate or register paper capital.
 
