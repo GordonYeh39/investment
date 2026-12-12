@@ -1,10 +1,13 @@
 # Development and research plan — v0.5
 
+## P0 · [Private operation](research/runtime/README.md)
+Supersedes the Codex production path. Verify private visibility, single-writer trust, secret rotation, project rights, billing, Drive grant and reviewed pins before authorizing separate Mini and Astra diagnostics. Keep the host capture and OPS-01 gates independent. Evaluate cited claims before expanding usage.
+
 ## Next observation · [LOOP-01](research/LOOP-01.md)
 Dec 14 one-time premarket and close requests only. Verify actual runtime, capture, gap status and Drive readback. Distinguish new coverage from a new close. Keep the original CRM reopening test until Q4. No more catalog checks without changed entitlement. No automatic model calls.
 
 ## P0 · [Research intelligence](research/INTEL-01.md)
-Keep daily capture and independent close even with no inference. Resume the one approved 6.2 ultra diagnostic only on verified included usage and zero overage. Compare research omissions before paying for repeated calls. Keep the four-arm OPS-01 package on its reviewed code tree and await independent signed receipts.
+Keep daily capture and independent close even with no inference. Keep the previous included-only Codex diagnostic dormant. Compare research omissions before paying for repeated calls. Keep the four-arm OPS-01 package on its reviewed code tree and await independent signed receipts.
 
 ## Now · operate [OPS-01](research/OPS-01.md)
 Collect with --controls on demand Dec 14 even if launch is blocked. Submit one synchronized SPY, VTI, QQQ and MTUM package for independent review. Require signed registration before funding open. Resume the single diagnostic only on verified included allowance and explicit owner approval. Leave exact leaders deferred until credible issuer vintages and concentration review. Pause engineering until an operational failure or new evidence warrants it.
