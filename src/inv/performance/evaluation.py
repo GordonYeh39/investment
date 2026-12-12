@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import math
 from datetime import timedelta
+from typing import Literal
 
 import empyrical as ep
 import exchange_calendars as xc
@@ -59,6 +60,20 @@ class Contrast(Record):
     residual: float
 
 
+Status = Literal["PASS", "FAIL", "PENDING", "UNDEFINED", "EXCLUDED"]
+
+
+class Checks(Record):
+    scope: Status
+    sample: Status
+    excess: Status
+    information_ratio: Status
+    confidence: Status
+    tracking_error: Status
+    drawdown: Status
+    tail_loss: Status
+
+
 class Report(Record):
     plan_digest: str
     evidence_digest: str
@@ -68,6 +83,7 @@ class Report(Record):
     comparisons: tuple[Contrast, ...]
     primary: Role
     criteria_met: bool
+    checks: Checks | None = None  # Older archived reports carry only criteria_met.
 
 
 def _mwr(times, flows, terminal) -> tuple[float | None, float | None]:
@@ -308,17 +324,25 @@ def evaluate(
     limits = plan.criteria
     comparisons = tuple(_compare(role, a, b, cash, limits.block) for role, b in refs.items())
     primary = next(c for c in comparisons if c.role == plan.primary)
-    passed = (
-        plan.scope != "actual"
-        and len(a.r) >= limits.min_periods
-        and primary.excess > limits.min_excess
-        and primary.information_ratio is not None
-        and primary.information_ratio >= limits.min_ir
-        and primary.active_annual_ci95 is not None
-        and primary.active_annual_ci95[0] > 0
-        and primary.tracking_error <= limits.max_tracking_error
-        and -result.max_drawdown <= limits.max_drawdown_loss
-        and -result.es05 <= limits.max_tail_loss
+
+    def check(ok) -> Status:
+        return "PASS" if ok else "FAIL"
+
+    # Show observed risk breaches even while the sample is incomplete.
+    mature = len(a.r) >= limits.min_periods
+    checks = Checks(
+        scope="EXCLUDED" if plan.scope == "actual" else "PASS",
+        sample="PASS" if mature else "PENDING",
+        excess=check(primary.excess > limits.min_excess),
+        information_ratio="UNDEFINED"
+        if primary.information_ratio is None
+        else check(primary.information_ratio >= limits.min_ir),
+        confidence="PENDING"
+        if not mature or primary.active_annual_ci95 is None
+        else check(primary.active_annual_ci95[0] > 0),
+        tracking_error=check(primary.tracking_error <= limits.max_tracking_error),
+        drawdown=check(-result.max_drawdown <= limits.max_drawdown_loss),
+        tail_loss=check(-result.es05 <= limits.max_tail_loss),
     )
     return Report(
         plan_digest=pinned_digest,
@@ -328,5 +352,6 @@ def evaluate(
         candidate=result,
         comparisons=comparisons,
         primary=plan.primary,
-        criteria_met=passed,
+        criteria_met=all(v == "PASS" for v in checks.model_dump().values()),
+        checks=checks,
     )

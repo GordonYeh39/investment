@@ -45,3 +45,6 @@ Current milestone integrates T03–T05 and T07–T10 on demand. Accept a single 
 [Daily workflow and execution evidence](research/daily/README.md) · [External data handoff](research/daily/EXPORTER.md). Keep daily, weekly, monthly and material-event reviews on demand.
 
 2026-12-12 UTC · Prioritize [temporal isolation and incremental model value](research/BLIND.md). Keep arithmetic in Python. Reject model variants that fail basic identity controls. Require prospective receipts before investor-facing validation.
+
+### Current priority · low-cost experimental feedback
+Keep the current plan and independent cohorts. First establish observable baseline outcomes. Evaluate a new signal against an otherwise identical frozen control on the same eligible dates, with the same cost model and risk budget. Record coverage and abstentions, include incremental feed costs separately, and require a new prospective version after any change. Defer vendor, database and cloud commitments. See [worked comparison](EXP003.md#historical-feedback).

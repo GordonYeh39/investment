@@ -41,3 +41,6 @@ For model-assisted research follow [the blind protocol](research/BLIND.md). Keep
 
 ## Model selection · owner requirement
 Use Astra or a stronger owner-approved model for consequential research judgments, investment theses, portfolio decisions and strategy evaluations. Keep calculations in deterministic Python. Small models may handle simple high-volume work or isolated interface tests only. Never silently downgrade. If the required model cannot be verified, mark that judgment BLOCKED and continue independent deterministic work. Record the actual model and reasoning settings for each evaluation. Codex model availability does not establish API access. Keep credentials outside Git and logs. No new paid usage without authorization.
+
+## Low-cost feedback first
+Keep inputs replaceable. Before adding a feed or model, specify the frozen baseline, single change, matched costs and evaluation horizon. Count missing and blocked cases. Keep weekly diagnosis separate from strategy changes. Never relabel reviewed data as unseen. Use existing compute and storage first.
