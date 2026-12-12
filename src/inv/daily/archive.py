@@ -1,0 +1,123 @@
+"""Private date partitions. Index immutable records by reference, never copy packets."""
+
+import argparse
+from datetime import date, datetime
+from pathlib import Path
+from inv.ingest.point import encode, digest, load, private, save
+from inv.performance.providers import _read
+
+
+def partition(root, day):
+    date.fromisoformat(day)
+    private(root)
+    for part in ("01_DAILY", day[:4], day[5:7], day):
+        root = root / part
+        private(root)
+    return root
+
+
+def put(path, raw):
+    if path.exists():
+        if _read(path) != raw:
+            raise ValueError("conflicting immutable record")
+    else:
+        save(path, raw)
+
+
+def index(root, day, kind, path, pin, policy=None, opportunities=(), cutoff=None):
+    folder = partition(root, day)
+    record = dict(
+        day=day,
+        kind=kind,
+        path=str(path.relative_to(root)),
+        sha256=pin,
+        policy=policy,
+        opportunities=sorted(set(opportunities)),
+        cutoff=cutoff,
+    )
+    put(folder / (digest(record) + ".index.json"), encode(record))
+
+
+def link_packet(root, path, pin):
+    packet = load(path, pin)
+    index(root, packet["session"], packet["kind"], path, pin, cutoff=packet["cutoff"])
+
+
+def publish(root, record):
+    day = record["day"]
+    pin = digest(record)
+    path = partition(root, day) / (pin + ".json")
+    put(path, encode(record))
+    index(root, day, record["kind"], path, pin, record["policy"], record["opportunities"])
+    return pin
+
+
+def freeze_batch(root, batch):
+    """Persist before open. A local digest is not an independent receipt."""
+    from inv.ingest.point import now
+    from inv.prospective import CAL
+
+    day = str(batch.target)
+    if not batch.frozen <= now() < CAL.session_open(day):
+        raise ValueError("not a timely prospective freeze")
+    if not any(
+        p["kind"] == "premarket" and datetime.fromisoformat(p["cutoff"]) <= batch.frozen
+        for p in retrieve(root, start=day, end=day, packet=batch.packet)
+    ):
+        raise ValueError("missing session packet")
+    return publish(
+        root,
+        dict(
+            day=day,
+            kind="pending-batch",
+            policy=batch.policy,
+            opportunities=sorted({x.opportunity for x in (*batch.theses, *batch.orders)}),
+            decision=batch.digest(),
+            batch=batch.model_dump(mode="json"),
+        ),
+    )
+
+
+def retrieve(
+    root,
+    *,
+    start="",
+    end="9999",
+    opportunity=None,
+    policy=None,
+    packet=None,
+    cutoff=None,
+    state=None,
+):
+    """Latest prediction status as of end, or complete records for matching days."""
+    latest = {}
+    for path in sorted((root / "01_DAILY").glob("*/*/*/*.index.json")):
+        idx = load(path, path.name.split(".")[0])
+        if (
+            not start <= idx["day"] <= end
+            or (opportunity and opportunity not in idx["opportunities"])
+            or (policy and policy != idx["policy"])
+            or (packet and idx["sha256"] != packet and idx["kind"] != "reconstructed-input")
+            or (cutoff and cutoff != idx["cutoff"])
+        ):
+            continue
+        rec = load(root / idx["path"], idx["sha256"])
+        if rec["kind"] == "reconstructed-input":
+            if packet and digest(rec["packet"]) != packet:
+                continue
+        if not state:
+            yield rec
+        else:
+            for item in rec.get("predictions", []):
+                if not opportunity or item["opportunity"] == opportunity:
+                    latest[(idx["policy"], item["id"])] = item
+    yield from (p for p in latest.values() if p["state"] == state)
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("root", type=Path)
+    for field in ("start", "end", "opportunity", "policy", "packet", "cutoff", "state"):
+        p.add_argument("--" + field, default=argparse.SUPPRESS)
+    for rec in retrieve(**vars(p.parse_args())):
+        print(encode(rec).decode())

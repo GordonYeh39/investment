@@ -1,5 +1,10 @@
 # Independent review and corrective actions
 
+## Lifecycle v1 · engineering review · Dec 12
+One decision per day conflated valuation with execution. New version binds receipts per batch and requires verified daily marks separately. First replay caught a missing forecast claim. Explicitly recorded the scripted direction. A later income check used the gross row before assignment, corrected before verification. Private read protection blocked sandbox paths with placeholder Git ancestors. Reran on the authorized private host with guards intact.
+
+[Evidence](research/LIFECYCLE.md) includes identical repeat and unchanged seven-session prefix, blocked missing valuation and inconsistent income, independent quantity and cash check, policy and opportunity retrieval, and Drive raw download equality. Additional checks passed for aggregate cap and cash clipping, unavailable same-close proceeds, late freeze rejection, missing marks, 52 independent outcome factors, 122 existing tests and original replay NAV $995.8930. No positive live receipt test or independent policy approval.
+
 ## Point-in-Time v1 · Dec 12 2026 · engineering evidence
 - Initial diagnostic preserved. A stale 2025 market feed, 403/404 responses and an incomplete index series were unsuitable. Switched to dated MarketWatch, Nasdaq, limited public discussion and Cboe VIX. EIA reused a URL across publication dates. Disambiguated duplicate records without rewriting original captures.
 - Latest weekend packet has 298 unique identities. 50 instruments plus S&P TR, 30 issuer indexes and 14 filings, one earnings extract, 182 headlines across ten feeds, 42 published since the nominal prior cutoff. Nasdaq calendar showed 17 companies, none in the frozen universe. 114 captured records lack a distinct publication time. First observation governs eligibility. Extract changes after adding prior closes are not evidence of issuer corrections.

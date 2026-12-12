@@ -155,6 +155,9 @@ def freeze(folder, filename, rows, start, day, target, opening, outcome):
     pin = digest(packet)
     save((dest / filename).with_suffix(".sha256"), pin.encode())
     save(dest / filename, encode(packet))
+    from inv.daily.archive import link_packet
+
+    link_packet(folder.parent, dest / filename, pin)
     print(kind, packet["session"], dest / filename, pin)
     print(
         "observations",

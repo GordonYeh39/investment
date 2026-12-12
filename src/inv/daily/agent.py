@@ -241,14 +241,7 @@ def settle(
         if not np.isclose(sum(values.values()), before - volume * COST, rtol=0, atol=1e-8):
             raise ValueError("unfunded trade")
         paths["candidate"].append(mark(at, values, volume))
-        for role, v in controls.items():
-            v = v * np.array([row.SPY, row.IEF, 1.0, 1.0, row.cash])
-            traded = 0.0
-            if role == "passive" or i == 252 or day.month != CAL.previous_session(day).month:
-                weights = [np.clip(betas[-1], 0, 1), 0] if role == "passive" else [0.6, 0.4]
-                v, traded = core.trade(v, np.array([*weights, 0.0, 0.0]))
-            controls[role] = v
-            paths[role].append(mark(at, dict(SPY=v[0], IEF=v[1], cash=v[-1]), traded))
+        control_marks(controls, paths, row, at, day, i, betas[-1])
 
     paper = Paper(
         book=book(plan, "candidate", paths["candidate"]), decisions=pending.decisions, fills=fills
@@ -258,6 +251,23 @@ def settle(
     ):
         raise ValueError("changed history")
     check_history(paper, pending)
+    sources = references(plan, paths, paper.book, gross, days, controls, extras)
+    result = _relative(plan, pin, {"candidate": paper}, sources, trust) if len(days) > 2 else None
+    return paper, sources, result, betas
+
+
+def control_marks(controls, paths, row, at, day, i, target_beta):
+    for role, v in controls.items():
+        v = v * np.array([row.SPY, row.IEF, 1.0, 1.0, row.cash])
+        traded = 0.0
+        if role == "passive" or i == 252 or day.month != CAL.previous_session(day).month:
+            weights = [np.clip(target_beta, 0, 1), 0] if role == "passive" else [0.6, 0.4]
+            v, traded = core.trade(v, np.array([*weights, 0.0, 0.0]))
+        controls[role] = v
+        paths[role].append(mark(at, dict(SPY=v[0], IEF=v[1], cash=v[-1]), traded))
+
+
+def references(plan, paths, candidate, gross, days, controls, extras):
     sources = {r.binding.role: r.data for r in extras}
     for b in plan.cohorts:
         if b.role in controls:
@@ -268,12 +278,11 @@ def settle(
                 currency="USD",
                 basis="total_return",
                 nav=NAVHistory(
-                    closes=paper.book.nav.closes,
+                    closes=candidate.nav.closes,
                     values=1000 * np.r_[1.0, gross.loc[days[1:], b.role].cumprod()],
                 ),
             )
         else:
             continue
         sources[b.role] = data
-    result = _relative(plan, pin, {"candidate": paper}, sources, trust) if len(days) > 2 else None
-    return paper, sources, result, betas
+    return sources

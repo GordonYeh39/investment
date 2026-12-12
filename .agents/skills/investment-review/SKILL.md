@@ -10,3 +10,6 @@ description: Review a change to this repository before merging, especially finan
 3. For financial changes, trace a frozen decision through its receipt, fill and next mark. Check a hand-computed example with fees and a cash flow. Test rejection of a late or inconsistent observation. Use the same dates and cost model for controls. Keep historical, actual and forward results distinct.
 4. Run the [local checks](../../../README.md#development-checks). For schema changes run `python research/daily/schemas.py` and inspect the diff. Use synthetic inputs only in CI. Inspect staged files for secrets, private snapshots and raw vendor data.
 5. Update the relevant reader guide, STATE and REVIEWS. Record failures, evidence and the next open gate. In the PR specify scope, verification and limitations. Confirm green checks on the exact reviewed head before a separately authorized merge.
+
+## Lifecycle changes
+Check zero-order days, independent batch receipts, cash before sale proceeds, fee-inclusive basis and daily ledger identities. Verify the shorter replay prefix, immutable parent and packet links, and an original forecast pending after exit. Keep actual IBKR separate from owner twins. Confirm unshared Drive destination and compare downloaded bytes with the pinned originals. Never copy private paths, IDs or signed URLs to Git or CI.

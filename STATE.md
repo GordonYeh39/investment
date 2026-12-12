@@ -1,5 +1,10 @@
 # Development state
 
+## Latest · 2026-12-12 UTC · unified lifecycle
+[Operational report](research/LIFECYCLE.md). Two new Saturday interim captures for Dec 14 and two Dec 11 outcome versions were uploaded to separate unshared Drive date partitions. All four source files downloaded byte-identical. Latest 14:28:20 UTC packet has 313 records and two gaps. Latest outcome 14:28:40, 55 records. No automatic replication. Nine-session reconstructed replay, five fills, $993.4164 NAV, two matured and two pending forecasts. Repeated archive reads verified. No AI inference or forward trades.
+
+Next collect Dec 14 at 13:40 UTC, freeze before 14:00 and repeat Drive verification. Keep the post-close capture independent. Require verified model, mandate approval and signed registration before a prospective launch. No synchronized private benchmark here.
+
 ## Latest · point-v1 · Dec 12 2026 UTC
 [Runbook](research/POINT-IN-TIME.md). Real Saturday interim capture 13:17:23–13:18:07 UTC targeting Dec 14, 296 captured records and two explicit gaps. All 50 closes and 30 issuer submissions captured. No current private input or Saturday premarket. Friday outcome independently frozen at 13:14:30 UTC. All 52 gross factors reconciled. Immutable files and pins retained outside Git. No off-host copy verified. Replay prepared twice, identical blocked request. No authenticated provider, investment approval, registration, AI answer or fill.
 

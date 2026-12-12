@@ -50,13 +50,25 @@ def prepare(path, pin, policy, replay):
 def research(path, pin, policy, version, *, replay=True, provider=None, paper=None):
     """Provider is an independently authenticated offline runtime, never file assertions."""
     request = prepare(path, pin, policy, replay)
+    lifecycle = version.startswith("life-v1-")
+    if lifecycle:
+        from inv.daily.lifecycle import Batch
+
+        request["prompt"] = request["prompt"].replace(
+            "decision (OrderIntent)",
+            "decision (one batch, zero or more orders and thesis records, no intraday fills)",
+        )
+        request["batch_schema"] = Batch.model_json_schema()
+        request["prompt"] += (
+            " Lifecycle v1 supersedes the single-instruction limit. Select zero or more ordered instructions. No opposite sides for the same security. Only prior settled cash can fund purchases. Preserve original forecasts and issue revisions by parent thesis digest."
+        )
     if paper is not None:
+        prior = paper if lifecycle else paper.book
         if (
             replay
-            or paper.book.scope != "forward"
-            or paper.book.version != version
-            or paper.book.nav.closes[-1]
-            != CAL.session_close(request["packet"]["market_close_session"])
+            or prior.scope != "forward"
+            or prior.version != version
+            or prior.nav.closes[-1] != CAL.session_close(request["packet"]["market_close_session"])
         ):
             raise ValueError("unmatched prior portfolio")
         request["prior_book"] = paper.model_dump(mode="json")
@@ -96,6 +108,20 @@ def research(path, pin, policy, version, *, replay=True, provider=None, paper=No
         or not {"decision", "reviewed", "rejected", "abstentions", "rationale"} <= answer.keys()
     ):
         return log, None
+    if lifecycle:
+        if answer["decision"].get("action") == "BLOCKED":
+            return log, None
+        pending = Batch.model_validate(
+            dict(
+                answer["decision"],
+                policy=version,
+                packet=pin,
+                frozen=stamp,
+                target=request["packet"]["session"],
+            )
+        )
+        log.update(status="PENDING_RECEIPT", pending_digest=pending.digest())
+        return log, pending
     intent = OrderIntent.model_validate(
         dict(
             answer["decision"],

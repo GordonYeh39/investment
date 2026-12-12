@@ -180,6 +180,13 @@ class Attestation(Record):
     decisions: tuple[DecisionReceipt, ...]
 
 
+class BatchProof(Attestation):
+    """Parallel to decisions, not to days. Empty sessions still require verified marks."""
+
+    targets: tuple[date, ...]
+    batch_ids: tuple[str, ...]
+
+
 class ReceiptVerifier(Protocol):
     """Trusted runtime must check pre-launch plan and every prospective decision."""
 
