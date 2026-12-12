@@ -1,4 +1,6 @@
 # Daily Investment Pipeline v1
+For current decisions use the [single-snapshot workflow](CURRENT.md). The joint study below is the archived integration fixture.
+
 
 Python 3.12 from the repository root. Once per environment install with `python -m pip install -c research.lock -c performance.lock -e '.[dev,performance]'`.
 

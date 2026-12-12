@@ -56,3 +56,5 @@ R15 · Five synthetic artifacts validated under one ID. Repeat and tamper tests 
 R15 · FAIL then PASS. test_fail_closed[asset] reproduced HOLD instead of BLOCKED because a frozen intent did not name the instrument. Bound the asset and USD ceiling to the decision, checked the fill identity and regenerated schemas. 114 tests and synthetic private smoke PASS locally. Independent production receipts, approvals and data still absent.
 
 R16 · Joint historical inputs blocked current decisions and forced one opening allocation across experiments. Separate current snapshot review and evaluate independent cohorts. Preserve original replay as a regression.
+
+R16 · Current research now accepts one fresh indicative snapshot, including a visible reconciliation difference, without investor history. Market cross-check identified a stale official close and unequal bar versus last-trade endpoints. No timing claim. Separate cohorts validated with market-only A, one incumbent B and combined C. No simulated or genuine investment outcome inferred from a snapshot. Private plan delivery and hosted regression checks are distinct from prospective settlement.

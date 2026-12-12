@@ -1,4 +1,6 @@
 # External exporter · incumbents-v1
+For a current plan use the [minimal snapshot](CURRENT.md). The joined contract below is optional historical input for the earlier joint evaluation.
+
 
 **Recipient** — authorized private research runtime only. The director supplies read-only acquisition separately. No dependency on assistant context, broker sessions or Notion. No order operations. Never upload exports, paths, hashes, profiles, positions, identifiers, credentials or private reports to Git, Actions, issues or logs.
 

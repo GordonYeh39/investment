@@ -13,7 +13,7 @@ from pydantic import TypeAdapter
 
 from inv import core, kernel
 from inv.performance import contracts, evaluation, providers
-from inv.performance.contracts import ReceiptVerifier
+from inv.performance.contracts import Book, Index, Plan, ReceiptVerifier
 from inv.performance.evaluation import Path as Valuations
 from inv.performance.evaluation import evaluate
 from inv.performance.providers import Bundle, Reference, _read, combined
@@ -123,6 +123,121 @@ def check_history(paper: Paper, previous: Paper | None):
         raise ValueError("orphan fill")
 
 
+def _validated_books(plan, portfolios, prior, receipts, mode, intervention):
+    papers = {x.book.role: x for x in portfolios}
+    versions = {x.book.version for x in portfolios}
+    required = {"candidate", "passive"}
+    if intervention:
+        required.add("without_ai")
+    if plan.previous_version:
+        required.add("previous")
+    if (
+        set(papers) != required
+        or len(versions) != len(portfolios)
+        or len(papers) != len(portfolios)
+    ):
+        raise ValueError
+    old = {p.book.version: p for p in prior.portfolios} if prior else {}
+    if plan.scope == "forward" and (
+        not prior
+        or prior.mode != mode
+        or set(old) != versions
+        or receipts is None
+        or receipts.verify_prior(prior.digest()) is not True
+    ):
+        raise ValueError
+    for item in portfolios:
+        if item.book.scope != plan.scope:
+            raise ValueError
+        check_history(item, old.get(item.book.version))
+
+    return papers
+
+
+def _relative(plan, pin, papers, sources, receipts):
+    bundle = Bundle(
+        candidate=papers["candidate"].book,
+        references=tuple(Reference(binding=b, data=sources[b.role]) for b in plan.cohorts),
+    )
+    report = evaluate(plan, pin, bundle, bundle, receipts=receipts)
+    primary = next(c for c in report.comparisons if c.role == plan.primary)
+    verdict = (
+        "UNDERPERFORM"
+        if primary.excess < 0
+        else "REVIEW"
+        if report.criteria_met
+        else "INSUFFICIENT"
+    )
+    return Result(plan=plan, report=report, verdict=verdict)
+
+
+def _pending(portfolios, entries, now, target, outcome):
+    ledgers = []
+    exclusions = ", ".join(
+        e.family for e in entries if e.disposition in {"DEFER", "REJECT", "ADAPT"}
+    )
+    for paper in portfolios:
+        book = paper.book
+        exposure = 1 - book.holdings.snapshots[-1].cash / book.nav.values[-1]
+        intent = OrderIntent(
+            version=book.version,
+            frozen=now,
+            target=CAL.session_close(target),
+            action="HOLD" if exposure > 0 else "WAIT",
+            size_usd=0,
+            entry=f"No approved active rule. R0 review required for {exclusions}.",
+            exit="No discretionary change. Review mandate breaches before next close.",
+            evidence="R0.md · " + outcome
+            if book.role == "candidate"
+            else "Frozen comparison control",
+            alternative="Passive or accrued cash control",
+            risk=f"Noncash exposure {exposure:.2%}. No trade authorization.",
+        )
+        ledgers.append(Paper(book=book, decisions=(*paper.decisions, intent), fills=paper.fills))
+
+    return ledgers
+
+
+def run_cohort(
+    plan: Plan,
+    pin: str,
+    portfolios: tuple[Paper, ...],
+    references: tuple[Index | Book, ...],
+    *,
+    prior: Ledger | None = None,
+    receipts: DailyVerifier | None = None,
+) -> tuple[Result, Ledger]:
+    """One independently registered paper version. Receive only its actual/index sources.
+
+    The private caller authenticates the inputs and keeps each ledger separately.
+    Historical books can be evaluated but never receive a forward intent.
+    """
+    if plan.scope == "actual" or plan.digest() != pin:
+        raise ValueError("frozen simulation plan required")
+    papers = _validated_books(plan, portfolios, prior, receipts, "private", plan.level == "C")
+    sources = {role: p.book for role, p in papers.items() if role != "candidate"}
+    for ref in references:
+        role = ref.binding.role if isinstance(ref, Index) else ref.role
+        if role in sources or role == "candidate":
+            raise ValueError("duplicate role")
+        sources[role] = ref
+    if set(sources) != {b.role for b in plan.cohorts}:
+        raise ValueError("incorrect cohort sources")
+    result = _relative(plan, pin, papers, sources, receipts)
+    if plan.scope == "forward":
+        now = datetime.now(timezone.utc)
+        day, target, deadline = window(now)
+        if day != plan.end.isoformat() or now >= deadline:
+            raise ValueError("outside observation window")
+        entries = TypeAdapter(tuple[Entry, ...]).validate_json(REGISTRY.read_bytes())
+        portfolios = tuple(_pending(portfolios, entries, now, target, result.verdict))
+    else:
+        now = CAL.session_close(plan.end)
+    return result, Ledger(
+        run_id=result.report.evidence_digest, mode="private", as_of=now, portfolios=portfolios
+    )
+
+
 def run(
     raw: bytes,
     expected_hash: str,
@@ -173,30 +288,7 @@ def run(
         ):
             raise ValueError
         stage = "ledger continuity"
-        papers = {x.book.role: x for x in study.papers}
-        versions = {x.book.version for x in study.papers}
-        required = {"candidate", "without_ai", "passive"}
-        if plans[0].previous_version:
-            required.add("previous")
-        if (
-            set(papers) != required
-            or len(versions) != len(study.papers)
-            or len(papers) != len(study.papers)
-        ):
-            raise ValueError
-        old = {p.book.version: p for p in prior.portfolios} if prior else {}
-        if plans[0].scope == "forward" and (
-            not prior
-            or prior.mode != mode
-            or set(old) != versions
-            or receipts is None
-            or receipts.verify_prior(prior.digest()) is not True
-        ):
-            raise ValueError
-        for item in study.papers:
-            if item.book.scope != plans[0].scope:
-                raise ValueError
-            check_history(item, old.get(item.book.version))
+        papers = _validated_books(plans[0], study.papers, prior, receipts, mode, intervention=True)
         stage = "synchronized evaluation"
         sources = {m.binding.role: m for m in data.market}
         sources.update(
@@ -211,20 +303,7 @@ def run(
                 roles.remove("without_ai")
             if {b.role for b in plan.cohorts} != roles:
                 raise ValueError
-            bundle = Bundle(
-                candidate=papers["candidate"].book,
-                references=tuple(Reference(binding=b, data=sources[b.role]) for b in plan.cohorts),
-            )
-            report = evaluate(plan, pin, bundle, bundle, receipts=receipts)
-            primary = next(c for c in report.comparisons if c.role == plan.primary)
-            verdict = (
-                "UNDERPERFORM"
-                if primary.excess < 0
-                else "REVIEW"
-                if report.criteria_met
-                else "INSUFFICIENT"
-            )
-            results.append(Result(plan=plan, report=report, verdict=verdict))
+            results.append(_relative(plan, pin, papers, sources, receipts))
         stage = ""
     except (ValueError, KeyError, IndexError, OSError, ArithmeticError, TypeError, RuntimeError):
         results = []
@@ -260,30 +339,8 @@ def run(
             outcomes.append(
                 f"{result.plan.level} vs {c.role} {c.excess:+.3%} · {result.verdict} · fee effect {c.fee_contribution:+.3%}"
             )
-        exclusions = ", ".join(
-            e.family for e in entries if e.disposition in {"DEFER", "REJECT", "ADAPT"}
-        )
-        for paper in study.papers:
-            book = paper.book
-            exposure = 1 - book.holdings.snapshots[-1].cash / book.nav.values[-1]
-            intent = OrderIntent(
-                version=book.version,
-                frozen=now,
-                target=CAL.session_close(target),
-                action="HOLD" if exposure > 0 else "WAIT",
-                size_usd=0,
-                entry=f"No approved active rule. R0 review required for {exclusions}.",
-                exit="No discretionary change. Review mandate breaches before next close.",
-                evidence="R0.md · " + outcomes[0]
-                if book.role == "candidate"
-                else "Frozen comparison control",
-                alternative="Passive or accrued cash control",
-                risk=f"Noncash exposure {exposure:.2%}. No trade authorization.",
-            )
-            decisions.append(intent)
-            ledgers.append(
-                Paper(book=book, decisions=(*paper.decisions, intent), fills=paper.fills)
-            )
+        ledgers = _pending(study.papers, entries, now, target, outcomes[0])
+        decisions = [paper.decisions[-1] for paper in ledgers]
     status = (
         "BLOCKED" if stage else next(d.action for d in decisions if d.version == plans[0].version)
     )
