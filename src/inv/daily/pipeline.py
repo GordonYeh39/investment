@@ -30,6 +30,7 @@ from .models import (
     PerformanceReport,
     Registry,
     Result,
+    SessionFeedback,
     Study,
 )
 
@@ -168,17 +169,35 @@ def _relative(plan, pin, papers, sources, receipts):
         if report.criteria_met
         else "INSUFFICIENT"
     )
-    return Result(plan=plan, report=report, verdict=verdict)
+    # The order targeting today's close has no subsequent observation yet.
+    # check_history paired each target with its mark. evaluate requires >=2 returns.
+    previous, pending = papers["candidate"].decisions[-2:]
+    candidate_return = report.candidate.last_session_return
+    reference_return = primary.benchmark.last_session_return
+    if candidate_return is None or reference_return is None:
+        raise ValueError("missing session return")
+    latest = SessionFeedback(
+        decision_digest=previous.digest(),
+        action=previous.action,
+        start=previous.target.astimezone(timezone.utc),
+        end=pending.target.astimezone(timezone.utc),
+        excess=candidate_return - reference_return,
+        pending_digest=pending.digest(),
+    )
+    return Result(plan=plan, report=report, verdict=verdict, latest=latest)
 
 
 def feedback_line(result: Result) -> str:
     r, plan = result.report, result.plan
     c = next(x for x in r.comparisons if x.role == plan.primary)
-    if r.checks is None:
+    latest = result.latest
+    if r.checks is None or latest is None:
         raise ValueError("missing evaluation checks")
     issues = ", ".join(f"{k}={v}" for k, v in r.checks.model_dump().items() if v != "PASS")
     return (
-        f"{plan.level} vs {c.role} {c.excess:+.3%} · {result.verdict} · "
+        f"{plan.level} vs {c.role} · {latest.start.date()} {latest.action} → "
+        f"{latest.end.date()} net gap {latest.excess:+.3%} · "
+        f"full period {c.excess:+.3%} · {result.verdict} · "
         f"{r.periods}/{plan.criteria.min_periods} periods · "
         f"fee effect {c.fee_contribution:+.3%} · unattributed {c.residual:+.3%} · "
         f"{issues or 'review only'}"

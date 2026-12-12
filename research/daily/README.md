@@ -37,3 +37,11 @@ Daily after validated close, inspect status, NAV and primary gaps. Weekly inspec
 - Base 1eb1678 passed 98 tests. [Hosted c35823e](https://github.com/GordonYeh39/investment/actions/runs/48928066377) passed 113 and generated the synthetic review. An adverse test then demonstrated an asset substitution could pass when only the decision digest, side, time, cost and amount were checked. BUY/SELL now require a nonempty asset and positive USD ceiling. The modeled fill must match that asset. No-op intents have zero size and null asset.
 - Corrected local run `115d8d099c107fe655ebc86e18baa4e9af74ccf2a24ed7c854845420de4d0ca6`, 114 tests passed. Two invocations produced identical summaries and verified existing artifact bytes. [Input and plan digests](../../src/inv/daily/pins.json). 2024-11-25 to 2024-12-02 includes Thanksgiving and an early close. Candidate +0.571% vs S&P role +1.500%, IBKR role +1.000%, no-AI +0.571%. The screen did not pass. All are invented fixture values for regression.
 - Isolated synthetic private file transport, repeated in-memory evaluation with fixed clock and permission rejection passed. Live exporter, licensing, signed receipts, private storage and actual outcomes remain outside this verification.
+
+### Reading one session of feedback
+
+Each new performance result includes `latest`. It links the candidate decision at the preceding target close to the following close, including HOLD and WAIT. The decision at the ending close is identified by `pending_digest`. It has no subsequent mark yet. Older reports can omit this field group.
+
+Read `excess` as candidate net return less the primary benchmark return over that interval. Both use the existing close cash-flow convention. Entry fees at the starting close are already reflected in starting wealth. Costs at the ending close reduce ending wealth. The gap describes portfolio experience, not the isolated effect of one trade. Use full-period TWR and the frozen checks for evaluation. Never sum daily gaps into TWR or relabel history as forward.
+
+In the synthetic example, Friday Nov 29 HOLD through Monday Dec 2 trails the market by 0.186 percentage points. The four-session gap is −0.929 points. These observations share an endpoint and are not independent trials.
