@@ -1,5 +1,8 @@
 # Development state
 
+## Dec 12 2026 · [OPS-01](research/OPS-01.md)
+From 5f87400 and 0ee71a2. Proxy lock 322d1fa. PASS nine historical session prefixes each for four arms, unchanged ECON-01 outputs, 57 Dec 11 outcome records retrieved 15:14:34 UTC and 316 Saturday interim records at 15:15:20 with two gaps. Restored 16 prior Drive files and six new ones. Verified new manifests and payload hashes. No forward decisions, forecasts or NAV. FAIL evidence for comparable-risk five points. BLOCKED AI-v1 and exact leadership panel. PENDING unsigned four-arm proposal, independent reviewer, receipt authority and authenticated funding close. No active schedule. Dec 14 08:40 New York collect with --controls. No new probe without changed access.
+
 ## Latest · Dec 12 2026 · minimum lab
 [ECON-01](research/ECON-01.md) locked a7894f6 after main e295a0d. PASS 122 tests, lint, formatting, synthetic daily review and 11 historical paths reproduced twice. FAIL comparable-risk five-point evidence. Saturday 14:37:03 UTC interim 314 captured, missing portfolio and indicative premarket. Dec 11 outcome retrieved 14:37:24 with 55 records. Seven further private Drive byte readbacks matched including two manifests, both packets, screen, options and model probe. No automated sync.
 BLOCKED exact runtime and quota, historical leadership inputs and personal benchmarks. PENDING independent review, registration and timely receipts. No new funded arms or AI inference. Next Dec 14 08:40 NY collect, freeze before 09:00 and capture the close independently. No scheduled job.

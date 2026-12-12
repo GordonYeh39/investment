@@ -167,7 +167,7 @@ def freeze(folder, filename, rows, start, day, target, opening, outcome):
     )
 
 
-def collect(root, outcome=False, portfolio=None):
+def collect(root, outcome=False, portfolio=None, controls=False):
     private(root)
     folder = root / ("outcomes" if outcome else "information")
     private(folder)
@@ -186,7 +186,7 @@ def collect(root, outcome=False, portfolio=None):
     # A partial run is evidence of acquisition only. Never feed it to a model.
     journal = folder / start.strftime("%Y%m%dT%H%M%S%fZ.partial")
     with journal.open("xb") as f:
-        for r in capture(day, target, outcome, pre, since, stop):
+        for r in capture(day, target, outcome, pre, since, stop, controls):
             f.write(encode(r) + b"\n")
             f.flush()
             rows.append(r)
@@ -238,9 +238,10 @@ def main():
     p.add_argument("action", choices=["collect", "outcome"])
     p.add_argument("root", type=Path)
     p.add_argument("--portfolio", type=Path)
+    p.add_argument("--controls", action="store_true", help="Also observe VTI and QQQ reference prices")
     args = p.parse_args()
     os.umask(0o077)
-    collect(args.root, args.action == "outcome", args.portfolio)
+    collect(args.root, args.action == "outcome", args.portfolio, args.controls)
 
 
 if __name__ == "__main__":

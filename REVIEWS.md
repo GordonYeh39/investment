@@ -1,5 +1,9 @@
 # Independent review and corrective actions
 
+## OPS-01 · operational self-review
+The AI universe excluded VTI and QQQ. Added opt-in reference observations and separate single-asset policy IDs. First outcome attempt failed privacy checks when a sandbox Git ancestor appeared during capture. Preserved the partial journal and repeated from the private host without relaxing validation. Four weekend decisions rejected. Replayed previous closes and one entry per arm with eight inactive sessions. Prior-book reconstruction now converts fee dollars back to traded notional before marking. No approval inferred.
+Drive parent search returned empty results despite existing records. Direct folder listing and downloads verified all six earlier manifest payload sets, plus two new manifests and their four payloads. Prior aggregate historical review and retrieved historical daily mark are separate from current captures. No claim of full historical disaster recovery. Quota and exact model remain unverified. Changed estimates to measured serialized input and separated geometric from arithmetic intervals.
+
 ## ECON-01 · engineering self-review, Dec 12
 Single-name ranks disagree across share classes. Require issuer reconciliation and retain both raw observations. Truncated Nasdaq series excluded. CLI authentication did not establish requested model or quota. Preserved NO_INFERENCE. No capital approval. A 252-session forecast exceeded the default XNYS calendar, so extend only forecast date validation. Four isolated draft checks reached Dec 15 2027 with the timing gate mocked in memory. All four genuine weekend attempts refused. No drafts persisted as decisions. Historical paths reconciled to direct hold calculations and repeated byte-identically. Costs reconcile separately including setup. Experiment lookup returned three records. Next independent review must verify the first registered prior book, receipt and subsequent daily mark.
 
