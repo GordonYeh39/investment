@@ -29,3 +29,6 @@ R0 BLOCKED pending independent review of this register, evidence gaps, risk limi
 
 ## 2026-12-12 · [US research registry and feedback](research/USMV-01.json)
 [USMV-01](research/USMV-01.md) failed the adoption hurdle. One prospective replication proposal remains unapproved. Defer quality and MSFT pending the [specific evidence triggers](research/US-2026-12-12.md). Keep the archived integration fixture unchanged.
+
+## Discovery v1
+[Strategy entries](research/discovery/registry.json) and [policy](research/DISCOVERY-01.md). Adapt monthly industry momentum as a simple comparator only. The SEC event and value queues remain research watches. Preserve the USMV rejection and December freeze.

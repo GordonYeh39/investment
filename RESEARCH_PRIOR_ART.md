@@ -44,3 +44,5 @@ The [ETF convention check](research/R0-fund-conventions.md) compares issuer repo
 [Blind decision audit](research/BLIND.md) distinguishes data publication, model contamination and independent prospective validation.
 
 [US equity brief](research/US-2026-12-12.md) and [MSCI minimum volatility replication diagnostic](research/USMV-01.md). Dec 12 direct issuer, filing, macro and institutional queries. Reuse the fund methodology. Reject adoption on the historical screen. This focused review remains subject to independent R0 acceptance.
+
+[Discovery v1](research/DISCOVERY-01.md) · industry persistence, reversal risk, monthly ranking and investable ETF restrictions, with [current filings, issuer multiples and a dated EIA counterthesis](research/discovery/2026-12-12.md).
