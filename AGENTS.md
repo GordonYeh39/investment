@@ -46,3 +46,6 @@ Use Astra or a stronger owner-approved model for consequential research judgment
 Keep inputs replaceable. Before adding a feed or model, specify the frozen baseline, single change, matched costs and evaluation horizon. Count missing and blocked cases. Keep weekly diagnosis separate from strategy changes. Never relabel reviewed data as unseen. Use existing compute and storage first.
 
 Use the [investment-review skill](.agents/skills/investment-review/SKILL.md) for focused changes. Merge only an owner-authorized scope at its exact checked head. Keep independent changes in separate PRs.
+
+## Discovery before expansion
+Use the [bounded two-track policy](research/DISCOVERY-01.md). Preserve the full search denominator and explicit drop reasons. Lock the comparison before returns. Separate the screen's WAIT, an authenticated model veto and an unavailable decision. Keep tactical reviews independent of strategic allocations. Never count an observation-only nomination or an empty ledger as a launched experiment.

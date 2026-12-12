@@ -54,3 +54,6 @@ Require explicit position transitions and closed-cycle net results against the s
 
 ## Research checkpoint · 2026-12-12
 Prioritize the [US market decision](research/US-2026-12-12.md). Review the negative USMV result against scaled SPY before considering a shadow year. Recheck Microsoft cash conversion on the next comparable quarter. Do not expand infrastructure or optimize the failed sleeve.
+
+## Discovery v1 · 12 Dec 2026
+Use [the ranked review](research/discovery/2026-12-12.md). Before January registration, independently review DISC-01-P/A, verify the model and sealed source packet, confirm common controls and execution feasibility. Check Jan 12 EIA against the dated supply hypothesis even if trading is blocked. Review NVDA and CRM on new comparable filings. No additional engineering or USMV search.

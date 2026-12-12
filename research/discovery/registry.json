@@ -1,0 +1,7 @@
+[
+  {"version":"DISC-01-P","family":"tactical","rule":"Rank eleven sector ETFs by prior 2–12 total return. One monthly leader above SPY, one eleventh slot, balance bills.","evidence":"DISCOVERY-01.md and discovery/2026-12-12-cycles.csv","disposition":"BASELINE","validation":"Historical 40/83 wins versus same-weight SPY. Unregistered. No demonstrated superiority."},
+  {"version":"DISC-01-A","family":"tactical","rule":"Use the same eligible sector. A sealed catalyst and two-issuer review can veto only.","evidence":"DISCOVERY-01.md","disposition":"DEFER","validation":"Model identity, paired review and receipts pending. No AI outcomes."},
+  {"version":"DIA-20261212","family":"event","rule":"Review every adverse recent Item 2.02 filing-window move in the current DIA universe.","evidence":"discovery/2026-12-12.md","disposition":"DEFER","validation":"Six filings, four declines. NVDA and CRM lead. No point-in-time analyst expectations."},
+  {"version":"IWD-20261212","family":"strategic","rule":"Check private growth concentration and common-date value discount before the next recurring allocation.","evidence":"discovery/2026-12-12.md","disposition":"DEFER","validation":"Portfolio overlap unknown. Do not change contributions."},
+  {"version":"USMV-01","family":"strategic","rule":"One annual minimum volatility ETF cycle versus SPY and volatility-scaled SPY with bills","evidence":"USMV-01.md","disposition":"REJECT","validation":"Failed historical adoption test. Preserve as a negative control."}
+]
