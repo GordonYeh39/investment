@@ -1,5 +1,8 @@
 # Independent review and corrective actions
 
+## LOOP-01 · evidence check
+An empty ancestor Git marker blocked private reads. Preserved the old archive, verified an owner-only restore outside Git and reran the checks. Initial comparison failed on JSON tuples becoming lists. Compared canonical encoded bytes and parent digest, then verified downloaded bytes. No replacement of source observations. Rechecked official automatic credit consumption and delayed API spend-limit enforcement. No local billing assertion or model call. CRM full filing evidence is later than the frozen input. Do not use it to excuse uncited model claims.
+
 ## INTEL-01 · engineering self-review
 Old replay accepted a response before checking its structure. Validate decision envelope first. Research requires structured evidence refs and matching observation times. Exercised malformed response, unknown reference, wrong timestamp and server rerouting rejection with fixtures. Real authenticated setup stopped before generation. Source and output validation do not prove research quality. First coverage of two ETFs is a change to coverage, never a second price observation. Keep the signed-package gate separate from the new source tree.
 
