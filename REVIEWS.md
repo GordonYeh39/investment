@@ -1,5 +1,8 @@
 # Independent review and corrective actions
 
+## INTEL-01 · engineering self-review
+Old replay accepted a response before checking its structure. Validate decision envelope first. Research requires structured evidence refs and matching observation times. Exercised malformed response, unknown reference, wrong timestamp and server rerouting rejection with fixtures. Real authenticated setup stopped before generation. Source and output validation do not prove research quality. First coverage of two ETFs is a change to coverage, never a second price observation. Keep the signed-package gate separate from the new source tree.
+
 ## OPS-01 · operational self-review
 The AI universe excluded VTI and QQQ. Added opt-in reference observations and separate single-asset policy IDs. First outcome attempt failed privacy checks when a sandbox Git ancestor appeared during capture. Preserved the partial journal and repeated from the private host without relaxing validation. Four weekend decisions rejected. Replayed previous closes and one entry per arm with eight inactive sessions. Prior-book reconstruction now converts fee dollars back to traded notional before marking. No approval inferred.
 Drive parent search returned empty results despite existing records. Direct folder listing and downloads verified all six earlier manifest payload sets, plus two new manifests and their four payloads. Prior aggregate historical review and retrieved historical daily mark are separate from current captures. No claim of full historical disaster recovery. Quota and exact model remain unverified. Changed estimates to measured serialized input and separated geometric from arithmetic intervals.

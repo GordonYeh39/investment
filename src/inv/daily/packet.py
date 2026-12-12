@@ -112,16 +112,47 @@ def research(path, pin, policy, version, *, replay=True, provider=None, paper=No
         answer_digest=digest(answer),
         decision_at=stamp.isoformat(),
     )
-    if replay:
-        log["status"] = "DIAGNOSTIC"
-        return log, None
     opening = CAL.session_open(request["packet"]["session"])
-    if stamp >= opening or paper is None:
-        return log, None
     if (
         not isinstance(answer, dict)
-        or not {"decision", "reviewed", "rejected", "abstentions", "rationale"} <= answer.keys()
+        or not isinstance(answer.get("decision"), dict)
+        or not all(isinstance(answer.get(k), list) for k in ("reviewed", "rejected", "abstentions"))
+        or not isinstance(answer.get("rationale"), str)
+        or not answer["rationale"].strip()
     ):
+        return log, None
+    if replay:
+        # No fabricated decision time. Validate just the model-owned fields.
+        data = answer["decision"]
+        try:
+            if lifecycle:
+                from pydantic import TypeAdapter
+                from inv.daily.lifecycle import Thesis, Instruction
+
+                if not isinstance(data.get("rationale"), str) or not data["rationale"].strip():
+                    return log, None
+                TypeAdapter(list[Thesis]).validate_python(data["theses"])
+                TypeAdapter(list[Instruction]).validate_python(data["orders"])
+                if set(data) - {"theses", "orders", "rationale"}:
+                    return log, None
+            else:
+                if not isinstance(data.get("size_usd"), (float, int)) or isinstance(
+                    data["size_usd"], bool
+                ):
+                    return log, None
+                OrderIntent.model_validate(
+                    dict(
+                        data,
+                        version=version,
+                        frozen=stamp,
+                        target=CAL.session_close(request["packet"]["session"]),
+                    )
+                )
+        except (KeyError, ValueError, TypeError):
+            return log, None
+        log["status"] = "DIAGNOSTIC"
+        return log, None
+    if stamp >= opening or paper is None:
         return log, None
     if lifecycle:
         if answer["decision"].get("action") == "BLOCKED":

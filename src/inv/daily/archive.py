@@ -101,6 +101,11 @@ def retrieve(
     packet=None,
     cutoff=None,
     state=None,
+    entity=None,
+    source=None,
+    category=None,
+    event=None,
+    model=None,
 ):
     """Latest prediction status as of end, or complete records for matching days."""
     latest = {}
@@ -119,6 +124,25 @@ def retrieve(
         if rec["kind"] == "reconstructed-input":
             if packet and digest(rec["packet"]) != packet:
                 continue
+        if model and rec.get("runtime", {}).get("model") != model:
+            continue
+        if any((entity, source, category, event)):
+            for row in rec.get("records", []):
+                if (
+                    entity
+                    and entity not in row["entities"]
+                    or source
+                    and source != row["source"]
+                    or category
+                    and category != row["category"]
+                    or event
+                    and event != row["event"]
+                ):
+                    continue
+                yield dict(
+                    day=idx["day"], cutoff=idx["cutoff"], packet_digest=rec["packet_digest"], **row
+                )
+            continue
         if not state:
             yield rec
         else:
@@ -140,6 +164,11 @@ if __name__ == "__main__":
         "packet",
         "cutoff",
         "state",
+        "entity",
+        "source",
+        "category",
+        "event",
+        "model",
     ):
         p.add_argument("--" + field, default=argparse.SUPPRESS)
     for rec in retrieve(**vars(p.parse_args())):

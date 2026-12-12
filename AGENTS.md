@@ -1,5 +1,8 @@
 # Agent operating contract
 
+## Research intelligence
+Follow [INTEL-01](research/INTEL-01.md). Preserve the information set and negative evidence. Keep source versions, deterministic projections, interpretations and subsequent outcomes separate. Never equate a configured thread with an inference, a citation with proof, or an engineering merge with registration.
+
 ## Governing objective · low-cost research lab
 [ECON-01](research/ECON-01.md) supersedes earlier AI-first priorities. Maximize long-run risk-adjusted incremental wealth after trading, system and labor costs. Keep passive contributions as the reference. Active capital is separate and finite. Five annual points at comparable risk is an economic objective only. Maintain a credible simple champion, change one hypothesis per challenger and retire complexity without demonstrated benefit. Keep collecting without AI. Verify entitlement and costs before any model turn.
 
