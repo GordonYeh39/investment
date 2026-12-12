@@ -62,3 +62,9 @@ R16 · Current research now accepts one fresh indicative snapshot, including a v
 R17 · Replay at 653b3df initially differed at three Sharpe fields by at most 4.5e-16. The performance extra enabled pandas Bottleneck reductions. Disabling this optional accelerator restored exact frozen bytes. Default environment lacked QuantLib. Isolated replay environment verified fees, bill accrual and Holm. Next quantify the existing historical vs pilot fill lag without tuning or relabeling evidence.
 
 R17 · Historical audit PASS, candidate superiority FAIL. Initial 2005 warmup failed because the runtime calendar defaults to a rolling range beginning in 2006. Scoped the audit calendar to all verified panel sessions. No change to pilot code. Full two-session results matched byte for byte in the separate environment. Independent SciPy fee root check across six paths differed by at most 4.55e-12 USD. Both candidates trail 60/40 after costs. See EXP003.md. No candidate approved.
+
+R18 · Anonymity alone cannot certify model training isolation. Test future edits, late revisions, label swaps, delayed settlement and exact decision receipt binding. Anonymous historical outputs remain diagnostics.
+
+R18 · History edits, late revisions, source changes below rounding precision, altered model, intent, deadline and skipped session rejection PASS locally. Real model returned B 24/24. Blocked all decisions. Position sensitivity confirmed, underlying cause unknown. Keep model out of decision path. Production attestation and causal unseen evaluation remain open.
+
+R19 · Require Astra or stronger for consequential judgments. Preserve the failed Qwen reading fixture separately. No inference about Astra performance from that fixture. No paid API request or automatic fallback.

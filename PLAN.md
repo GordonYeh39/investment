@@ -43,3 +43,5 @@ T03 priority expands to a provider-independent evaluation layer. Require A stand
 Current milestone integrates T03–T05 and T07–T10 on demand. Accept a single synthetic command, five typed artifacts with one ID, byte-stable repeat, safe data failures, receipt isolation, profitable underperformance regression, private exporter schema and CI evidence. Separate private integration and forward gates remain mandatory. [Research](research/daily/R0.md).
 
 [Daily workflow and execution evidence](research/daily/README.md) · [External data handoff](research/daily/EXPORTER.md). Keep daily, weekly, monthly and material-event reviews on demand.
+
+2026-12-12 UTC · Prioritize [temporal isolation and incremental model value](research/BLIND.md). Keep arithmetic in Python. Reject model variants that fail basic identity controls. Require prospective receipts before investor-facing validation.
