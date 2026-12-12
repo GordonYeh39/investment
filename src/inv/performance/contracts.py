@@ -24,6 +24,7 @@ Role = Literal[
     "robinhood",
     "combined",
     "passive",
+    "non_ai",
     "cash",
     "previous",
     "without_ai",

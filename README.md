@@ -1,4 +1,6 @@
 # Investment research from a phone
+
+**Current research** · [AI Portfolio plan and evidence](research/AI-2026-12-12.md) · [Paper v2 operating protocol](research/PAPER-V2.md) · [decision mandate](research/AI-PORTFOLIO-1.md). Independent launch approval pending. The existing benchmark workflow does not run the AI portfolio.
 [Latest discovery and decision log](research/discovery/2026-12-12.md) · [Frozen sector comparison](research/DISCOVERY-01.md)
 
 **Current private plan** — [Review one authorized snapshot without any account history](research/daily/CURRENT.md). Use separate cohorts for performance.

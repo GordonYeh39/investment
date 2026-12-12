@@ -1,5 +1,10 @@
 # Development and research plan — v0.5
 
+## First priority · agent-centric evaluation
+1. Review [AI v1](research/AI-PORTFOLIO-1.md) independently under [v2](research/PAPER-V2.md). Verify actual model, effort, decision packet and independent receipt runtime. Only then register synchronized arms before the funding open.
+2. On demand review the [current watch](research/AI-2026-12-12.md), update eligible daily marks and outcomes. Preserve every blocked day. Review decisions at exits, process weekly and full portfolios monthly. Hold older control policies fixed.
+3. Add IBKR results and funded owner twins only when authorized inputs cover the exact dates. Missing owner history does not delay A. The roadmap below is subordinate.
+
 Baseline: independent review of ddad648, 2026-12-12. Generic public engineering mirror; private portfolio analysis and governance remain private. This plan is an ordered backlog, not authorization to trade.
 
 ## Goal

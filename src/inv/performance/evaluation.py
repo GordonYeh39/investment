@@ -296,7 +296,7 @@ def evaluate(
             or (plan.level == "C" and role == "combined")
         ):
             a.match(ref)
-        if role in {"passive", "previous"} and not np.allclose(
+        if role in {"passive", "previous", "non_ai"} and not np.allclose(
             a.flows, ref.flows, rtol=1e-10, atol=1e-9
         ):
             raise ValueError("unmatched benchmark flows")

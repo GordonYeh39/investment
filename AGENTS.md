@@ -1,5 +1,8 @@
 # Agent operating contract
 
+## Primary direction · AI Portfolio v1
+Follow [Paper v2](research/PAPER-V2.md) and the [mandate](research/AI-PORTFOLIO-1.md) ahead of older priorities. Evaluate the entire agent including discovery, allocation, revisions, cash and exits. A measures the whole portfolio, B diagnoses every material decision and C isolates funded owner impact. Preserve the older incumbent API and experiments. A blocked model never counts as WAIT. Preserve losing paths and prior versions. An engineering merge cannot approve a mandate or register paper capital.
+
 Read this file, PLAN.md, STATE.md and REVIEWS.md at the start of each task, after context compaction, and before handoff. Read VALIDATION.md and HISTORY.md for current financial semantics. Fetch the current remote branch head, inspect local changes and reconcile without discarding another agent's work. If remote access is unavailable, report the last known revision and do not claim synchronization.
 
 ## Authority and scope

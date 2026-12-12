@@ -1,5 +1,10 @@
 # Independent review and corrective actions
 
+## AI-v1 · engineering review only · Dec 12 UTC
+- Correction: the sector veto cannot identify whole-policy value. [Protocol](research/PAPER-V2.md) freezes discretion and comparisons. Independent investment review, signed model packet and registration **BLOCKED**. No launch or owner inference.
+- [AI-CHECK-20261212](research/AI-2026-12-12.md), design e0e41c3. First run stopped because percent changes were passed instead of gross index factors. Added unity and reconciled against every normalized TR level. Excluded stale September EIA summary. Dec 2 $100 purchase → $0.10 fee, NAV $1,000.13 after bill accrual. Independent XLE units, open IWD and daily cash reconcile to $995.89. Replay identical. Rejected late decision, changed trade, missing mark and absent forward proof. First interval books precede full metrics. No positive forward receipt test.
+- Local 122 tests, lint, format, schema regeneration and synthetic path passed. Private five-record outputs validated under distinct IDs. Aggregate SHA256 of sha256sum output for .research/disc/{XLE,IWD,IEF,SPY} then .research/agent1/{%5ESP500TR,DTB3} in that order is `34da0c31f1848192b8f662e67ae6f6941c49eb27d46aaf2dc68238b3f4de0d1a`. No raw sources or owner data committed.
+
 Review checkpoint 2026-12-12, anchor ddad648. Findings are engineering/research review, not evidence of direct access to Codex session. Verify against current HEAD before implementation. Preserve findings after closure; attach commit/run and remaining limitations.
 
 | ID | Status | Finding and acceptance |
