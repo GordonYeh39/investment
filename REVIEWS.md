@@ -1,5 +1,8 @@
 # Independent review and corrective actions
 
+## API-01 · engineering check
+No public pull_request_target or secret use. Existing pilot writes only from development. Pinned action revisions. Private 404 and access denials leave actual configuration unknown. The first clean SDK import dragged in performance dependencies with no compatible pinned peewee wheel. Split the unchanged output contract and canonical bytes, then imported with 17 hash-locked packages. Fixed an offline SDK test double that interfered with client class loading. Seven transport cases cover denial, lost slot, input overflow, timeout, reroute, malformed and valid fixture. Caught an unquoted colon in the inert workflow and added a parse check. No external entitlement or inferred quality. Drive byte checks are interactive only.
+
 ## LOOP-01 · evidence check
 An empty ancestor Git marker blocked private reads. Preserved the old archive, verified an owner-only restore outside Git and reran the checks. Initial comparison failed on JSON tuples becoming lists. Compared canonical encoded bytes and parent digest, then verified downloaded bytes. No replacement of source observations. Rechecked official automatic credit consumption and delayed API spend-limit enforcement. No local billing assertion or model call. CRM full filing evidence is later than the frozen input. Do not use it to excuse uncited model claims.
 

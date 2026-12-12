@@ -8,19 +8,10 @@ from hashlib import sha256
 from pathlib import Path
 
 from inv.daily.current import Current
+from inv.ingest.canonical import digest, encode
 from inv.ingest.point_sources import UNIVERSE, capture, now
 from inv.performance.providers import _read
 from inv.prospective import CAL, window
-
-
-def encode(value):
-    return json.dumps(
-        value, sort_keys=True, allow_nan=False, ensure_ascii=False, separators=(",", ":")
-    ).encode()
-
-
-def digest(value):
-    return sha256(encode(value)).hexdigest()
 
 
 def private(root):
@@ -238,7 +229,9 @@ def main():
     p.add_argument("action", choices=["collect", "outcome"])
     p.add_argument("root", type=Path)
     p.add_argument("--portfolio", type=Path)
-    p.add_argument("--controls", action="store_true", help="Also observe VTI and QQQ reference prices")
+    p.add_argument(
+        "--controls", action="store_true", help="Also observe VTI and QQQ reference prices"
+    )
     args = p.parse_args()
     os.umask(0o077)
     collect(args.root, args.action == "outcome", args.portfolio, args.controls)

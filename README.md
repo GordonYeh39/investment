@@ -189,7 +189,7 @@ For V1, prefer `launchd` or `cron` calling `inv run daily` once per day.
 Use Python 3.12 from the repository root in a virtual environment. Follow the [review skill](.agents/skills/investment-review/SKILL.md) for one focused change at a time.
 
 ```bash
-python -m pip install -c research.lock -c performance.lock -e '.[dev,dashboard,research,performance]'
+python -m pip install -c research.lock -c performance.lock -e '.[dev,dashboard,research,performance,api]'
 python -m ruff check --select E9,F,B,PLE src tests research
 python -m ruff format --check src/inv/{daily,performance,blind.py} tests/test_{daily,performance,blind,doc_links}.py
 python -m pytest -q

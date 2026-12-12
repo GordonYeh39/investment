@@ -1,5 +1,8 @@
 # Agent operating contract
 
+## Runtime boundary
+Follow [API-01](research/runtime/README.md). Codex develops and tests. Python monitors by default. Official inference belongs only in a separately reviewed, pinned private runtime with explicit per-task spend, persistent single-use reservation and verified private evidence storage. Public CI uses offline fixtures only. Never transfer credentials or weaken private account guards.
+
 ## Research intelligence
 Follow [INTEL-01](research/INTEL-01.md). Preserve the information set and negative evidence. Keep source versions, deterministic projections, interpretations and subsequent outcomes separate. Never equate a configured thread with an inference, a citation with proof, or an engineering merge with registration.
 

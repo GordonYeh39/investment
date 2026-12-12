@@ -25,3 +25,6 @@ Verify [INTEL-01](../../../research/INTEL-01.md) packet, projection and input di
 
 ## Issuer follow-up
 Match issuer, filed accession, units and exact periods. Reconcile cash changes against signed statement rows. Keep later research out of earlier prompts. Treat a scheduled task as pending until the actual timestamped artifact and readback exist. See [LOOP-01](../../../research/LOOP-01.md).
+
+## Production separation
+Check [API-01](../../../research/runtime/README.md). Audit actual workflow triggers, permissions, secret names only, private writer trust, commit pins, wheel hashes and single-use slots. Verify an offline transport cannot send traffic. Keep unresolved attempts reserved. Report estimate, authorized limit, observed usage, actual bill and semantic claim review separately.

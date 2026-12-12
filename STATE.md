@@ -1,5 +1,8 @@
 # Development state
 
+## Dec 12 UTC · [API-01](research/runtime/README.md)
+Base c3bccc6. Public main and development unprotected. No production secret references in public workflows. Secret listing and Actions billing denied, private repo absent or inaccessible. Prepared inert manual template and offline-tested SDK. No migration, private runner, API call or spending approval. Verified two rebuilt Saturday projections, private proposal and CRM readbacks and new Drive preflight download. Next owner step is private repository access and key rotation. Preserve Dec 14 collection separately. Zero newly registered arms.
+
 ## Dec 12 UTC · [LOOP-01](research/LOOP-01.md)
 From 049d1b5. CRM quarter and year-to-date cash flows reconciled. New private revision retrieved byte-identically. Validated Dec 11 marks and both Dec 12 interim packet links. No second session, forecast outcome or model answer. No signed OPS-01 registration. Two non-repeating tasks requested for Dec 14 08:40 and 16:15 ET. Verify execution on the private host. Unverified allowance still blocks the one included-only turn.
 
