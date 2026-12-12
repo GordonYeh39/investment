@@ -67,6 +67,7 @@ def test_wire_contracts():
         "wrong-origin",
         "plan",
         "fill",
+        "asset",
         "calendar",
         "receipt",
         "future",
@@ -87,6 +88,9 @@ def test_fail_closed(fault):
     elif fault == "receipt":
         study = edit(study, plans=[edit(t, scope="forward") for t in study.plans])
         pins = tuple(t.digest() for t in study.plans)
+    elif fault == "asset":
+        bad = edit(p, fills=[edit(p.fills[0], asset="other")])
+        study = edit(study, papers=[bad, *study.papers[1:]])
     elif fault == "fill":
         bad = edit(p, fills=[edit(p.fills[0], decision_digest="forged")])
         study = edit(study, papers=[bad, *study.papers[1:]])

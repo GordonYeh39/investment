@@ -31,3 +31,5 @@ Judge net, risk-adjusted relative performance under [the evaluation contract](re
 
 ## Daily Investment Pipeline v1
 Preserve versioned investment plan, paper ledger, performance report, strategy registry and feedback under one immutable run ID. Require explicit source scope, validated timestamps, separate private exporter, deterministic replay, negative-path tests and mobile summary. Never infer approval from registry inclusion. No automatic schedule or fabricated decision, mark or fill.
+
+Use [the daily contract](research/daily/README.md) and [exporter boundary](research/daily/EXPORTER.md). Public execution is restricted to the packaged synthetic case. Quarantine mismatched instruments, unverified prior state and missing evidence. Never promote a historical ledger into forward state.

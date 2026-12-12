@@ -67,12 +67,20 @@ class OrderIntent(Record):
     frozen: AwareDatetime
     target: AwareDatetime
     action: Literal["BUY", "SELL", "HOLD", "WAIT", "BLOCKED"]
+    asset: str | None = Field(default=None, min_length=1)
     size_usd: float = Field(ge=0)
     entry: str
     exit: str
     evidence: str
     alternative: str
     risk: str
+
+    @model_validator(mode="after")
+    def sizing(self):
+        active = self.action in {"BUY", "SELL"}
+        if active != (self.asset is not None) or active != (self.size_usd > 0):
+            raise ValueError("invalid frozen instrument or size")
+        return self
 
 
 class Fill(Record):

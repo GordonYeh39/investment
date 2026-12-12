@@ -97,9 +97,10 @@ def check_history(paper: Paper, previous: Paper | None):
             raise ValueError("only one aggregate fill per close supported")
         fills[f.at] = f
     for t, decision, mark in zip(times, paper.decisions, b.holdings.snapshots[1:]):
-        session = CAL.next_session(t.date())
+        session = CAL.next_session(t.astimezone(timezone.utc).date())
         if (
-            decision.version != b.version
+            decision.action == "BLOCKED"
+            or decision.version != b.version
             or not t <= decision.frozen < CAL.session_open(session)
             or decision.target != mark.at
             or decision.target != CAL.session_close(session)
@@ -111,6 +112,7 @@ def check_history(paper: Paper, previous: Paper | None):
                 raise ValueError("missed or unrecorded fill")
         elif (
             fill.side != decision.action
+            or fill.asset != decision.asset
             or fill.decision_digest != decision.digest()
             or not math.isclose(fill.notional, mark.traded)
             or fill.notional > decision.size_usd
@@ -135,11 +137,10 @@ def run(
     """The caller supplies independently authenticated plan pins and prior state."""
     mode = "synthetic" if synthetic else "private"
     entries = ()
-    stage = "export"
+    stage = "research registry"
     registry = b""
     results = []
     try:
-        stage = "research registry"
         registry = REGISTRY.read_bytes()
         stage = "export"
         data = validate_export(raw, expected_hash)
