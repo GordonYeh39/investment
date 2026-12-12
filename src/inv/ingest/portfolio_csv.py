@@ -20,6 +20,13 @@ def load_portfolio_csv_config(path: Path) -> PortfolioCsvIngestConfig:
     return PortfolioCsvIngestConfig.model_validate(read_yaml_mapping(path))
 
 
+def _number(row: dict, key: Optional[str]) -> Optional[float]:
+    if not key:
+        return None
+    raw = str(row.get(key, "")).strip()
+    return float(raw) if raw else None
+
+
 def import_positions_csv(
     con: sqlite3.Connection,
     *,
@@ -80,17 +87,9 @@ def import_positions_csv(
         if not sym:
             continue
 
-        def fnum(key: Optional[str]) -> Optional[float]:
-            if not key:
-                return None
-            raw = str(r.get(key, "")).strip()
-            if raw == "":
-                return None
-            return float(raw)
-
-        qty = fnum(c_qty)
-        mv = fnum(c_mv)
-        cost = fnum(c_cost)
+        qty = _number(r, c_qty)
+        mv = _number(r, c_mv)
+        cost = _number(r, c_cost)
 
         asset_id = upsert_asset(con, symbol=sym, asset_type=cfg.default_asset_type, name=None)
         con.execute(

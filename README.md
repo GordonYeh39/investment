@@ -1,8 +1,8 @@
 # Investment research from a phone
+
 **Current private plan** — [Review one authorized snapshot without any account history](research/daily/CURRENT.md). Use separate cohorts for performance.
 
 **Daily review** — [Run the synthetic pipeline and inspect five linked artifacts](research/daily/README.md) · [Private exporter specification](research/daily/EXPORTER.md).
-
 
 **Primary objective** — net risk-adjusted performance against a frozen alternative. [Comparison levels, private providers and reproducible checks](research/PERFORMANCE.md). Positive paper profit alone never qualifies.
 
@@ -164,3 +164,16 @@ Secrets go in env vars; see `.env.example`.
 ### Scheduling (macOS)
 For V1, prefer `launchd` or `cron` calling `inv run daily` once per day.
 
+## Development checks
+
+Use Python 3.12 from the repository root in a virtual environment. Follow the [review skill](.agents/skills/investment-review/SKILL.md) for one focused change at a time.
+
+```bash
+python -m pip install -c research.lock -c performance.lock -e '.[dev,dashboard,research,performance]'
+python -m ruff check --select E9,F,B,PLE src tests research
+python -m ruff format --check src/inv/{daily,performance,blind.py} tests/test_{daily,performance,blind,doc_links}.py
+python -m pytest -q
+python -m inv.daily --synthetic
+```
+
+Lint covers Python source, tests and research. Formatting starts with the active review modules to protect archived engine hashes. The tests check local inline Markdown file links and generated daily schemas. External URLs and section anchors require manual review.

@@ -44,3 +44,5 @@ Use Astra or a stronger owner-approved model for consequential research judgment
 
 ## Low-cost feedback first
 Keep inputs replaceable. Before adding a feed or model, specify the frozen baseline, single change, matched costs and evaluation horizon. Count missing and blocked cases. Keep weekly diagnosis separate from strategy changes. Never relabel reviewed data as unseen. Use existing compute and storage first.
+
+Use the [investment-review skill](.agents/skills/investment-review/SKILL.md) for focused changes. Merge only an owner-authorized scope at its exact checked head. Keep independent changes in separate PRs.
