@@ -84,3 +84,5 @@ Fetched d026ccb and verified a clean baseline, 70 tests. [R0 supplement](researc
 2026-12-12 UTC · After 7833d5d baseline 116 tests PASS. Freeze [blind interface audit](research/BLIND.md) before extraction. No approved LLM trading rule or candidate launch.
 
 2026-12-12 UTC · [Blind audit](research/BLIND.md), design 699456e. Historical Qwen interface FAIL, 12/12 alias reversals unstable, zero eligible decisions. Exact saved-answer scoring replay PASS, 118 local tests PASS. No LLM book launched. Next require a separately reviewed task where judgment adds information beyond deterministic features. Model-era history alone cannot authenticate unseen decisions.
+
+2026-12-12 UTC · Model policy clarified. The Qwen arithmetic fixture was an interface failure only. No Astra investment evaluation has run. Codex lists gpt-6.3-astra for agent tasks. Standalone Python API access is unverified. Next verify authorized provider access and the exact model ID before any consequential model run.

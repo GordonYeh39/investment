@@ -66,3 +66,5 @@ R17 · Historical audit PASS, candidate superiority FAIL. Initial 2005 warmup fa
 R18 · Anonymity alone cannot certify model training isolation. Test future edits, late revisions, label swaps, delayed settlement and exact decision receipt binding. Anonymous historical outputs remain diagnostics.
 
 R18 · History edits, late revisions, source changes below rounding precision, altered model, intent, deadline and skipped session rejection PASS locally. Real model returned B 24/24. Blocked all decisions. Position sensitivity confirmed, underlying cause unknown. Keep model out of decision path. Production attestation and causal unseen evaluation remain open.
+
+R19 · Require Astra or stronger for consequential judgments. Preserve the failed Qwen reading fixture separately. No inference about Astra performance from that fixture. No paid API request or automatic fallback.
