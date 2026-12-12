@@ -32,6 +32,8 @@ def test_end_to_end(tmp_path):
     a, b, c = performance.results
     assert len(a.report.comparisons) == 8
     assert a.report.candidate.twr > 0
+    assert a.report.checks.excess == "FAIL" and "excess=FAIL" in feedback.outcomes[0]
+    assert "unattributed" in feedback.outcomes[0]
     assert a.verdict == b.verdict == "UNDERPERFORM"
     assert c.verdict == "INSUFFICIENT"
     assert not any(x.report.criteria_met for x in performance.results)

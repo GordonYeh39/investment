@@ -171,6 +171,20 @@ def _relative(plan, pin, papers, sources, receipts):
     return Result(plan=plan, report=report, verdict=verdict)
 
 
+def feedback_line(result: Result) -> str:
+    r, plan = result.report, result.plan
+    c = next(x for x in r.comparisons if x.role == plan.primary)
+    if r.checks is None:
+        raise ValueError("missing evaluation checks")
+    issues = ", ".join(f"{k}={v}" for k, v in r.checks.model_dump().items() if v != "PASS")
+    return (
+        f"{plan.level} vs {c.role} {c.excess:+.3%} · {result.verdict} · "
+        f"{r.periods}/{plan.criteria.min_periods} periods · "
+        f"fee effect {c.fee_contribution:+.3%} · unattributed {c.residual:+.3%} · "
+        f"{issues or 'review only'}"
+    )
+
+
 def _pending(portfolios, entries, now, target, outcome):
     ledgers = []
     exclusions = ", ".join(
@@ -230,7 +244,7 @@ def run_cohort(
         if day != plan.end.isoformat() or now >= deadline:
             raise ValueError("outside observation window")
         entries = TypeAdapter(tuple[Entry, ...]).validate_json(REGISTRY.read_bytes())
-        portfolios = tuple(_pending(portfolios, entries, now, target, result.verdict))
+        portfolios = tuple(_pending(portfolios, entries, now, target, feedback_line(result)))
     else:
         now = CAL.session_close(plan.end)
     return result, Ledger(
@@ -334,11 +348,7 @@ def run(
     decisions = []
     ledgers = []
     if not stage:
-        for result in results:
-            c = next(c for c in result.report.comparisons if c.role == result.plan.primary)
-            outcomes.append(
-                f"{result.plan.level} vs {c.role} {c.excess:+.3%} · {result.verdict} · fee effect {c.fee_contribution:+.3%}"
-            )
+        outcomes = [feedback_line(result) for result in results]
         ledgers = _pending(study.papers, entries, now, target, outcomes[0])
         decisions = [paper.decisions[-1] for paper in ledgers]
     status = (

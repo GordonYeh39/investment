@@ -223,7 +223,15 @@ def test_bad_marks():
 
 def test_predeclared_risk_limit():
     plan, data = example(candidate=book(values=(1000, 1008, 1010, 1020, 1029)))
-    assert run(plan, data).criteria_met
+    passed = run(plan, data)
+    assert passed.criteria_met and set(passed.checks.model_dump().values()) == {"PASS"}
+    early = run(
+        change(plan, criteria=change(plan.criteria, min_periods=10, max_tracking_error=0.0001)),
+        data,
+    )
+    assert early.checks.sample == early.checks.confidence == "PENDING"
+    assert early.checks.tracking_error == "FAIL" and early.checks.excess == "PASS"
+    assert not early.criteria_met
     assert not run(
         change(plan, criteria=change(plan.criteria, max_tracking_error=0.0001)), data
     ).criteria_met

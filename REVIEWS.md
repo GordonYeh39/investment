@@ -68,3 +68,5 @@ R18 · Anonymity alone cannot certify model training isolation. Test future edit
 R18 · History edits, late revisions, source changes below rounding precision, altered model, intent, deadline and skipped session rejection PASS locally. Real model returned B 24/24. Blocked all decisions. Position sensitivity confirmed, underlying cause unknown. Keep model out of decision path. Production attestation and causal unseen evaluation remain open.
 
 R19 · Require Astra or stronger for consequential judgments. Preserve the failed Qwen reading fixture separately. No inference about Astra performance from that fixture. No paid API request or automatic fallback.
+
+R20 · The aggregate verdict hid simultaneous risk breaches and short samples. Reuse the existing thresholds and show each result separately. Initial regression 117/118 because the published report schema lacked checks. Regenerated with research/daily/schemas.py. All 118 passed including positive profit with relative loss and an early tracking error breach. [Timing decomposition](EXP003.md#historical-feedback) uses saved aggregates only. No signal tuning or promotion.

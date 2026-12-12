@@ -70,3 +70,8 @@ Historical replay uses historical simulations. Actual investor reports are level
 ### Independent return check · 2026-12-12 UTC
 
 [GIPS Asset Owners Handbook §22.A.9](https://www.gipsstandards.org/standards/gips-standards-for-asset-owners/gips-standards-handbook-for-asset-owners/) gives a dated synthetic example. Scale by 1/1,000. An opening 1,000 on September 1, 2020, 75 contributed on September 10 and terminal 1,100 on September 30 produce a raw annualized XIRR of 34.411035% but a 29-day return of 2.377476%. Reproduced the published 2.38% after rounding. A separate two-year case with a midpoint contribution verifies 21% period and 10% annual MWR. These are arithmetic controls only.
+
+### Low-cost review loop
+Use the existing evaluator and [daily command](daily/README.md). Each new report includes the eight individual checks behind criteria_met. Archived reports may omit them. Daily feedback shows net TWR difference, linked fee contribution and unexplained residual in percentage points. A negative spread can coexist with PENDING sample and confidence checks. UNDEFINED IR means insufficient active variation. Actual investor results are EXCLUDED from eligibility. A PASS permits human review only.
+
+Weekly on demand, inspect missing observations and receipt failures first. Quarantine integrity errors. Review observed risk breaches even during warmup. Defer inference for immature horizons. Compare mature decisions with the locked control including abstentions. Do not attribute the residual to model skill. Monthly, consider a new preregistration only for a documented hypothesis. Preserve the old version. See [worked historical example](../EXP003.md#historical-feedback).
