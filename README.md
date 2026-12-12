@@ -1,3 +1,48 @@
+# Investment research from a phone
+**Current private plan** — [Review one authorized snapshot without any account history](research/daily/CURRENT.md). Use separate cohorts for performance.
+
+**Daily review** — [Run the synthetic pipeline and inspect five linked artifacts](research/daily/README.md) · [Private exporter specification](research/daily/EXPORTER.md).
+
+
+**Primary objective** — net risk-adjusted performance against a frozen alternative. [Comparison levels, private providers and reproducible checks](research/PERFORMANCE.md). Positive paper profit alone never qualifies.
+
+**Agent handoff and project control:** [AGENTS.md](AGENTS.md) · [PLAN.md](PLAN.md) · [STATE.md](STATE.md) · [REVIEWS.md](REVIEWS.md) · [RESEARCH_PRIOR_ART.md](RESEARCH_PRIOR_ART.md). Read these before development and update the checkpoint after verified work.
+
+[EXP-003 outcomes](EXP003.md) · [R0 evidence and decisions](RESEARCH_PRIOR_ART.md#research-supplements) · [Prospective protocol](FORWARD-003.md)
+
+**Phone control** — use the commit message `observe benchmarks` on the runner branch to observe only simulated cash, SPY and 60/40 after each NYSE close and before the following open. Allow one publication session. Check the [pilot records](prospective/benchmark-v1/records/) and Actions summary. No scheduled runs. New candidates are held for R0 review.
+
+### Earlier SPY controls
+
+Research only. All balances are simulations. No brokerage connection is needed.
+
+1. Select [research/experiment-runner](https://github.com/GordonYeh39/investment/tree/research/experiment-runner) in a phone browser. Edit [RUN.md](https://github.com/GordonYeh39/investment/edit/research/experiment-runner/RUN.md) and commit to that branch with a message starting with `run research`.
+2. Open [Actions](https://github.com/GordonYeh39/investment/actions/workflows/research-baseline.yml). Run after an XNYS close and **before the next open**. Allow time for publication and the workflow commit. WAITING means incomplete data and zero new evidence. Retry in the same window when available. Use a fresh run after the next close to settle a previously frozen decision.
+3. For an independent historical check, use the message `verify history` instead. It fetches public sources in a read-only job. Normal development commits and PRs run offline tests. No recurring trigger is configured.
+
+[Current protocol and results](VALIDATION.md) · [Prospective attempts](prospective/attempts) · [Historical audit](evidence/validation-2026-12-10.json)
+
+The archived [registry](registry/) includes fields named paper from an earlier reconstruction model. **All legacy records are retrospective.** Two new $1,000 simulated SPY books start only on the first valid observation. Historical runs cannot advance them.
+
+## Reproduce locally
+
+Use Python 3.12 on Linux in a clean environment with a private working directory. The last two commands need the original private snapshot restored as described in [HISTORY.md](HISTORY.md).
+
+```bash
+python -m pip install -c research.lock -r reference.lock -e '.[dev,dashboard,research]'
+python -m pytest -q
+python -m inv.history_verify evidence/spy-2026-12-10.json
+python -m inv.validate_research --check
+```
+
+Without the snapshot, use `python -m inv.history_verify evidence/spy-2026-12-10.json --fresh` and pass the first printed manifest path to `python -m inv.validate_research PATH --check`. Vendor revisions may prevent matching. The legacy index study remains documented in [RESEARCH.md](RESEARCH.md).
+
+Keep financial data, vendor files and credentials out of Git and Actions. The legacy local tools below are separate from the research workflow.
+
+---
+
+## Legacy monitoring system
+
 ## investment — local-first investment research system (V1)
 
 Deterministic, rules-based, auditable personal investment research system for long-term index investing.

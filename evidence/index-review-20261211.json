@@ -1,0 +1,60 @@
+{
+  "SPX": {
+    "absolute_gap_at_most_0.0051_yahoo": 1,
+    "disputed": 15,
+    "disputed_by_year": {
+      "1981": 1,
+      "1983": 4,
+      "1987": 1,
+      "1990": 1,
+      "1997": 5,
+      "2000": 1,
+      "2019": 1,
+      "2021": 1
+    },
+    "month_end_disputed": 2,
+    "near_adjacent_yahoo": 4,
+    "neither": 0,
+    "primary_only": 1,
+    "reference_extra": 0,
+    "reference_sessions": 2276,
+    "status": "quarantined",
+    "uncovered": 13,
+    "yahoo_only": 1
+  },
+  "audit_date": "2026-12-11",
+  "comp_first": "1984-10-11",
+  "comp_last": "2025-12-31",
+  "comp_sha256": "ba2516be3e6b72081086b26251be29cc29714e48ba921c0dcd93d1370272f9f7",
+  "comp_url": "https://api.nasdaq.com/api/quote/COMP/historical?assetclass=index&fromdate=1976-01-01&todate=2025-12-31&limit=14000",
+  "nasdaq": {
+    "absolute_gap_at_most_0.0051_yahoo": 264,
+    "disputed": 286,
+    "disputed_by_year": {
+      "1981": 6,
+      "1982": 3,
+      "1983": 9,
+      "1984": 13,
+      "1985": 3,
+      "1986": 2,
+      "1987": 1,
+      "1988": 1,
+      "1989": 1,
+      "1997": 1,
+      "2003": 145,
+      "2004": 93,
+      "2019": 3,
+      "2023": 5
+    },
+    "month_end_disputed": 18,
+    "near_adjacent_yahoo": 8,
+    "neither": 0,
+    "primary_only": 0,
+    "reference_extra": 274,
+    "reference_sessions": 10386,
+    "status": "quarantined",
+    "uncovered": 22,
+    "yahoo_only": 264
+  },
+  "sp500_sha256": "d8f0eda649f088e882280d56c00770264028bf39cde2b8db624f128ef898cb60"
+}

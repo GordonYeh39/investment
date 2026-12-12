@@ -1,0 +1,298 @@
+{
+  "commit": "81e0748c11360a1dfa750155f6b842d87e3d7931",
+  "end": "2026-12-10",
+  "engine": "fa6aeff48f257fd11b38e527a9cffaf93ad7e83509303fafe1c28a4ba39d8ff5",
+  "result": {
+    "audit": {
+      "SPX_excluded": 1,
+      "SPX_max_difference": 0.07,
+      "VIX_excluded": 35,
+      "VIX_max_difference": 0.0,
+      "cross_checked": 1745,
+      "data": "7ed4efa8379d9b2f00d91310acdba69bc86aa5a2f4ddae4dee3a1ad0cf528366",
+      "dividends": 108,
+      "sessions": 6776
+    },
+    "independent_windows": {
+      "2000": {
+        "benchmark": {
+          "cagr": -0.008226,
+          "calmar": -0.0149,
+          "closed": 0,
+          "exposure": 1.0,
+          "fills": 1,
+          "max_drawdown": -0.552014,
+          "nav": 923.14,
+          "profit_factor": null,
+          "sharpe_zero": 0.0736,
+          "sortino_zero": 0.1045,
+          "trajectory": "6d352c74695481a8a26316f9fbb876c1af000d146b8943dfd6a0465c64c48fc2",
+          "win_rate": null
+        },
+        "combined-v1": {
+          "cagr": -0.044258,
+          "calmar": -0.082,
+          "closed": 55,
+          "exposure": 0.112705,
+          "fills": 110,
+          "max_drawdown": -0.539852,
+          "nav": 645.13,
+          "profit_factor": 0.7398,
+          "sharpe_zero": -0.2386,
+          "sortino_zero": -0.3302,
+          "trajectory": "2adb5ebac304a345a6aa6318714706d5215a859ab9fc7949d3df60c3594c2bce",
+          "win_rate": 0.527273
+        },
+        "combined-v2": {
+          "cagr": -0.014783,
+          "calmar": -0.037,
+          "closed": 21,
+          "exposure": 0.172131,
+          "fills": 42,
+          "max_drawdown": -0.39927,
+          "nav": 865.71,
+          "profit_factor": 0.7579,
+          "sharpe_zero": -0.0108,
+          "sortino_zero": -0.0159,
+          "trajectory": "4139ac4f132472a09ca76c3ae197d0c686b956f8abc20f155bf777e8a027ebb7",
+          "win_rate": 0.380952
+        }
+      },
+      "2010": {
+        "benchmark": {
+          "cagr": 0.132466,
+          "calmar": 0.685,
+          "closed": 0,
+          "exposure": 1.0,
+          "fills": 1,
+          "max_drawdown": -0.193388,
+          "nav": 3462.53,
+          "profit_factor": null,
+          "sharpe_zero": 0.9207,
+          "sortino_zero": 1.2926,
+          "trajectory": "7dbb59d2b6d0a33fba3247cae331b09166ea93022667dea8915f6d61d6814277",
+          "win_rate": null
+        },
+        "combined-v1": {
+          "cagr": 0.019276,
+          "calmar": 0.1587,
+          "closed": 18,
+          "exposure": 0.035771,
+          "fills": 36,
+          "max_drawdown": -0.121459,
+          "nav": 1210.0,
+          "profit_factor": 1.9762,
+          "sharpe_zero": 0.3344,
+          "sortino_zero": 0.5038,
+          "trajectory": "ee2cb2f4c3dd519be7dc087aab7b27aa714693a03b62f8e59dcdad469e46817b",
+          "win_rate": 0.666667
+        },
+        "combined-v2": {
+          "cagr": 0.032678,
+          "calmar": 0.3426,
+          "closed": 8,
+          "exposure": 0.063593,
+          "fills": 16,
+          "max_drawdown": -0.095375,
+          "nav": 1378.56,
+          "profit_factor": 7.1352,
+          "sharpe_zero": 0.4839,
+          "sortino_zero": 0.7296,
+          "trajectory": "09ee5115697e17551067ac76507e5f20220372706adf744f847cf6e9d0375c64",
+          "win_rate": 0.75
+        }
+      },
+      "2020": {
+        "benchmark": {
+          "cagr": 0.133276,
+          "calmar": 0.3955,
+          "closed": 0,
+          "exposure": 1.0,
+          "fills": 1,
+          "max_drawdown": -0.336998,
+          "nav": 2378.22,
+          "profit_factor": null,
+          "sharpe_zero": 0.7227,
+          "sortino_zero": 1.0201,
+          "trajectory": "7bb0fa95ea56fa497c5a91b61505f2066534bddf93d5e7de68f202efb674e172",
+          "win_rate": null
+        },
+        "combined-v1": {
+          "cagr": 0.027043,
+          "calmar": 0.102,
+          "closed": 23,
+          "exposure": 0.065903,
+          "fills": 46,
+          "max_drawdown": -0.265051,
+          "nav": 1202.95,
+          "profit_factor": 1.7353,
+          "sharpe_zero": 0.2784,
+          "sortino_zero": 0.4214,
+          "trajectory": "ff5e2dd2d589469efa3c96aa4d92e910dc03c487091de6b131cbadb0211197a2",
+          "win_rate": 0.652174
+        },
+        "combined-v2": {
+          "cagr": 0.016421,
+          "calmar": 0.058,
+          "closed": 8,
+          "exposure": 0.09914,
+          "fills": 17,
+          "max_drawdown": -0.283002,
+          "nav": 1119.39,
+          "profit_factor": 1.7917,
+          "sharpe_zero": 0.1882,
+          "sortino_zero": 0.2734,
+          "trajectory": "e8f909c46269bdc8fe7fb961219f9d36127eafb258192cffe86403a81ee4f406",
+          "win_rate": 0.75
+        }
+      }
+    },
+    "per_side_bps": {
+      "0": {
+        "benchmark": {
+          "cagr": 0.080569,
+          "calmar": 0.146,
+          "closed": 0,
+          "exposure": 1.0,
+          "fills": 1,
+          "max_drawdown": -0.552014,
+          "nav": 7849.93,
+          "profit_factor": null,
+          "sharpe_zero": 0.5007,
+          "sortino_zero": 0.7082,
+          "trajectory": "d0a86909685c3c9ad544c5a62f3627b3ec43163f58facd7742a9ce4c1117cddd",
+          "win_rate": null
+        },
+        "combined-v1": {
+          "cagr": 0.004867,
+          "calmar": 0.0093,
+          "closed": 96,
+          "exposure": 0.071631,
+          "fills": 192,
+          "max_drawdown": -0.521073,
+          "nav": 1137.8,
+          "profit_factor": 1.0774,
+          "sharpe_zero": 0.0996,
+          "sortino_zero": 0.1428,
+          "trajectory": "dc3d11a3b6e310ced92b29430045a4fc18ed9a1f27137831375a1b359948a22b",
+          "win_rate": 0.583333
+        },
+        "combined-v2": {
+          "cagr": 0.013845,
+          "calmar": 0.0353,
+          "closed": 37,
+          "exposure": 0.112371,
+          "fills": 75,
+          "max_drawdown": -0.392018,
+          "nav": 1441.41,
+          "profit_factor": 1.5763,
+          "sharpe_zero": 0.1713,
+          "sortino_zero": 0.2517,
+          "trajectory": "e0ea582ba8b82d67d05994c4876cc26c77030ed18d39ffd7297c7088f1f78185",
+          "win_rate": 0.540541
+        }
+      },
+      "10": {
+        "benchmark": {
+          "cagr": 0.080488,
+          "calmar": 0.1458,
+          "closed": 0,
+          "exposure": 1.0,
+          "fills": 1,
+          "max_drawdown": -0.552014,
+          "nav": 7834.25,
+          "profit_factor": null,
+          "sharpe_zero": 0.5003,
+          "sortino_zero": 0.7077,
+          "trajectory": "78b64bd6439f2905b8f28d00b76e07c549ec8f7ed560dd8db19515f4e5e03804",
+          "win_rate": null
+        },
+        "combined-v1": {
+          "cagr": -0.002363,
+          "calmar": -0.0044,
+          "closed": 96,
+          "exposure": 0.071631,
+          "fills": 192,
+          "max_drawdown": -0.539852,
+          "nav": 939.03,
+          "profit_factor": 0.9645,
+          "sharpe_zero": 0.0366,
+          "sortino_zero": 0.0524,
+          "trajectory": "f584f3636f8ad15c7fde1567bc854604946301c2d1ce02c420d3cf32ebdbf346",
+          "win_rate": 0.583333
+        },
+        "combined-v2": {
+          "cagr": 0.010951,
+          "calmar": 0.0274,
+          "closed": 37,
+          "exposure": 0.112371,
+          "fills": 75,
+          "max_drawdown": -0.39927,
+          "nav": 1335.92,
+          "profit_factor": 1.4475,
+          "sharpe_zero": 0.1489,
+          "sortino_zero": 0.2188,
+          "trajectory": "cf487512afb423827e7d9f8b8e1f26e47ba64457995f180d544bdd543cc5c6d9",
+          "win_rate": 0.540541
+        }
+      },
+      "25": {
+        "benchmark": {
+          "cagr": 0.080366,
+          "calmar": 0.1456,
+          "closed": 0,
+          "exposure": 1.0,
+          "fills": 1,
+          "max_drawdown": -0.552014,
+          "nav": 7810.78,
+          "profit_factor": null,
+          "sharpe_zero": 0.4997,
+          "sortino_zero": 0.7068,
+          "trajectory": "c0b7b369e55526cb95140c44dafa16a43176446e62f312ef9d72ceef3bbaf011",
+          "win_rate": null
+        },
+        "combined-v1": {
+          "cagr": -0.01311,
+          "calmar": -0.0229,
+          "closed": 96,
+          "exposure": 0.071631,
+          "fills": 192,
+          "max_drawdown": -0.572426,
+          "nav": 704.05,
+          "profit_factor": 0.8189,
+          "sharpe_zero": -0.0574,
+          "sortino_zero": -0.082,
+          "trajectory": "bfc59f62f8ab1d3c479bd498ed2634f511938bb2fd0d653c3ad26f9fe2824894",
+          "win_rate": 0.53125
+        },
+        "combined-v2": {
+          "cagr": 0.006626,
+          "calmar": 0.0159,
+          "closed": 37,
+          "exposure": 0.112371,
+          "fills": 75,
+          "max_drawdown": -0.417608,
+          "nav": 1191.99,
+          "profit_factor": 1.2734,
+          "sharpe_zero": 0.1153,
+          "sortino_zero": 0.1693,
+          "trajectory": "150b6c03be3ee0ccdb5723b4ada8cbf357a42a967fafa0cbcddd92b7aa72bfb8",
+          "win_rate": 0.540541
+        }
+      }
+    }
+  },
+  "sources": {
+    "SP500": "d8f0eda649f088e882280d56c00770264028bf39cde2b8db624f128ef898cb60",
+    "SPX": "adccf9f515f0ececb1900a9d5c95f84106c61b4516d22624852d21a1be9d21a9",
+    "SPY": "3962c60c1816a5903bca42c5ca8916c184e9cf2a42f1006d63b3eb070b430cb0",
+    "VIX": "4977772f0f4cda6253a1416e141db2cf679bb1c95faab7380b433a28cb0eba9b",
+    "VIXCLS": "5410fe41200f1e95dbdf871ac74ea311220a30fa78821837257399fca19aa55a"
+  },
+  "urls": {
+    "SPX": "https://cdn.cboe.com/api/global/us_indices/daily_prices/SPX_History.csv",
+    "SPY": "https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=946684800&period2=1796947200&interval=1d&events=div%2Csplits",
+    "VIX": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv"
+  },
+  "utc": "2026-12-11T21:56:04.508508+00:00"
+}

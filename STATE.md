@@ -1,0 +1,82 @@
+# Development state
+
+Checkpoint 2026-12-12 (Asia/Taipei). Evidence anchor ddad648d8b95b02da8fba4cc10506078f1bad46d. This file describes verified evidence, not live status; refresh Git and Actions before resuming.
+
+Mode: RESEARCH / READ_ONLY. No live authorization. No recurring schedule. Main remains untouched by this documentation update.
+
+## Verified evidence
+- [64 tests passed in 3.27s](https://github.com/GordonYeh39/investment/actions/runs/48886115070); latest workflow skipped historical/forward jobs on this docs/development commit.
+- [Independent fresh-source historical audit succeeded](https://github.com/GordonYeh39/investment/actions/runs/48885727542); 6,776 sessions Jan 2000–Dec 10 2026; 108 distributions; cross-source overlap 1,745 sessions; Backtrader parity 6,701 daily marks per strategy.
+- [Aggregate evidence](evidence/validation-2026-12-10.json), [protocol](VALIDATION.md), [historical report](HISTORY.md). 5/20-day rules underperform on risk-adjusted comparison; keep as negative controls. All previously viewed history is exploratory.
+- Shared kernel for active historical and forward simulation, receipt-gated observations, no hindsight fills, no recurring trigger.
+- Local private backup and offline restore reported by Codex in VALIDATION.md; independent hosted fresh-fetch audit verified, not off-host backup transfer.
+- [Prospective attempt WAITING](prospective/attempts/48885482284-1.json): Dec 11 required, FRED through Dec 10. No valid prospective books or fills evidenced.
+
+## Gates
+E0 PARTIAL: runtime/mobile control/CI proven; off-host replay and full safety acceptance pending.
+E1 PARTIAL: verified historical subset; 50-year target, availability and off-host snapshot outstanding.
+E2 PARTIAL: accounting and exploratory historical metrics verified; hypotheses, robust inference and genuine holdout outstanding.
+E3 BLOCKED: first valid prospective observation and matched controls outstanding.
+E4 BLOCKED: no separate authorization.
+E5 NOT STARTED: no real experimental outcome.
+
+## Resume
+T01 source availability and T02 private backup; if blocked, proceed with T04 cash yield or T05 candidate research and preregistration. See PLAN.md and REVIEWS.md. Do not edit frozen evidence. Refresh remote status before modifications. No automatic schedule.
+
+## Checkpoint template (append or update current section, retain evidence)
+UTC / task ID / branch and commit / exact action / expected vs actual / test or run IDs / source/config hashes / status PASS FAIL BLOCKED / limitations and RCA / next executable action. Keep private specifics out of public docs.
+
+2026-12-11 UTC · T05 · a884afd frozen before ETF panel extraction. Reconciled ead1c34 after a non-fast-forward refusal. No results yet.
+
+2026-12-11 UTC · T02 original ZIP recovered from owner-only storage and validated byte-identically in isolated environment under sandbox network restrictions. T06 FAIL on conflicting long-run price records. T07/T08 [EXP-003](evidence/exp003.json) used c589bc9 preregistration checkpoint and 5,513 sessions. Both candidate tests FAIL superiority vs 60/40. No threshold changes.
+
+T01/T03 · prospective core-v1 launch protocol frozen before first run. Uses a fixed publication lag and separate ledgers. T02 EXP-003 second owner-only archive independently restored and replayed offline with identical results.
+## Owner amendment
+R0 PRIOR-ART GATE OPEN: initial public source map saved in RESEARCH_PRIOR_ART.md; systematic institutional/academic/open-source review, decision register and reviewer sign-off not completed. Next research task is R0/T05, not arbitrary strategy tests. Existing infrastructure/data fixes may proceed.
+
+R0 timing · amendment e4949e6 fetched after preregistration and local evaluation. EXP-003 is exploratory, outside the newly required review. No candidate trial or tuning until source review.
+
+## 2026-12-11 UTC / current checkpoint
+
+* T01/T03 PARTIAL. f6644f3 → [run 48888030687](https://github.com/GordonYeh39/investment/actions/runs/48888030687) → 8d6d86b. One valid pre-open benchmark freeze, cash/SPY/60-40 at $1,000 each. No fills. Use observe benchmarks after each close. Verify the next receipt and first mark when observable, never backfill. E3 BLOCKED pending future closes. Candidates not active.
+* T02 PASS for the two frozen historical archives. Owner-only off-host storage, clean restore and exact replay in separate environment under network restriction. No automatic backup. Ephemeral runner raw payloads remain a gap. E1 PARTIAL, T06 FAIL pending historical source adjudication.
+* E0 PASS for exercised read-only workflow and mobile trigger. E2 PARTIAL. T04 bill math and T08 Holm independently checked. T07 exploratory superiority FAIL. See [EXP-003](EXP003.md) and hashed evidence. R0 BLOCKED until independent review of [source and decision register](PRIOR_ART_REGISTER.md). No sign-off inferred. E4 BLOCKED, E5 prospective performance unavailable.
+* Resume by checking remote changes and Actions, reviewing R0 gaps and verifying publication receipts against the frozen benchmark code. No scheduled or real-money action.
+
+## 2026-12-11 UTC · R0 evidence checkpoint
+
+Fetched d026ccb and verified a clean baseline, 70 tests. [R0 supplement](research/R0-evidence.md) contrasts implementable results with spanning alpha, reviews opposing replication findings and checks licensed data boundaries. No strategy trial, schedule or ledger update. R0 BLOCKED on independent review. Next independent task is T06 integrity localization on frozen source pairs, before any use of the 50-year series. Compare missing and extra dates, concentration by era, adjacent-session alignment and rounding. Do not fill, shift, splice or choose the most favorable source.
+
+2026-12-11 UTC · T06 after 81e3968. [Source audit](research/T06-source-review.md) and independent Decimal recount agree. Third-source coverage resolves which values are corroborated, not original vintage or cause. Both indices still FAIL unrestricted use. 77 local tests PASS. No change to the frozen histories, portfolios or plan. Next R0 task is checking methodology against actual implementation and documenting what the evidence cannot authorize.
+
+2026-12-11 UTC · bb3cf01 [CI](https://github.com/GordonYeh39/investment/actions/runs/48890429455) PASS. Reviewed the frozen EXP-003 and benchmark-v1 timing contracts. Add synthetic and metadata checks for the original pilot anchor, attempt continuity, invalid receipts, holiday settlement and cost treatment. No change to frozen logic. Next R0/T04 input audit only: compare existing ETF gross growth against every displayed iShares 2021–2025 calendar-year market-price return and State Street trailing year to November 2026, in USD before modeled trading costs. Test equality within the published two-decimal percentage rounding interval (0.5 bp), report all deviations and definitions. No strategy run or source replacement.
+
+2026-12-11 UTC · T04 input audit at ba6759a. Ten iShares annual and one GLD trailing-year checks within rounding, SPY outside by +15.30 bp. Next isolate actual distributions, payment timing and NAV vs market conventions on this exact SPY interval. Compare ex-date vs pay-date reinvestment using fixed issuer distributions. Compare like-for-like NAV endpoints where available. Do not select a convention for performance or revise frozen records.
+
+## 2026-12-11 UTC · R0/T04 verification and next step
+
+[Issuer evidence](research/R0-fund-conventions.md) and [results](evidence/issuer-check-20261211.json) document an unresolved SPY close vs midpoint gap. NAV with payable dates matches issuer rounding. Decimal and daily growth calculations agree. Original Backtrader audit PASS. QuantLib agrees on 5,512 accruals and SciPy worst NAV difference is below $1e-10. 86 local tests PASS, including new receipt failures and synthetic checks. No strategy results, thresholds or ledger rows changed.
+
+**Next:** independent R0 review of the linked decision tables, especially nominal exposure vs portfolio risk, payable cash and permitted source vintages. T06 needs provider-vintage records. T01 needs a future eligible close. Use the frozen on-demand pilot only, after close and before next open. Check for revisions and receipt failure first. E3/E4 remain BLOCKED. No new experimental authorization. PLAN priorities unchanged.
+
+2026-12-11 UTC · Relative measurement R0 methods reviewed at 125ce2a. Baseline 86 tests PASS. Next implement synthetic synchronized comparisons and isolated private adapter. New strategy gate still BLOCKED.
+
+2026-12-11 UTC · R14 implementation after cda9572. 96 local tests PASS. Separate synthetic private runtime PASS outside sandbox. Next verify Actions install and reproducibility, document provider trust boundary. No actual or prospective observations.
+
+2026-12-11 UTC · 568cf29 [CI 48893675344](https://github.com/GordonYeh39/investment/actions/runs/48893675344) PASS 96. Follow-up role, risk-method and aggregate reconciliation checks PASS 97 locally. Separate synthetic private replay plus six rejections PASS again. Next validate a permitted private source export and independently authenticated prelaunch/decision receipts before using actual or forward comparisons. Neither supplied. R0 independent strategy review, issuer gap and private off-host recovery remain open.
+
+2026-12-12 UTC · c2d78d9 [CI 48920965133](https://github.com/GordonYeh39/investment/actions/runs/48920965133) PASS 97. Follow-up GIPS §22.A.9 example PASS at 2.38% for 29 days, 98 local tests PASS, private synthetic runtime PASS. No investment results changed. Next obtain independent review of the frozen risk method and source contracts before enabling new private or forward evidence. R0 strategy, T02 and E3 remain BLOCKED.
+
+2026-12-12 · Daily v1 baseline 1eb1678, 98 tests PASS. Added prior-art register for five families. Next connect synthetic workflow, exporter and fail-closed tests.
+
+2026-12-12 UTC · Daily v1 local synthetic replay b16c330217b7b15be4fc577cb31d939a57aea8c724034a15bc0e78d1b7429ffb. 113 tests PASS. A +0.571% TWR underperformed by 0.929 pp, B by 0.429 pp, C tied. No active rule. Synthetic private transport including permission rejection PASS. Next verify CI and hand off exporter documentation. No actual or forward result.
+
+2026-12-12 UTC · c35823e [CI 48928066377](https://github.com/GordonYeh39/investment/actions/runs/48928066377) PASS 113 and synthetic mobile summary. Follow-up [daily v1 evidence and limits](research/daily/README.md) PASS 114 local including substituted asset rejection. [Exporter contract](research/daily/EXPORTER.md) ready for director review. Next validate a privately acquired snapshot against validate_export and independently pinned studies on the authorized host. Until supplied, actual integration and genuine forward evaluation remain BLOCKED. No change to archived results, release status or schedules.
+
+2026-12-12 UTC · edfbb6f baseline 114 local tests PASS. Current priority replaces joint history prerequisite. Public Treasury rate available, equity settlement confirmation incomplete. Next implement snapshot-only review and per-cohort evaluation. No new strategy authorization.
+
+2026-12-12 UTC · [Current review](research/daily/CURRENT.md) and independent run_cohort path. Real-input private WAIT review executed and read back outside Git. No private evidence published. Public Treasury Dec 11 quote validated, equity timing unavailable. Independent A/B/C checks and baseline PASS locally. Pilot already frozen through its available cutoff with first target Dec 14. No duplicate mark. Next obtain a verified comparable close and authenticated prior receipts for the affected cohorts. Keep unresolved valuation differences out of returns. Historical records and pilot logic unchanged.
+
+2026-12-12 UTC · At 653b3df repeat frozen SPY and EXP-003 audits. Historical execution sensitivity only, on already viewed EXP-003 data. Before calculation fix the documented two-session signal-to-fill delay from FORWARD-003, identical month-end weights, $1,000, 10 bp each side, daily exit reserve, full common period and 2016+ diagnostic. Compare equal capital and trend to 60/40, and trend to the existing equal-fund target exposure control. Report Sharpe above bills, CAGR, drawdown and paired uncertainty. No search or prospective writes.
+
+2026-12-12 UTC · [Historical timing diagnostic](EXP003.md#two-session-timing-check--2026-12-12-utc) after ab2d2f7. SPY Backtrader verification PASS, EXP-003 exact replay PASS with optional pandas Bottleneck disabled, independent QuantLib/SciPy/Holm PASS, 116 tests PASS. Two-session execution did not reverse either candidate's failure. No executable allocation rule in the current WAIT report. Only benchmark pilot frozen, first possible Dec 14 modeled mark after Dec 15 close on demand. Next require independently reviewed investable rules and risk criteria before candidate launch. No historical result counts as forward.

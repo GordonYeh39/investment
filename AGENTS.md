@@ -1,0 +1,38 @@
+# Agent operating contract
+
+Read this file, PLAN.md, STATE.md and REVIEWS.md at the start of each task, after context compaction, and before handoff. Read VALIDATION.md and HISTORY.md for current financial semantics. Fetch the current remote branch head, inspect local changes and reconcile without discarding another agent's work. If remote access is unavailable, report the last known revision and do not claim synchronization.
+
+## Authority and scope
+- Human owner sets goals, risk limits and release authorization. The research reviewer may propose corrections; Codex implements and verifies them. Repository documents capture shared, non-sensitive engineering instructions. Private governance and financial context remain in the owner's private knowledge store. Do not assume access to it or copy its content into this public repository.
+- RESEARCH / READ_ONLY. No real-money execution, brokerage write calls including previews/staging/submission/amendment/cancellation, transfers, permission changes or automatic promotion. Future micro-live is blocked pending explicit separate authorization and feasibility review.
+- Use the development branch research/experiment-runner, no automatic merge to main, no force push. Do not activate recurring schedules or add paid infrastructure without explicit approval. On-demand tasks are allowed.
+- Never commit secrets, private holdings, transactions, account identifiers, raw vendor payloads or private research artifacts; do not expose them in public CI logs, issue bodies or artifacts. Generic code, synthetic fixtures and approved non-sensitive aggregate evidence only.
+
+## Evidence-driven development
+1. Pick the highest-priority unblocked task from PLAN.md and review open items in REVIEWS.md. Inspect existing implementations and credible primary literature before designing; reuse > adapt > build. Record why a new implementation is justified.
+2. Define a falsifiable hypothesis, input/output contract, frozen configuration, acceptance criteria and benchmark BEFORE running a new experiment. Record data availability, timestamps and search space. Never tune against viewed holdout data and call it unseen.
+3. Make small reversible changes, use typed modular Python for deterministic computation. Independently validate important financial math against mature libraries. Use the strongest available reasoning for consequential research; never claim unavailable model capabilities.
+4. Execute tests, real-data probes, replay and failure injection as relevant. A green unit-test run is not evidence of valid market data, alpha, prospective execution or remote backup. Record commit, run ID, source hashes, dates, metrics, limitations and all failed attempts.
+5. On failure: contain affected experiment, identify earliest divergent step, distinguish process defect from adverse market outcome, record expected/actual, evidence, root cause (or unknown), minimal corrective action, regression test and replay. Do not silently interpolate or fabricate data/fills.
+6. Update STATE.md and REVIEWS.md at each meaningful checkpoint and before ending a session. Keep historical evidence; do not rewrite failed results. Continue to the next unblocked task without requiring a human to say continue; stop only for genuine external blockers, bounded task completion or runtime limits. Report blockers and exact resume step rather than promising background work.
+
+## Research invariants
+- Objective: combined portfolio risk-adjusted wealth, long-term diversified core plus evidence-based tactical opportunities (~2–3/month research objective, never a quota).
+- Historical, prospective paper and real user-executed observations are distinct. Frozen strategy versions, same kernel/semantics, $1,000 simulated capital per version and matched concurrent incumbent/candidate/cash/index/risk-matched cohorts. No resets, hindsight fills or retroactive promotion. Mark missed observations and stale data.
+- Preserve temporal causality and point-in-time data. Before simulated execution freeze a decision and verify its receipt before deadline. Close-price modeled fills are not actual executable quotes.
+- Retain failed strategies as controls. Report uncertainty, costs, turnover, exposure, risk, benchmark comparison and limitations. Do not optimize a failed rule merely to improve backtest or satisfy frequency.
+- Explicit PASS / FAIL / BLOCKED for each acceptance gate. Engineering correctness is necessary, not sufficient for a release.
+
+## Mandatory prior-art gate
+Before selecting any new investment hypothesis or tuning parameters, read RESEARCH_PRIOR_ART.md and complete R0. Research existing institutional, academic and open-source evidence first; use an explicit adoption/rejection decision register. Do not substitute arbitrary brainstorming or backtest fishing for literature review. Infrastructure and safety work may proceed independently.
+
+## Primary evaluation contract
+Judge net, risk-adjusted relative performance under [the evaluation contract](research/PERFORMANCE.md). Freeze version, cohort sources, primary comparison, dates and risk limits before launch. Require synchronized controls, matched initial holdings and flows for interventions, and separate historical, receipt-backed forward and actual outcomes. Absolute profit never qualifies. No automatic promotion. Keep private inputs, plans, hashes and reports outside Git and public CI. Use synthetic fixtures only for evaluation CI.
+
+## Daily Investment Pipeline v1
+Preserve versioned investment plan, paper ledger, performance report, strategy registry and feedback under one immutable run ID. Require explicit source scope, validated timestamps, separate private exporter, deterministic replay, negative-path tests and mobile summary. Never infer approval from registry inclusion. No automatic schedule or fabricated decision, mark or fill.
+
+Use [the daily contract](research/daily/README.md) and [exporter boundary](research/daily/EXPORTER.md). Public execution is restricted to the packaged synthetic case. Quarantine mismatched instruments, unverified prior state and missing evidence. Never promote a historical ledger into forward state.
+
+## Current priority · supersedes joint daily prerequisites
+Start from authorized read-only current values and timely public data. Produce one useful private plan even without history. Never treat a current indication as a settled close. Track A standalone, B each incumbent and C combined intervention independently. Do not share opening states, receipts or outcomes between experiments. Preserve the five-artifact fixture as a regression only. Focus review on credible evidence that changes today's decision. Defer infrastructure, broad searches and peripheral tests. No private inputs or plans in Git, CI or logs.

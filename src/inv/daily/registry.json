@@ -1,0 +1,8 @@
+[
+ {"version":"core-control-v1","family":"strategic","rule":"Compare diversified passive against incumbent","evidence":"R0.md#Strategic · JPMorgan LTCMA and DeMiguel et al.","disposition":"BASELINE","validation":"Reference only. EXP-003 failed superiority."},
+ {"version":"spy-controls-v1","family":"tactical","rule":"Preserve frozen 5 and 20 session drawdown controls","evidence":"HISTORY.md and EXP003.md","disposition":"REJECT","validation":"No robust superiority. No retuning."},
+ {"version":"op-v1","family":"fundamental","rule":"Classify lagged profitability using June breakpoints","evidence":"R0.md#Fundamental · French data library","disposition":"ADAPT","validation":"Taxonomy only. Point-in-time membership unavailable."},
+ {"version":"sue-v1","family":"event","rule":"Standardize year-over-year EPS change over eight quarters","evidence":"R0.md#Events · QuantConnect SUE and Chordia et al.","disposition":"DEFER","validation":"Announcement vintages missing. Severe trading cost evidence."},
+ {"version":"risk-control-v1","family":"risk","rule":"Compare against ex ante passive risk budget","evidence":"R0.md#Portfolio · FTSE GEIS and Cederburg et al.","disposition":"BASELINE","validation":"No passive equivalence inferred solely from realized exposure."},
+ {"version":"cash-control-v1","family":"cash","rule":"Accrued cash wealth as opportunity cost","evidence":"R0.md#Cash · TreasuryDirect","disposition":"BASELINE","validation":"Yield quotes alone ineligible."}
+]

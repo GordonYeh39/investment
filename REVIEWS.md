@@ -1,0 +1,64 @@
+# Independent review and corrective actions
+
+Review checkpoint 2026-12-12, anchor ddad648. Findings are engineering/research review, not evidence of direct access to Codex session. Verify against current HEAD before implementation. Preserve findings after closure; attach commit/run and remaining limitations.
+
+| ID | Status | Finding and acceptance |
+|---|---|---|
+| R01 | IMPLEMENTED, forward not yet proven | Separate hindsight replay and actual prospective observations; shared receipt-gated path, no reconstructed fills; prove first real observation and settlement (T01) |
+| R02 | IMPLEMENTED for active kernel | Historical and prospective share Book/signals/settle; compare against frozen legacy and Backtrader; retain temporal-isolation tests |
+| R03 | PARTIAL | Backtrader parity confirmed; research literature and reference implementations for new candidates before extending custom logic (T05) |
+| R04 | PARTIAL | 26+ years actual SPY study and independent hosted audit; pre-2020 cross-source assurance weaker, 50-year SPX/Nasdaq target outstanding (T06) |
+| R05 | PARTIAL | Exposure matched historical control; add prospective benchmark ledger, cash yield, executable price/latency realism (T03/T04) |
+| R06 | OPEN | All historical dates previously viewed; preregister future tests and quantify uncertainty/multiplicity, no retrospective OOS claims (T05/T08) |
+| R07 | PARTIAL | Private local restore reported; off-host private backup and independent offline replay not proven (T02) |
+| R08 | OPEN | 0.274/0.107 monthly entries far below research objective; preserve negative controls, research broader candidates rather than force frequency (T05/T07) |
+| R09 | IMPLEMENTED | Recurring workflow removed; keep on-demand. Public registry only non-sensitive generic metadata; protect private assets |
+| R10 | OPEN | Forward attempt WAITING due to stale FRED; resolve observed publication latency without weakening source gate (T01) |
+| R11 | OPEN | Portfolio core + tactical research, cash/reallocation, risk attribution and matched alternatives not yet implemented (T07) |
+| R12 | OPEN | Code inspection: active prospective Book uses total-return proxy and modeled close; do not label as quote-executable paper; verify explicit accounting and synchronized benchmarks before E3 pass |
+| R13 | OPEN | Verify prospective receipt trust boundary, stale or altered state, workflow failure propagation, no write path, and content hashes across dependency versions; add targeted tests (T09) |
+
+Evidence: [latest 64-test run](https://github.com/GordonYeh39/investment/actions/runs/48886115070), [historical audit](https://github.com/GordonYeh39/investment/actions/runs/48885727542), [validation](VALIDATION.md), [kernel](src/inv/kernel.py), [prospective](src/inv/prospective.py).
+
+## Review loop
+For each open finding, record containment, cause or unknown, corrective change, regression case, actual execution evidence and independent review. A proposed fix is not CLOSED. Reopen when assumptions fail. Reviewer and developer may use this file as asynchronous handoff, not as a claim of direct session messaging. Do not include private details.
+
+R03/R06 · EXP-003 protocol a884afd preregistered. Multiplicity and realized outcomes pending.
+
+R04 · FAIL long-history consistency. Quarantined both indices. R06/R08 · 251 months, two prespecified contrasts, neither rejects after Holm. 48 new sleeve entries excluding inception. R07 · original snapshot recovered from off-host storage, exact offline replay. R10 remains open pending a timestamped live observation.
+
+R05/R10/R12 · six matched simulated portfolios implemented. Pre-open receipt and missed-mark rejection covered by synthetic tests. Real observation and future settlement pending.
+
+2026-12-11 UTC · R01/R10 PARTIAL. Run 48888030687 and 8d6d86b prove one timely freeze only. T01 repeated availability and E3 settlement require future observations. R05/R12 benchmark ledger pilot active, candidate path held. R07 PASS for frozen historical archives only. R13 local prefix discrepancy isolated to numerical compounding and exactly reproduced by scalar power. No tolerances changed. R03/R06 source register ready for independent review, not signed off. See EXP003.md for failures, methods, limitations and [register](PRIOR_ART_REGISTER.md) for access failures. The attempted private GitHub archive creation was denied by the integration. No permissions changed. A separate owner-only destination succeeded.
+
+R03/R06 · [R0 second pass](research/R0-evidence.md) recovered the Kim–Tse–Wald and Cederburg critiques, the JKP source/data contract, a primary Nasdaq methodology and FTSE rules. Access failures and contrary findings retained. Independent review OPEN. R04 remains quarantined. No release change.
+
+R04 update · [T06](research/T06-source-review.md) reproduces original counts and isolates 35 disputed closes without third-source coverage. Seven new parser and classification cases PASS. Historical-vintage sign-off remains OPEN. Keep direct COMP response local and manual corrections disabled.
+
+R13 · frozen pilot anchor and attempt metadata checked against the repository. Additional tests cover altered receipt inputs and independent synthetic two-mark arithmetic. Remaining boundaries include trusted Git writers, production CPU rounding and unavailable future marks. R05 · compare issuer return conventions before inferring anything from published performance comparisons.
+
+R05/R12 · Partial issuer parity is not validation of fills. Source pages describe iShares closing prices since August 2020 and State Street midpoint returns. SPY variance requires decomposition before attribution.
+
+R05/R12 · [issuer follow-up](research/R0-fund-conventions.md) confirms 87 SPY event dates, one outlying payment amount, 11 of 12 market comparisons within reporting precision. SPY market gap persists after payment timing. No forced reconciliation. The model is a close proxy only. R13 synthetic missing/altered metadata and delayed holiday accounting checks plus first observed-record digest are in tests/test_benchmark_contract.py. Passing fixtures do not attest to future settlement. R0 still requires independent review.
+
+R14 · Open at 125ce2a. Positive paper profit cannot isolate market exposure or deposits. Require frozen matched comparisons, risk limits, independent return checks and a profitable underperformance regression. See research/PERFORMANCE.md.
+
+R14 · Local synthetic A/B/C PASS including +0.6% vs +1.5% failure, direct product, SciPy root and NumPy regression checks. Private smoke initially rejected /tmp because sandbox inserts a .git marker. Retained guard. Outside sandbox tests/private_runtime_check.py reproduced the report and rejected six unsafe cases. Actual integration and authenticated new forward evidence remain unverified.
+
+R14 · 568cf29 hosted baseline 48893675344 PASS 96. Review found that version alone could misbind incumbent roles and simultaneously supplied combined data could disagree. Added role binding, passive method check and canonical component reconciliation. 97 local tests PASS including swapped source, changed method and incorrect combined flow. Private replay repeated successfully. Synthetic engineering checks only. Authentic provider inputs, economic risk match and genuine receipts remain BLOCKED.
+
+R14 · 2026-12-12. Rechecking §22.A.9 found that reporting annual XIRR alone extrapolated short windows. A 29-day example showed 34.41% annualized vs 2.38% realized over the period. Now report period MWR and suppress annual MWR before the first anniversary. Published example, independent SciPy root and two-year closed form pass. No previously recorded investment evidence was evaluated with the new module.
+
+R15 · Open. Isolated modules lack a daily review loop. Require synchronized artifacts, provenance, repeatability and adverse-case evidence. Event signals deferred after liquidity review.
+
+R15 · Five synthetic artifacts validated under one ID. Repeat and tamper tests PASS, stale and mismatched inputs BLOCKED, synthetic forward boundary requires an authenticated previous ledger and plan receipts. A changed mobile renderer could collide with older immutable output, so the run identity now includes implementation hashes. Separate local synthetic adapter rehearsal PASS. Production acquisition remains external.
+
+R15 · FAIL then PASS. test_fail_closed[asset] reproduced HOLD instead of BLOCKED because a frozen intent did not name the instrument. Bound the asset and USD ceiling to the decision, checked the fill identity and regenerated schemas. 114 tests and synthetic private smoke PASS locally. Independent production receipts, approvals and data still absent.
+
+R16 · Joint historical inputs blocked current decisions and forced one opening allocation across experiments. Separate current snapshot review and evaluate independent cohorts. Preserve original replay as a regression.
+
+R16 · Current research now accepts one fresh indicative snapshot, including a visible reconciliation difference, without investor history. Market cross-check identified a stale official close and unequal bar versus last-trade endpoints. No timing claim. Separate cohorts validated with market-only A, one incumbent B and combined C. No simulated or genuine investment outcome inferred from a snapshot. Private plan delivery and hosted regression checks are distinct from prospective settlement.
+
+R17 · Replay at 653b3df initially differed at three Sharpe fields by at most 4.5e-16. The performance extra enabled pandas Bottleneck reductions. Disabling this optional accelerator restored exact frozen bytes. Default environment lacked QuantLib. Isolated replay environment verified fees, bill accrual and Holm. Next quantify the existing historical vs pilot fill lag without tuning or relabeling evidence.
+
+R17 · Historical audit PASS, candidate superiority FAIL. Initial 2005 warmup failed because the runtime calendar defaults to a rolling range beginning in 2006. Scoped the audit calendar to all verified panel sessions. No change to pilot code. Full two-session results matched byte for byte in the separate environment. Independent SciPy fee root check across six paths differed by at most 4.55e-12 USD. Both candidates trail 60/40 after costs. See EXP003.md. No candidate approved.
