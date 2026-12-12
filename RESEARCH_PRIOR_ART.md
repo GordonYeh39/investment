@@ -42,3 +42,5 @@ The [ETF convention check](research/R0-fund-conventions.md) compares issuer repo
 [Current review](research/daily/CURRENT.md) narrows R0 to observable exposure, documented allocation gaps and cash opportunity cost.
 
 [Blind decision audit](research/BLIND.md) distinguishes data publication, model contamination and independent prospective validation.
+
+[US equity brief](research/US-2026-12-12.md) and [MSCI minimum volatility replication diagnostic](research/USMV-01.md). Dec 12 direct issuer, filing, macro and institutional queries. Reuse the fund methodology. Reject adoption on the historical screen. This focused review remains subject to independent R0 acceptance.
