@@ -22,3 +22,6 @@ Run [OPS-01](../../../research/OPS-01.md) replay and regenerate unsigned prefixe
 
 ## Research input
 Verify [INTEL-01](../../../research/INTEL-01.md) packet, projection and input digests on restore. Check time cutoffs, private exclusions, changed and opposing evidence. Exercise malformed answer, invalid citation and reroute failures offline. Separate configured thread, requested turn and validated output. Never enable an overage to complete a test.
+
+## Issuer follow-up
+Match issuer, filed accession, units and exact periods. Reconcile cash changes against signed statement rows. Keep later research out of earlier prompts. Treat a scheduled task as pending until the actual timestamped artifact and readback exist. See [LOOP-01](../../../research/LOOP-01.md).

@@ -1,5 +1,8 @@
 # Development and research plan — v0.5
 
+## Next observation · [LOOP-01](research/LOOP-01.md)
+Dec 14 one-time premarket and close requests only. Verify actual runtime, capture, gap status and Drive readback. Distinguish new coverage from a new close. Keep the original CRM reopening test until Q4. No more catalog checks without changed entitlement. No automatic model calls.
+
 ## P0 · [Research intelligence](research/INTEL-01.md)
 Keep daily capture and independent close even with no inference. Resume the one approved 6.2 ultra diagnostic only on verified included usage and zero overage. Compare research omissions before paying for repeated calls. Keep the four-arm OPS-01 package on its reviewed code tree and await independent signed receipts.
 
