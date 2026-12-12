@@ -92,3 +92,5 @@ Fetched d026ccb and verified a clean baseline, 70 tests. [R0 supplement](researc
 2026-12-12 UTC · PRs #2 and #3 merged at 90ba90b and 177d753. Review skill, local link test and scoped Ruff checks passed with 119 local tests. Next preserve per-decision net outcomes on matched intervals, including non-trades and external flows. No changes to frozen engines.
 
 2026-12-12 UTC · PR #4 merged a9039f5. Single-session feedback verified on independent synthetic A/B/C cohorts. 119 tests PASS including the Thanksgiving weekend and withdrawal check. No forward performance inferred. Next verify the existing benchmark receipt at the eligible on-demand window. Keep new candidates blocked until research and model gates pass.
+
+2026-12-12 UTC · Benchmark pilot review from 298dbfe. Verified actual receipt 48888030687-1 with the frozen engine and latest record. PENDING, no marks. Local 120 tests and scoped lint PASS. Next use the [phone controls](README.md#phone-control) on the runner branch after Dec 14 close for the Dec 11 inputs. Dec 15 close is the first opportunity to mark Dec 14. Still no candidate authorization.

@@ -4,6 +4,16 @@ on:
     branches: [research/runtime-baseline, research/experiment-runner, main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      operation:
+        description: Select research/experiment-runner above for the paper pilot
+        type: choice
+        required: true
+        default: review
+        options:
+          - review
+          - observe-benchmarks
+          - legacy-spy
 permissions:
   contents: read
 jobs:
@@ -11,6 +21,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - name: Require the paper branch for manual runs
+        if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/research/experiment-runner'
+        run: |
+          echo "::error::Select research/experiment-runner in Run workflow"
+          exit 1
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
@@ -31,11 +46,32 @@ jobs:
           name: baseline-test-evidence
           path: baseline.xml
           retention-days: 7
+  review:
+    if: github.event_name == 'workflow_dispatch' && inputs.operation == 'review'
+    needs: baseline
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -c research.lock -e '.[research]'
+      - name: Verify pilot receipt and report observed results
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m inv.pilot_review >> "$GITHUB_STEP_SUMMARY"
   research:
     needs: baseline
     if: >-
       (github.ref == 'refs/heads/research/experiment-runner' &&
-      (github.event_name == 'workflow_dispatch' ||
+      ((github.event_name == 'workflow_dispatch' && (inputs.operation == 'observe-benchmarks' || inputs.operation == 'legacy-spy')) ||
       (github.event_name == 'push' && (startsWith(github.event.head_commit.message, 'run research') || startsWith(github.event.head_commit.message, 'observe benchmarks')))))
     runs-on: ubuntu-latest
     timeout-minutes: 12
@@ -53,7 +89,7 @@ jobs:
       - run: python -m pip install -c research.lock -e '.[research]'
       - name: Observe one prospective session
         env:
-          CORE_RUN: ${{ startsWith(github.event.head_commit.message, 'observe benchmarks') }}
+          CORE_RUN: ${{ inputs.operation == 'observe-benchmarks' || startsWith(github.event.head_commit.message, 'observe benchmarks') }}
           GH_TOKEN: ${{ github.token }}
         run: ./research.sh | tee -a "$GITHUB_STEP_SUMMARY"
         shell: bash

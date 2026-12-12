@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from inv import core, core_forward, prospective
+from inv import core, core_forward, pilot_review, prospective
 
 PILOT = Path("prospective/benchmark-v1")
 FIRST = "c65b2271ead4d5bd953a85288b86472d7db32ac009ad9510ddf79b7e7c03cac5"
@@ -107,6 +107,7 @@ def test_delayed_benchmark_two_marks_and_cash_opportunity_cost():
     days = prospective.CAL.sessions_in_range("2024-06-25", "2024-07-10")
     data = pd.DataFrame(1.0, index=days, columns=[*core.FUNDS, "cash"])
     data.loc["2024-07-05"] = [1.1, 1.0, 0.95, 1.0, 1.001]
+    rows = []
     prior = receipt = None
     for stamp in (
         "2024-07-02T22:00Z",
@@ -117,6 +118,7 @@ def test_delayed_benchmark_two_marks_and_cash_opportunity_cost():
         now = pd.Timestamp(stamp)
         end, _, _ = core_forward.cutoff(now)
         prior = core_forward.observe(data.loc[:end], now, prior, receipt, benchmarks_only=True)
+        rows.append(prior)
         receipt = now + pd.Timedelta(minutes=1)
     assert prior["marked"] == "2024-07-05"
     books = prior["books"]
@@ -124,3 +126,31 @@ def test_delayed_benchmark_two_marks_and_cash_opportunity_cost():
     assert books["spy"]["nav"] == pytest.approx(1000 / 1.001 * 1.1 * 0.999)
     assert books["core"]["nav"] == pytest.approx(1000 / 1.001 * (0.6 * 1.1 + 0.4 * 0.95) * 0.999)
     assert books["core"]["fees"] == pytest.approx(1000 - 1000 / 1.001)
+
+    assert "zero marks" in pilot_review.summary(rows[:1], pd.Timestamp("2024-07-02T23:00Z"))
+    first = pilot_review.summary(rows[:3], pd.Timestamp("2024-07-05T23:00Z"))
+    assert "First holding return pending" in first
+    assert "paid 1.00 · exit reserve 1.00" in first
+    result = pilot_review.summary(rows, pd.Timestamp("2024-07-08T23:00Z"))
+    assert "last session +10.000%" in result
+    assert "last session +4.000%" in result
+    assert "vs 60/40 +5.988%" in result
+    with pytest.raises(ValueError, match="missing"):
+        pilot_review.summary(rows[:2] + rows[-1:], now)
+    with pytest.raises(ValueError, match="missed"):
+        pilot_review.summary(rows, pd.Timestamp("2024-07-10T22:00Z"))
+
+
+def test_frozen_pilot_review_has_no_phantom_performance(monkeypatch):
+    row = json.loads((PILOT / "records/2026-12-10.json").read_bytes())
+
+    def receipt(path, engine):
+        assert engine == row["engine"]
+        return row, None
+
+    monkeypatch.setattr(prospective, "receipt_for", receipt)
+    with pytest.raises(ValueError, match="unverified"):
+        pilot_review.verified_history()
+    assert "PENDING" in pilot_review.summary([row], pd.Timestamp("2026-12-12T12:00Z"))
+    due = pilot_review.summary([row], pd.Timestamp("2026-12-15T22:00Z"))
+    assert "Observation due through 2026-12-14" in due
