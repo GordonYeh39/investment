@@ -7,7 +7,14 @@ from inv.daily.lifecycle import Batch, Thesis, Forecast, Instruction, horizon_ca
 from inv.daily.packet import prepare
 from inv.prospective import CAL
 
-FUNDS = {"SPY": "broad market", "MTUM": "momentum", "QUAL": "quality", "IWD": "value"}
+FUNDS = {
+    "VTI": "US total market",
+    "QQQ": "Nasdaq 100 proxy",
+    "SPY": "broad market",
+    "MTUM": "momentum",
+    "QUAL": "quality",
+    "IWD": "value",
+}
 
 
 def control(path, pin: str, symbol: str, prior: Book) -> Batch:
@@ -16,6 +23,10 @@ def control(path, pin: str, symbol: str, prior: Book) -> Batch:
     day = date.fromisoformat(packet["session"])
     if (
         symbol not in FUNDS
+        or not prior.nav.closes
+        or not prior.holdings.snapshots
+        or prior.holdings.snapshots[-1].at != prior.nav.closes[-1]
+        or prior.external.flows
         or prior.scope != "forward"
         or prior.role != "candidate"
         or prior.version != policy
@@ -28,9 +39,20 @@ def control(path, pin: str, symbol: str, prior: Book) -> Batch:
         )
     ):
         raise ValueError("ineligible control")
+    return draft(symbol, prior, day, pin, datetime.now(timezone.utc))
+
+
+def draft(symbol: str, prior: Book, day: date, pin: str, frozen: datetime) -> Batch:
+    """Pure policy shared with operational replay. No receipt or registration authority."""
+    policy = "life-v1-hold-" + symbol
     orders = theses = ()
     if len(prior.nav.closes) == 1:
-        if prior.nav.values[0] != 1000 or prior.holdings.snapshots[0].cash != 1000:
+        if (
+            prior.nav.values != (1000,)
+            or len(prior.holdings.snapshots) != 1
+            or prior.holdings.snapshots[0].cash != 1000
+            or prior.holdings.snapshots[0].holdings
+        ):
             raise ValueError("wrong funding")
         idea = Thesis(
             opportunity=policy,
@@ -55,12 +77,12 @@ def control(path, pin: str, symbol: str, prior: Book) -> Batch:
         )
         theses = (idea,)
         orders = (Instruction(opportunity=policy, action="BUY", size_usd=1000),)
-    elif not any(p.asset == symbol for p in prior.holdings.snapshots[-1].holdings):
+    elif [p.asset for p in prior.holdings.snapshots[-1].holdings] != [symbol]:
         raise ValueError("missing original exposure, no backfill")
     return Batch(
         policy=policy,
         packet=pin,
-        frozen=datetime.now(timezone.utc),
+        frozen=frozen,
         target=day,
         rationale=FUNDS[symbol] + " permanent control",
         theses=theses,

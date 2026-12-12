@@ -1,5 +1,7 @@
 # Investment research from a phone
 
+[On-demand steps and unsigned registration](research/OPS-01.md) · Use the controls flag for VTI and QQQ observations. No authorized launch.
+
 [Minimum research lab](research/ECON-01.md) · Historical comparisons, costs, model access and on-demand operating steps.
 
 [Unified lifecycle v1](research/LIFECYCLE.md) · Independent daily valuation, multiple pre-open batches, opportunity records and forecast review. No active AI paper account.

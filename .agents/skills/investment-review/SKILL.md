@@ -16,3 +16,6 @@ Check zero-order days, independent batch receipts, cash before sale proceeds, fe
 
 ## Minimum lab
 Compare against passive and simple active controls. Verify dated issuer membership and class aggregation before ranking. Check shared risk and uncertainty, net NAV versus separate incremental setup and recurring costs, break-even capital and time. Distinguish model catalog checks from authenticated answers. Require exact entitlement, usage authority and independent registration. Verify capture works with no model.
+
+## Operational handoff
+Run [OPS-01](../../../research/OPS-01.md) replay and regenerate unsigned prefixes on the exact reviewed commit. Keep reference-only symbols outside the AI mandate. Verify direct Drive folder listing, manifests and payload hashes. Report absent decisions and marks as gaps. Check estimand labels and token assumptions. A catalog entry never verifies inference or included allowance.

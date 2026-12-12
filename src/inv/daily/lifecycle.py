@@ -20,6 +20,9 @@ from inv.performance.providers import Bundle, Reference
 from inv.prospective import CAL
 
 
+CONTROL_ONLY = {"life-v1-hold-VTI": "VTI", "life-v1-hold-QQQ": "QQQ"}
+
+
 def horizon_calendar(day):
     """Default XNYS ends about a year ahead, too soon for 252 future sessions."""
     return xc.get_calendar("XNYS", start=day - timedelta(days=10), end=day + timedelta(days=550))
@@ -89,11 +92,14 @@ class Batch(Record):
             < CAL.session_open(self.target)
         ):
             raise ValueError("outside pre-open decision window")
+        # Single-fund reference policies do not expand the AI mandate.
+        reference = CONTROL_ONLY.get(self.policy)
+        allowed = {reference} if reference else UNIVERSE
         for t in self.theses:
             f = t.prediction
             calendar = CAL if f.end <= CAL.last_session.date() else horizon_calendar(f.end)
             if (
-                t.asset not in UNIVERSE
+                t.asset not in allowed
                 or t.entry_until < t.entry_from
                 or not self.target <= f.start < f.end
                 or not (

@@ -62,11 +62,12 @@ def now():
     return datetime.now(UTC)
 
 
-def sources(day, target, outcome, premarket):
+def sources(day, target, outcome, premarket, controls=False):
     start = int((CAL.session_open(day) - timedelta(days=48)).normalize().timestamp())
     base = urls(day)["SPY"].replace("946684800", str(start))
     yield "volatility", "VIX", urls(day)["VIX"]
-    for s in [*UNIVERSE, "^SP500TR"]:
+    extra = ["QQQ", "VTI"] if controls else []
+    for s in [*UNIVERSE, "^SP500TR", *extra]:
         yield "price", s, base.replace("SPY", s.replace("^", "%5E"))
     for s in ["DTB3", "DGS10", "BAMLH0A0HYM2"]:
         yield "fred", s, "https://fred.stlouisfed.org/graph/fredgraph.csv?id=" + s
@@ -261,8 +262,8 @@ def parse(kind, key, raw, day, target, since, seen):
     return dict(calendar=text[start : start + 6500])
 
 
-def capture(day, target, outcome, premarket, since, deadline):
-    specs = list(sources(day, target, outcome, premarket))
+def capture(day, target, outcome, premarket, since, deadline, controls=False):
+    specs = list(sources(day, target, outcome, premarket, controls))
     headers = {"User-Agent": "InvestmentResearch/1.0 (https://github.com/GordonYeh39/investment)"}
     paused = set()
     with httpx.Client(headers=headers, timeout=8, follow_redirects=True) as client:

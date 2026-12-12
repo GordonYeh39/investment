@@ -1,5 +1,8 @@
 # Development and research plan — v0.5
 
+## Now · operate [OPS-01](research/OPS-01.md)
+Collect with --controls on demand Dec 14 even if launch is blocked. Submit one synchronized SPY, VTI, QQQ and MTUM package for independent review. Require signed registration before funding open. Resume the single diagnostic only on verified included allowance and explicit owner approval. Leave exact leaders deferred until credible issuer vintages and concentration review. Pause engineering until an operational failure or new evidence warrants it.
+
 ## Current priority · minimum lab
 1. Run the [on-demand steps](research/ECON-01.md) Dec 14. Archive premarket and close regardless of funding or AI.
 2. Independently review synchronized SPY and MTUM controls, receipt authority and funding. Maintain passive/DCA, simple rules, factor blends, assisted and autonomous challengers as competing alternatives. No AI prerequisite for deterministic arms.

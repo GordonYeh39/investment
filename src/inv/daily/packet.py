@@ -47,6 +47,12 @@ def prepare(path, pin, policy, replay):
     )
 
 
+# New settings require a distinct reviewed policy version and a code change.
+FROZEN_RUNTIME = ("gpt-6.3-astra", "persistent")
+PROPOSED = {"diagnostic-62-v1": ("gpt-6.2-astra", "ultra")}
+APPROVED_DIAGNOSTICS: dict[str, tuple[str, str]] = {}
+
+
 def research(path, pin, policy, version, *, replay=True, provider=None, paper=None):
     """Provider is an independently authenticated offline runtime, never file assertions."""
     request = prepare(path, pin, policy, replay)
@@ -72,8 +78,12 @@ def research(path, pin, policy, version, *, replay=True, provider=None, paper=No
         ):
             raise ValueError("unmatched prior portfolio")
         request["prior_book"] = paper.model_dump(mode="json")
+    expected = PROPOSED.get(version, FROZEN_RUNTIME)
     log = dict(
         request=request,
+        requested_model=expected[0],
+        requested_effort=expected[1],
+        input_digest=digest(request),
         version=version,
         model=None,
         effort=None,
@@ -82,12 +92,17 @@ def research(path, pin, policy, version, *, replay=True, provider=None, paper=No
         decision_at=None,
         status="BLOCKED",
     )
+    if version in PROPOSED and (
+        not replay or paper is not None or APPROVED_DIAGNOSTICS.get(version) != expected
+    ):
+        return log, None
     if provider is None:
         return log, None
     # No credentials, paths, additional sessions or tools passed into inference.
     model, effort = provider.verified_settings()
-    if (model, effort) != ("gpt-6.3-astra", "persistent"):
+    if (model, effort) != expected:
         raise ValueError("unapproved runtime")
+    log["requested_at"] = now().isoformat()
     answer = provider.generate(encode(request))
     stamp = now()
     log.update(

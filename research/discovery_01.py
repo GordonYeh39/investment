@@ -20,8 +20,8 @@ END = "2026-12-11"
 SLOT = 1 / len(SECTORS)
 
 
-def growth(symbol):
-    raw = json.loads((ROOT / symbol).read_bytes())["chart"]["result"][0]
+def growth(symbol, root=ROOT):
+    raw = json.loads((root / symbol).read_bytes())["chart"]["result"][0]
     days = CAL.sessions_in_range("2018-06-19" if symbol == "XLC" else "2018-01-02", END)
     if (
         not days.equals(core.dates(raw["timestamp"]))
@@ -39,7 +39,7 @@ def growth(symbol):
         (str(core.dates([s["date"]])[0].date()), s["splitRatio"])
         for s in events.get("splits", {}).values()
     ]
-    expected = []
+    expected = {"MGK": [("2026-04-21", "5:1")], "XLG": [("2023-07-17", "10:1")]}.get(symbol, [])
     if symbol in {"XLB", "XLE", "XLK", "XLU", "XLY"}:
         expected = [("2025-12-05", "2:1")]
     if symbol in {"IWF", "QUAL", "MTUM"}:
