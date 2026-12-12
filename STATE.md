@@ -1,5 +1,10 @@
 # Development state
 
+## Latest · point-v1 · Dec 12 2026 UTC
+[Runbook](research/POINT-IN-TIME.md). Real Saturday interim capture 13:17:23–13:18:07 UTC targeting Dec 14, 296 captured records and two explicit gaps. All 50 closes and 30 issuer submissions captured. No current private input or Saturday premarket. Friday outcome independently frozen at 13:14:30 UTC. All 52 gross factors reconciled. Immutable files and pins retained outside Git. No off-host copy verified. Replay prepared twice, identical blocked request. No authenticated provider, investment approval, registration, AI answer or fill.
+
+Next run collect on Dec 14 at 13:40 UTC with the same private root. Freeze before 14:00 UTC and secure the pin. Run outcome after the close regardless of decision eligibility. No automatic trigger. Prior checkpoints below remain historical.
+
 ## Current · AI-20261212-01 · 13:01 UTC
 [Plan and feedback](research/AI-2026-12-12.md) BLOCKED. No verified actual Astra/effort, independent approval, registration or externally verified AI decision stream. $0 allocated. Two isolated sets of five daily-v1 records validated privately, including AI-CHECK-20261212. Accounting replay PASS, nine historical transitions, no investor or prospective result. [Review](REVIEWS.md) and [protocol](research/PAPER-V2.md). December pilot unchanged.
 
