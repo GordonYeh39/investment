@@ -1,5 +1,7 @@
 # Investment research from a phone
 
+[Minimum research lab](research/ECON-01.md) · Historical comparisons, costs, model access and on-demand operating steps.
+
 [Unified lifecycle v1](research/LIFECYCLE.md) · Independent daily valuation, multiple pre-open batches, opportunity records and forecast review. No active AI paper account.
 
 **First daily task** · [Freeze point-in-time information](research/POINT-IN-TIME.md) on a private host even if AI or settlement is blocked. No timer is active.

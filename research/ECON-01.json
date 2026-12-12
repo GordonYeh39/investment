@@ -1,0 +1,1371 @@
+{
+  "start": "2018-12-31",
+  "end": "2026-12-11",
+  "returns": 1998,
+  "years": 7.945406134280649,
+  "panel_sha256": "f753741a1b5d3b6743cba5084359ff32fa95776c8ac30df5d1cf9c37d23991f3",
+  "results": {
+    "VTI": {
+      "nav": 3058.783020064908,
+      "cagr": 0.1510935407809666,
+      "vol": 0.19742653919853967,
+      "drawdown": -0.35000287592327506,
+      "es05": -0.029734459179441966,
+      "beta": 1.009665651003015,
+      "proxy_loadings": {
+        "market": 1.005616132411666,
+        "momentum": -0.019340153164312684,
+        "quality": -0.1717321130352598,
+        "value": 0.0003143517190763622
+      },
+      "sharpe": 0.6695114291004189,
+      "fees": 0.9991351722208248,
+      "turnover": 0.1257331572631366,
+      "exposure": 0.9994994994994995,
+      "peak_instrument_weight": 1.0,
+      "stressed_nav": 3054.206287366553,
+      "relative": {
+        "SP500TR": {
+          "extra_15min_week_at_50usd_hour": {
+            "cash": {
+              "recurring": 0.0,
+              "setup": 0,
+              "value": -128.40157412753888,
+              "including_setup": -128.40157412753888,
+              "annual_break_even": 0.0,
+              "capital_to_cover_at_5pp": 0.0,
+              "annual_gap_for_owner_goal": 0.05
+            },
+            "time_adjusted": {
+              "recurring": 5164.513987282422,
+              "setup": 0,
+              "value": -5292.915561409961,
+              "including_setup": -5292.915561409961,
+              "annual_break_even": 0.65,
+              "capital_to_cover_at_5pp": 13000.0,
+              "annual_gap_for_owner_goal": 0.7000000000000001
+            }
+          },
+          "cagr_gap": -0.00597283661297765,
+          "terminal_gap": -128.40157412753888,
+          "annual_mean_gap_ci95": [
+            -0.016012161706324943,
+            0.006493797765332857
+          ]
+        },
+        "MTUM": {
+          "extra_15min_week_at_50usd_hour": {
+            "cash": {
+              "recurring": 0.0,
+              "setup": 0,
+              "value": 259.89148814620603,
+              "including_setup": 259.89148814620603,
+              "annual_break_even": 0.0,
+              "capital_to_cover_at_5pp": 0.0,
+              "annual_gap_for_owner_goal": 0.05
+            },
+            "time_adjusted": {
+              "recurring": 5164.513987282422,
+              "setup": 0,
+              "value": -4904.622499136216,
+              "including_setup": -4904.622499136216,
+              "annual_break_even": 0.65,
+              "capital_to_cover_at_5pp": 13000.0,
+              "annual_gap_for_owner_goal": 0.7000000000000001
+            }
+          },
+          "cagr_gap": 0.01279240135728954,
+          "terminal_gap": 259.89148814620603,
+          "annual_mean_gap_ci95": [
+            -0.07734490115171731,
+            0.08093979986536057
+          ]
+        },
+        "trend": {
+          "extra_15min_week_at_50usd_hour": {
+            "cash": {
+              "recurring": 0.0,
+              "setup": 0,
+              "value": 1178.7106386930293,
+              "including_setup": 1178.7106386930293,
+              "annual_break_even": 0.0,
+              "capital_to_cover_at_5pp": 0.0,
+              "annual_gap_for_owner_goal": 0.05
+            },
+            "time_adjusted": {
+              "recurring": 5164.513987282422,
+              "setup": 0,
+              "value": -3985.803348589393,
+              "including_setup": -3985.803348589393,
+              "annual_break_even": 0.65,
+              "capital_to_cover_at_5pp": 13000.0,
+              "annual_gap_for_owner_goal": 0.7000000000000001
+            }
+          },
+          "cagr_gap": 0.06839560914940912,
+          "terminal_gap": 1178.7106386930293,
+          "annual_mean_gap_ci95": [
+            -0.02235507215754366,
+            0.15933173152526425
+          ]
+        }
+      }
+    },
+    "SPY": {
+      "nav": 3158.2544741574316,
+      "cagr": 0.15573924407765571,
+      "vol": 0.19326607387714798,
+      "drawdown": -0.3369981365621446,
+      "es05": -0.02920596598691875,
+      "beta": 0.9909490002824913,
+      "proxy_loadings": {
+        "market": 0.988237162733441,
+        "momentum": -0.006143737398944963,
+        "quality": -0.013554082215492985,
+        "value": -0.019064745785554546
+      },
+      "sharpe": 0.7005711865746858,
+      "fees": 0.9991351722208248,
+      "turnover": 0.1257331572631366,
+      "exposure": 0.9994994994994995,
+      "peak_instrument_weight": 1.0,
+      "stressed_nav": 3153.5289063656764,
+      "relative": {
+        "VTI": {
+          "extra_15min_week_at_50usd_hour": {
+            "cash": {
+              "recurring": 0.0,
+              "setup": 0,
+              "value": 99.47145409252335,
+              "including_setup": 99.47145409252335,
+              "annual_break_even": 0.0,
+              "capital_to_cover_at_5pp": 0.0,
+              "annual_gap_for_owner_goal": 0.05
+            },
+            "time_adjusted": {
+              "recurring": 5164.513987282422,
+              "setup": 0,
+              "value": -5065.042533189899,
+              "including_setup": -5065.042533189899,
+              "annual_break_even": 0.65,
+              "capital_to_cover_at_5pp": 13000.0,
+              "annual_gap_for_owner_goal": 0.7000000000000001
+            }
+          },
+          "cagr_gap": 0.004645703296689119,
+          "terminal_gap": 99.47145409252335,
+          "annual_mean_gap_ci95": [
+            -0.007837374055250104,
+            0.014622338254967929
+          ]
+        },
+        "SP500TR": {
+          "extra_15min_week_at_50usd_hour": {
+            "cash": {
+              "recurring": 0.0,
+              "setup": 0,
+              "value": -28.930120035015534,
+              "including_setup": -28.930120035015534,
+              "annual_break_even": 0.0,
+              "capital_to_cover_at_5pp": 0.0,
+              "annual_gap_for_owner_goal": 0.05
+            },
+            "time_adjusted": {
+              "recurring": 5164.513987282422,
+              "setup": 0,
+              "value": -5193.444107317438,
+              "including_setup": -5193.444107317438,
+              "annual_break_even": 0.65,
+              "capital_to_cover_at_5pp": 13000.0,
+              "annual_gap_for_owner_goal": 0.7000000000000001
+            }
+          },
+          "cagr_gap": -0.0013271333162885313,
+          "terminal_gap": -28.930120035015534,
+          "annual_mean_gap_ci95": [
+            -0.0033320273089317894,
+            0.0001985091063281776
+          ]
+        },
+        "MTUM": {
+          "extra_15min_week_at_50usd_hour": {
+            "cash": {
+              "recurring": 0.0,
+              "setup": 0,
+              "value": 359.3629422387294,
+              "including_setup": 359.3629422387294,
+              "annual_break_even": 0.0,
+              "capital_to_cover_at_5pp": 0.0,
+              "annual_gap_for_owner_goal": 0.05
+            },
+            "time_adjusted": {
+              "recurring": 5164.513987282422,
+              "setup": 0,
+              "value": -4805.151045043693,
+              "including_setup": -4805.151045043693,
+              "annual_break_even": 0.65,
+              "capital_to_cover_at_5pp": 13000.0,
+              "annual_gap_for_owner_goal": 0.7000000000000001
+            }
+          },
+          "cagr_gap": 0.01743810465397866,
+          "terminal_gap": 359.3629422387294,
+          "annual_mean_gap_ci95": [
+            -0.07406320872349446,
+            0.08425362841874423
+          ]
+        },
+        "trend": {
+          "extra_15min_week_at_50usd_hour": {
+            "cash": {
+              "recurring": 0.0,
+              "setup": 0,
+              "value": 1278.1820927855526,
+              "including_setup": 1278.1820927855526,
+              "annual_break_even": 0.0,
+              "capital_to_cover_at_5pp": 0.0,
+              "annual_gap_for_owner_goal": 0.05
+            },
+            "time_adjusted": {
+              "recurring": 5164.513987282422,
+              "setup": 0,
+              "value": -3886.3318944968696,
+              "including_setup": -3886.3318944968696,
+              "annual_break_even": 0.65,
+              "capital_to_cover_at_5pp": 13000.0,
+              "annual_gap_for_owner_goal": 0.7000000000000001
+            }
+          },
+          "cagr_gap": 0.07304131244609824,
+          "terminal_gap": 1278.1820927855526,
+          "annual_mean_gap_ci95": [
+            -0.013098478267035795,
+            0.15924714437172924
+          ]
+        }
+      }
+    },
+    "QQQ": {
+      "nav": 4331.734013641563,
+      "cagr": 0.20262311064329852,
+      "vol": 0.2423384312693717,
+      "drawdown": -0.35122466729154606,
+      "es05": -0.03584238153864101,
+      "beta": 1.1620652198636878,
+      "proxy_loadings": {
+        "market": 1.0202229626802317,
+        "momentum": 0.08358823729575769,
+        "quality": 0.007146004596895487,
+        "value": -0.9953802753756298
+      },
+      "sharpe": 0.767413817440801,
+      "fees": 0.9991351722208248,
+      "turnover": 0.1257331572631366,
+      "exposure": 0.9994994994994995,
+      "peak_instrument_weight": 1.0,
+      "stressed_nav": 4325.2526161149235,
+      "relative": {
+        "VTI": {
+          "extra_15min_week_at_50usd_hour": {
+            "cash": {
+              "recurring": 0.0,
+              "setup": 0,
+              "value": 1272.950993576655,
+              "including_setup": 1272.950993576655,
+              "annual_break_even": 0.0,
+              "capital_to_cover_at_5pp": 0.0,
+              "annual_gap_for_owner_goal": 0.05
+            },
+            "time_adjusted": {
+              "recurring": 5164.513987282422,
+              "setup": 0,
+              "value": -3891.562993705767,
+              "including_setup": -3891.562993705767,
+              "annual_break_even": 0.65,
+              "capital_to_cover_at_5pp": 13000.0,
+              "annual_gap_for_owner_goal": 0.7000000000000001
+            }
+          },
+          "cagr_gap": 0.051529569862331925,
+          "terminal_gap": 1272.950993576655,
+          "annual_mean_gap_ci95": [
+            -0.005534403417218405,
+            0.11281993203085976
+          ]
+        },
+        "SP500TR": {
+          "extra_15min_week_at_50usd_hour": {
+            "cash": {
+              "recurring": 0.0,
+              "setup": 0,
+              "value": 1144.5494194491162,
+              "including_setup": 1144.5494194491162,
+              "annual_break_even": 0.0,
+              "capital_to_cover_at_5pp": 0.0,
+              "annual_gap_for_owner_goal": 0.05
+            },
+            "time_adjusted": {
+              "recurring": 5164.513987282422,
+              "setup": 0,
+              "value": -4019.964567833306,
+              "including_setup": -4019.964567833306,
+              "annual_break_even": 0.65,
+              "capital_to_cover_at_5pp": 13000.0,
+              "annual_gap_for_owner_goal": 0.7000000000000001
+            }
+          },
+          "cagr_gap": 0.045556733249354275,
+          "terminal_gap": 1144.5494194491162,
+          "annual_mean_gap_ci95": [
+            -0.008054288574537721,
+            0.10844805492098183
+          ]
+        },
+        "MTUM": {
+          "extra_15min_week_at_50usd_hour": {
+            "cash": {
+              "recurring": 0.0,
+              "setup": 0,
+              "value": 1532.842481722861,
+              "including_setup": 1532.842481722861,
+              "annual_break_even": 0.0,
+              "capital_to_cover_at_5pp": 0.0,
+              "annual_gap_for_owner_goal": 0.05
+            },
+            "time_adjusted": {
+              "recurring": 5164.513987282422,
+              "setup": 0,
+              "value": -3631.671505559561,
+              "including_setup": -3631.671505559561,
+              "annual_break_even": 0.65,
+              "capital_to_cover_at_5pp": 13000.0,
+              "annual_gap_for_owner_goal": 0.7000000000000001
+            }
+          },
+          "cagr_gap": 0.06432197121962147,
+          "terminal_gap": 1532.842481722861,
+          "annual_mean_gap_ci95": [
+            -0.023253364986408436,
+            0.13760325184950617
+          ]
+        },
+        "trend": {
+          "extra_15min_week_at_50usd_hour": {
+            "cash": {
+              "recurring": 0.0,
+              "setup": 0,
+              "value": 2451.6616322696846,
+              "including_setup": 2451.6616322696846,
+              "annual_break_even": 0.0,
+              "capital_to_cover_at_5pp": 0.0,
+              "annual_gap_for_owner_goal": 0.05
+            },
+            "time_adjusted": {
+              "recurring": 5164.513987282422,
+              "setup": 0,
+              "value": -2712.8523550127375,
+              "including_setup": -2712.8523550127375,
+              "annual_break_even": 0.65,
+              "capital_to_cover_at_5pp": 13000.0,
+              "annual_gap_for_owner_goal": 0.7000000000000001
+            }
+          },
+          "cagr_gap": 0.11992517901174105,
+          "terminal_gap": 2451.6616322696846,
+          "annual_mean_gap_ci95": [
+            0.01445881492707126,
+            0.2358839825346616
+          ]
+        }
+      }
+    },
+    "MTUM": {
+      "nav": 2798.891531918702,
+      "cagr": 0.13830113942367706,
+      "vol": 0.23942661689625797,
+      "drawdown": -0.34082288150450707,
+      "es05": -0.03674038565521855,
+      "beta": 1.0630606629782782,
+      "proxy_loadings": {
+        "market": 1.005616132411666,
+        "momentum": 0.9806598468356871,
+        "quality": -0.17173211303525932,
+        "value": 0.0003143517190765992
+      },
+      "sharpe": 0.5438023709033984,
+      "fees": 0.9991351722208248,
+      "turnover": 0.1257331572631366,
+      "exposure": 0.9994994994994995,
+      "peak_instrument_weight": 1.0,
+      "stressed_nav": 2794.7036642898956,
+      "relative": {
+        "VTI": {
+          "extra_15min_week_at_50usd_hour": {
+            "cash": {
+              "recurring": 0.0,
+              "setup": 0,
+              "value": -259.89148814620603,
+              "including_setup": -259.89148814620603,
+              "annual_break_even": 0.0,
+              "capital_to_cover_at_5pp": 0.0,
+              "annual_gap_for_owner_goal": 0.05
+            },
+            "time_adjusted": {
+              "recurring": 5164.513987282422,
+              "setup": 0,
+              "value": -5424.405475428628,
+              "including_setup": -5424.405475428628,
+              "annual_break_even": 0.65,
+              "capital_to_cover_at_5pp": 13000.0,
+              "annual_gap_for_owner_goal": 0.7000000000000001
+            }
+          },
+          "cagr_gap": -0.01279240135728954,
+          "terminal_gap": -259.89148814620603,
+          "annual_mean_gap_ci95": [
+            -0.08093979986536057,
+            0.07734490115171733
+          ]
+        },
+        "SP500TR": {
+          "extra_15min_week_at_50usd_hour": {
+            "cash": {
+              "recurring": 0.0,
+              "setup": 0,
+              "value": -388.2930622737449,
+              "including_setup": -388.2930622737449,
+              "annual_break_even": 0.0,
+              "capital_to_cover_at_5pp": 0.0,
+              "annual_gap_for_owner_goal": 0.05
+            },
+            "time_adjusted": {
+              "recurring": 5164.513987282422,
+              "setup": 0,
+              "value": -5552.807049556167,
+              "including_setup": -5552.807049556167,
+              "annual_break_even": 0.65,
+              "capital_to_cover_at_5pp": 13000.0,
+              "annual_gap_for_owner_goal": 0.7000000000000001
+            }
+          },
+          "cagr_gap": -0.01876523797026719,
+          "terminal_gap": -388.2930622737449,
+          "annual_mean_gap_ci95": [
+            -0.08574542831001916,
+            0.07290449610525247
+          ]
+        },
+        "trend": {
+          "extra_15min_week_at_50usd_hour": {
+            "cash": {
+              "recurring": 0.0,
+              "setup": 0,
+              "value": 918.8191505468233,
+              "including_setup": 918.8191505468233,
+              "annual_break_even": 0.0,
+              "capital_to_cover_at_5pp": 0.0,
+              "annual_gap_for_owner_goal": 0.05
+            },
+            "time_adjusted": {
+              "recurring": 5164.513987282422,
+              "setup": 0,
+              "value": -4245.694836735599,
+              "including_setup": -4245.694836735599,
+              "annual_break_even": 0.65,
+              "capital_to_cover_at_5pp": 13000.0,
+              "annual_gap_for_owner_goal": 0.7000000000000001
+            }
+          },
+          "cagr_gap": 0.05560320779211958,
+          "terminal_gap": 918.8191505468233,
+          "annual_mean_gap_ci95": [
+            -0.04481148573156708,
+            0.18261930395952736
+          ]
+        }
+      }
+    },
+    "QUAL": {
+      "nav": 3035.5540005715593,
+      "cagr": 0.14998965865521874,
+      "vol": 0.19443072737812023,
+      "drawdown": -0.34056729117418594,
+      "es05": -0.02903015212572197,
+      "beta": 0.9798189360066822,
+      "proxy_loadings": {
+        "market": 1.0056161324116668,
+        "momentum": -0.01934015316431278,
+        "quality": 0.8282678869647405,
+        "value": 0.0003143517190763263
+      },
+      "sharpe": 0.6716945630715577,
+      "fees": 0.9991351722208248,
+      "turnover": 0.1257331572631366,
+      "exposure": 0.9994994994994995,
+      "peak_instrument_weight": 1.0,
+      "stressed_nav": 3031.0120245108637,
+      "relative": {
+        "VTI": {
+          "extra_15min_week_at_50usd_hour": {
+            "cash": {
+              "recurring": 0.0,
+              "setup": 0,
+              "value": -23.229019493348915,
+              "including_setup": -23.229019493348915,
+              "annual_break_even": 0.0,
+              "capital_to_cover_at_5pp": 0.0,
+              "annual_gap_for_owner_goal": 0.05
+            },
+            "time_adjusted": {
+              "recurring": 5164.513987282422,
+              "setup": 0,
+              "value": -5187.7430067757705,
+              "including_setup": -5187.7430067757705,
+              "annual_break_even": 0.65,
+              "capital_to_cover_at_5pp": 13000.0,
+              "annual_gap_for_owner_goal": 0.7000000000000001
+            }
+          },
+          "cagr_gap": -0.001103882125747857,
+          "terminal_gap": -23.229019493348915,
+          "annual_mean_gap_ci95": [
+            -0.028209791518676815,
+            0.025205016774744963
+          ]
+        },
+        "SP500TR": {
+          "extra_15min_week_at_50usd_hour": {
+            "cash": {
+              "recurring": 0.0,
+              "setup": 0,
+              "value": -151.6305936208878,
+              "including_setup": -151.6305936208878,
+              "annual_break_even": 0.0,
+              "capital_to_cover_at_5pp": 0.0,
+              "annual_gap_for_owner_goal": 0.05
+            },
+            "time_adjusted": {
+              "recurring": 5164.513987282422,
+              "setup": 0,
+              "value": -5316.14458090331,
+              "including_setup": -5316.14458090331,
+              "annual_break_even": 0.65,
+              "capital_to_cover_at_5pp": 13000.0,
+              "annual_gap_for_owner_goal": 0.7000000000000001
+            }
+          },
+          "cagr_gap": -0.007076718738725507,
+          "terminal_gap": -151.6305936208878,
+          "annual_mean_gap_ci95": [
+            -0.029853501366462098,
+            0.016603857163684167
+          ]
+        },
+        "MTUM": {
+          "extra_15min_week_at_50usd_hour": {
+            "cash": {
+              "recurring": 0.0,
+              "setup": 0,
+              "value": 236.66246865285711,
+              "including_setup": 236.66246865285711,
+              "annual_break_even": 0.0,
+              "capital_to_cover_at_5pp": 0.0,
+              "annual_gap_for_owner_goal": 0.05
+            },
+            "time_adjusted": {
+              "recurring": 5164.513987282422,
+              "setup": 0,
+              "value": -4927.851518629564,
+              "including_setup": -4927.851518629564,
+              "annual_break_even": 0.65,
+              "capital_to_cover_at_5pp": 13000.0,
+              "annual_gap_for_owner_goal": 0.7000000000000001
+            }
+          },
+          "cagr_gap": 0.011688519231541683,
+          "terminal_gap": 236.66246865285711,
+          "annual_mean_gap_ci95": [
+            -0.08452824776097279,
+            0.08557291935819501
+          ]
+        },
+        "trend": {
+          "extra_15min_week_at_50usd_hour": {
+            "cash": {
+              "recurring": 0.0,
+              "setup": 0,
+              "value": 1155.4816191996804,
+              "including_setup": 1155.4816191996804,
+              "annual_break_even": 0.0,
+              "capital_to_cover_at_5pp": 0.0,
+              "annual_gap_for_owner_goal": 0.05
+            },
+            "time_adjusted": {
+              "recurring": 5164.513987282422,
+              "setup": 0,
+              "value": -4009.0323680827414,
+              "including_setup": -4009.0323680827414,
+              "annual_break_even": 0.65,
+              "capital_to_cover_at_5pp": 13000.0,
+              "annual_gap_for_owner_goal": 0.7000000000000001
+            }
+          },
+          "cagr_gap": 0.06729172702366126,
+          "terminal_gap": 1155.4816191996804,
+          "annual_mean_gap_ci95": [
+            -0.017819560401363038,
+            0.15743161878582934
+          ]
+        }
+      }
+    },
+    "IWD": {
+      "nav": 2621.890462718483,
+      "cagr": 0.1289802952452026,
+      "vol": 0.18478598590215667,
+      "drawdown": -0.3851429718308355,
+      "es05": -0.027359192655660128,
+      "beta": 0.8714347151300891,
+      "proxy_loadings": {
+        "market": 1.0056161324116675,
+        "momentum": -0.019340153164312306,
+        "quality": -0.17173211303525976,
+        "value": 1.0003143517190771
+      },
+      "sharpe": 0.5970872601928192,
+      "fees": 0.9991351722208248,
+      "turnover": 0.1257331572631366,
+      "exposure": 0.9994994994994995,
+      "peak_instrument_weight": 1.0,
+      "stressed_nav": 2617.967434594723,
+      "relative": {
+        "VTI": {
+          "extra_15min_week_at_50usd_hour": {
+            "cash": {
+              "recurring": 0.0,
+              "setup": 0,
+              "value": -436.8925573464253,
+              "including_setup": -436.8925573464253,
+              "annual_break_even": 0.0,
+              "capital_to_cover_at_5pp": 0.0,
+              "annual_gap_for_owner_goal": 0.05
+            },
+            "time_adjusted": {
+              "recurring": 5164.513987282422,
+              "setup": 0,
+              "value": -5601.406544628848,
+              "including_setup": -5601.406544628848,
+              "annual_break_even": 0.65,
+              "capital_to_cover_at_5pp": 13000.0,
+              "annual_gap_for_owner_goal": 0.7000000000000001
+            }
+          },
+          "cagr_gap": -0.022113245535763992,
+          "terminal_gap": -436.8925573464253,
+          "annual_mean_gap_ci95": [
+            -0.07189097062220783,
+            0.028529865765349334
+          ]
+        },
+        "SP500TR": {
+          "extra_15min_week_at_50usd_hour": {
+            "cash": {
+              "recurring": 0.0,
+              "setup": 0,
+              "value": -565.2941314739642,
+              "including_setup": -565.2941314739642,
+              "annual_break_even": 0.0,
+              "capital_to_cover_at_5pp": 0.0,
+              "annual_gap_for_owner_goal": 0.05
+            },
+            "time_adjusted": {
+              "recurring": 5164.513987282422,
+              "setup": 0,
+              "value": -5729.808118756386,
+              "including_setup": -5729.808118756386,
+              "annual_break_even": 0.65,
+              "capital_to_cover_at_5pp": 13000.0,
+              "annual_gap_for_owner_goal": 0.7000000000000001
+            }
+          },
+          "cagr_gap": -0.028086082148741642,
+          "terminal_gap": -565.2941314739642,
+          "annual_mean_gap_ci95": [
+            -0.07879165743354051,
+            0.025692025641134705
+          ]
+        },
+        "MTUM": {
+          "extra_15min_week_at_50usd_hour": {
+            "cash": {
+              "recurring": 0.0,
+              "setup": 0,
+              "value": -177.00106920021926,
+              "including_setup": -177.00106920021926,
+              "annual_break_even": 0.0,
+              "capital_to_cover_at_5pp": 0.0,
+              "annual_gap_for_owner_goal": 0.05
+            },
+            "time_adjusted": {
+              "recurring": 5164.513987282422,
+              "setup": 0,
+              "value": -5341.515056482642,
+              "including_setup": -5341.515056482642,
+              "annual_break_even": 0.65,
+              "capital_to_cover_at_5pp": 13000.0,
+              "annual_gap_for_owner_goal": 0.7000000000000001
+            }
+          },
+          "cagr_gap": -0.009320844178474452,
+          "terminal_gap": -177.00106920021926,
+          "annual_mean_gap_ci95": [
+            -0.12089755424335595,
+            0.0867623664061153
+          ]
+        },
+        "trend": {
+          "extra_15min_week_at_50usd_hour": {
+            "cash": {
+              "recurring": 0.0,
+              "setup": 0,
+              "value": 741.818081346604,
+              "including_setup": 741.818081346604,
+              "annual_break_even": 0.0,
+              "capital_to_cover_at_5pp": 0.0,
+              "annual_gap_for_owner_goal": 0.05
+            },
+            "time_adjusted": {
+              "recurring": 5164.513987282422,
+              "setup": 0,
+              "value": -4422.695905935818,
+              "including_setup": -4422.695905935818,
+              "annual_break_even": 0.65,
+              "capital_to_cover_at_5pp": 13000.0,
+              "annual_gap_for_owner_goal": 0.7000000000000001
+            }
+          },
+          "cagr_gap": 0.04628236361364513,
+          "terminal_gap": 741.818081346604,
+          "annual_mean_gap_ci95": [
+            -0.05138642255051496,
+            0.14465215281406968
+          ]
+        }
+      }
+    },
+    "SP500TR": {
+      "nav": 3187.184594192447,
+      "cagr": 0.15706637739394425,
+      "vol": 0.19469168934855466,
+      "drawdown": -0.33790463651871716,
+      "es05": -0.029330571197917602,
+      "beta": 1.0000000000000002,
+      "proxy_loadings": {
+        "market": 0.9999999999999993,
+        "momentum": -1.0541855122420342e-17,
+        "quality": 3.5532070075296445e-17,
+        "value": 6.770091522972287e-17
+      },
+      "sharpe": 0.70281139427024,
+      "fees": 0.0,
+      "turnover": 0.0,
+      "exposure": 1.0,
+      "peak_instrument_weight": 1.0,
+      "stressed_nav": 3187.184594192447,
+      "relative": {
+        "VTI": {
+          "extra_15min_week_at_50usd_hour": {
+            "cash": {
+              "recurring": 0.0,
+              "setup": 0,
+              "value": 128.40157412753888,
+              "including_setup": 128.40157412753888,
+              "annual_break_even": 0.0,
+              "capital_to_cover_at_5pp": 0.0,
+              "annual_gap_for_owner_goal": 0.05
+            },
+            "time_adjusted": {
+              "recurring": 5164.513987282422,
+              "setup": 0,
+              "value": -5036.112413154883,
+              "including_setup": -5036.112413154883,
+              "annual_break_even": 0.65,
+              "capital_to_cover_at_5pp": 13000.0,
+              "annual_gap_for_owner_goal": 0.7000000000000001
+            }
+          },
+          "cagr_gap": 0.00597283661297765,
+          "terminal_gap": 128.40157412753888,
+          "annual_mean_gap_ci95": [
+            -0.006493797765332855,
+            0.016012161706324947
+          ]
+        },
+        "MTUM": {
+          "extra_15min_week_at_50usd_hour": {
+            "cash": {
+              "recurring": 0.0,
+              "setup": 0,
+              "value": 388.2930622737449,
+              "including_setup": 388.2930622737449,
+              "annual_break_even": 0.0,
+              "capital_to_cover_at_5pp": 0.0,
+              "annual_gap_for_owner_goal": 0.05
+            },
+            "time_adjusted": {
+              "recurring": 5164.513987282422,
+              "setup": 0,
+              "value": -4776.220925008677,
+              "including_setup": -4776.220925008677,
+              "annual_break_even": 0.65,
+              "capital_to_cover_at_5pp": 13000.0,
+              "annual_gap_for_owner_goal": 0.7000000000000001
+            }
+          },
+          "cagr_gap": 0.01876523797026719,
+          "terminal_gap": 388.2930622737449,
+          "annual_mean_gap_ci95": [
+            -0.07290449610525244,
+            0.08574542831001916
+          ]
+        },
+        "trend": {
+          "extra_15min_week_at_50usd_hour": {
+            "cash": {
+              "recurring": 0.0,
+              "setup": 0,
+              "value": 1307.1122128205682,
+              "including_setup": 1307.1122128205682,
+              "annual_break_even": 0.0,
+              "capital_to_cover_at_5pp": 0.0,
+              "annual_gap_for_owner_goal": 0.05
+            },
+            "time_adjusted": {
+              "recurring": 5164.513987282422,
+              "setup": 0,
+              "value": -3857.401774461854,
+              "including_setup": -3857.401774461854,
+              "annual_break_even": 0.65,
+              "capital_to_cover_at_5pp": 13000.0,
+              "annual_gap_for_owner_goal": 0.7000000000000001
+            }
+          },
+          "cagr_gap": 0.07436844576238677,
+          "terminal_gap": 1307.1122128205682,
+          "annual_mean_gap_ci95": [
+            -0.011057756387280281,
+            0.16024744009322367
+          ]
+        }
+      }
+    },
+    "bills": {
+      "nav": 1252.6433092434684,
+      "cagr": 0.02875616524607394,
+      "vol": 0.0018159055759069758,
+      "drawdown": -2.4998529436500373e-06,
+      "es05": 7.472541466987338e-07,
+      "beta": 0.0,
+      "proxy_loadings": {
+        "market": 0.0,
+        "momentum": 0.0,
+        "quality": 0.0,
+        "value": 0.0
+      },
+      "sharpe": null,
+      "fees": 0.0,
+      "turnover": 0.0,
+      "exposure": 0.0,
+      "peak_instrument_weight": 0.0,
+      "stressed_nav": 1252.6433092434684,
+      "relative": {
+        "VTI": {
+          "extra_15min_week_at_50usd_hour": {
+            "cash": {
+              "recurring": 0.0,
+              "setup": 0,
+              "value": -1806.1397108214398,
+              "including_setup": -1806.1397108214398,
+              "annual_break_even": 0.0,
+              "capital_to_cover_at_5pp": 0.0,
+              "annual_gap_for_owner_goal": 0.05
+            },
+            "time_adjusted": {
+              "recurring": 5164.513987282422,
+              "setup": 0,
+              "value": -6970.653698103862,
+              "including_setup": -6970.653698103862,
+              "annual_break_even": 0.65,
+              "capital_to_cover_at_5pp": 13000.0,
+              "annual_gap_for_owner_goal": 0.7000000000000001
+            }
+          },
+          "cagr_gap": -0.12233737553489266,
+          "terminal_gap": -1806.1397108214398,
+          "annual_mean_gap_ci95": [
+            -0.24913852698132286,
+            -0.007112488265751105
+          ]
+        },
+        "SP500TR": {
+          "extra_15min_week_at_50usd_hour": {
+            "cash": {
+              "recurring": 0.0,
+              "setup": 0,
+              "value": -1934.5412849489787,
+              "including_setup": -1934.5412849489787,
+              "annual_break_even": 0.0,
+              "capital_to_cover_at_5pp": 0.0,
+              "annual_gap_for_owner_goal": 0.05
+            },
+            "time_adjusted": {
+              "recurring": 5164.513987282422,
+              "setup": 0,
+              "value": -7099.0552722314005,
+              "including_setup": -7099.0552722314005,
+              "annual_break_even": 0.65,
+              "capital_to_cover_at_5pp": 13000.0,
+              "annual_gap_for_owner_goal": 0.7000000000000001
+            }
+          },
+          "cagr_gap": -0.1283102121478703,
+          "terminal_gap": -1934.5412849489787,
+          "annual_mean_gap_ci95": [
+            -0.2506424188510662,
+            -0.01763057640117764
+          ]
+        },
+        "MTUM": {
+          "extra_15min_week_at_50usd_hour": {
+            "cash": {
+              "recurring": 0.0,
+              "setup": 0,
+              "value": -1546.2482226752338,
+              "including_setup": -1546.2482226752338,
+              "annual_break_even": 0.0,
+              "capital_to_cover_at_5pp": 0.0,
+              "annual_gap_for_owner_goal": 0.05
+            },
+            "time_adjusted": {
+              "recurring": 5164.513987282422,
+              "setup": 0,
+              "value": -6710.762209957656,
+              "including_setup": -6710.762209957656,
+              "annual_break_even": 0.65,
+              "capital_to_cover_at_5pp": 13000.0,
+              "annual_gap_for_owner_goal": 0.7000000000000001
+            }
+          },
+          "cagr_gap": -0.10954497417760312,
+          "terminal_gap": -1546.2482226752338,
+          "annual_mean_gap_ci95": [
+            -0.2659894050683022,
+            0.018883078964702284
+          ]
+        },
+        "trend": {
+          "extra_15min_week_at_50usd_hour": {
+            "cash": {
+              "recurring": 0.0,
+              "setup": 0,
+              "value": -627.4290721284106,
+              "including_setup": -627.4290721284106,
+              "annual_break_even": 0.0,
+              "capital_to_cover_at_5pp": 0.0,
+              "annual_gap_for_owner_goal": 0.05
+            },
+            "time_adjusted": {
+              "recurring": 5164.513987282422,
+              "setup": 0,
+              "value": -5791.943059410833,
+              "including_setup": -5791.943059410833,
+              "annual_break_even": 0.65,
+              "capital_to_cover_at_5pp": 13000.0,
+              "annual_gap_for_owner_goal": 0.7000000000000001
+            }
+          },
+          "cagr_gap": -0.053941766385483536,
+          "terminal_gap": -627.4290721284106,
+          "annual_mean_gap_ci95": [
+            -0.13597656701401153,
+            0.01753159336411726
+          ]
+        }
+      }
+    },
+    "trend": {
+      "nav": 1880.072381371879,
+      "cagr": 0.08269793163155748,
+      "vol": 0.13054795192849802,
+      "drawdown": -0.2650476783176013,
+      "es05": -0.021037878421453247,
+      "beta": 0.4498613131834641,
+      "proxy_loadings": {
+        "market": 0.41230817837986,
+        "momentum": 0.09135335025558035,
+        "quality": 0.019876393853907437,
+        "value": -0.24067381462151954
+      },
+      "sharpe": 0.45791482608755774,
+      "fees": 23.37735357282162,
+      "turnover": 2.138469538731427,
+      "exposure": 0.8003003003003003,
+      "peak_instrument_weight": 1.0,
+      "stressed_nav": 1832.7412905050899,
+      "relative": {
+        "VTI": {
+          "extra_15min_week_at_50usd_hour": {
+            "cash": {
+              "recurring": 0.0,
+              "setup": 0,
+              "value": -1178.7106386930293,
+              "including_setup": -1178.7106386930293,
+              "annual_break_even": 0.0,
+              "capital_to_cover_at_5pp": 0.0,
+              "annual_gap_for_owner_goal": 0.05
+            },
+            "time_adjusted": {
+              "recurring": 5164.513987282422,
+              "setup": 0,
+              "value": -6343.224625975451,
+              "including_setup": -6343.224625975451,
+              "annual_break_even": 0.65,
+              "capital_to_cover_at_5pp": 13000.0,
+              "annual_gap_for_owner_goal": 0.7000000000000001
+            }
+          },
+          "cagr_gap": -0.06839560914940912,
+          "terminal_gap": -1178.7106386930293,
+          "annual_mean_gap_ci95": [
+            -0.15933173152526425,
+            0.022355072157543662
+          ]
+        },
+        "SP500TR": {
+          "extra_15min_week_at_50usd_hour": {
+            "cash": {
+              "recurring": 0.0,
+              "setup": 0,
+              "value": -1307.1122128205682,
+              "including_setup": -1307.1122128205682,
+              "annual_break_even": 0.0,
+              "capital_to_cover_at_5pp": 0.0,
+              "annual_gap_for_owner_goal": 0.05
+            },
+            "time_adjusted": {
+              "recurring": 5164.513987282422,
+              "setup": 0,
+              "value": -6471.62620010299,
+              "including_setup": -6471.62620010299,
+              "annual_break_even": 0.65,
+              "capital_to_cover_at_5pp": 13000.0,
+              "annual_gap_for_owner_goal": 0.7000000000000001
+            }
+          },
+          "cagr_gap": -0.07436844576238677,
+          "terminal_gap": -1307.1122128205682,
+          "annual_mean_gap_ci95": [
+            -0.16024744009322364,
+            0.011057756387280291
+          ]
+        },
+        "MTUM": {
+          "extra_15min_week_at_50usd_hour": {
+            "cash": {
+              "recurring": 0.0,
+              "setup": 0,
+              "value": -918.8191505468233,
+              "including_setup": -918.8191505468233,
+              "annual_break_even": 0.0,
+              "capital_to_cover_at_5pp": 0.0,
+              "annual_gap_for_owner_goal": 0.05
+            },
+            "time_adjusted": {
+              "recurring": 5164.513987282422,
+              "setup": 0,
+              "value": -6083.333137829245,
+              "including_setup": -6083.333137829245,
+              "annual_break_even": 0.65,
+              "capital_to_cover_at_5pp": 13000.0,
+              "annual_gap_for_owner_goal": 0.7000000000000001
+            }
+          },
+          "cagr_gap": -0.05560320779211958,
+          "terminal_gap": -918.8191505468233,
+          "annual_mean_gap_ci95": [
+            -0.18261930395952733,
+            0.044811485731567104
+          ]
+        }
+      }
+    },
+    "balanced": {
+      "nav": 2113.6202849353695,
+      "cagr": 0.09877187305319635,
+      "vol": 0.11487207686268087,
+      "drawdown": -0.21205132434933502,
+      "es05": -0.01721525463403913,
+      "beta": 0.5680077766516405,
+      "proxy_loadings": {
+        "market": 0.5586407475954456,
+        "momentum": -0.03153756450501467,
+        "quality": 0.028508364982610678,
+        "value": -0.08610126713024122
+      },
+      "sharpe": 0.6318737531746382,
+      "fees": 3.7180691824545447,
+      "turnover": 0.3543007161628156,
+      "exposure": 0.9994994994994995,
+      "peak_instrument_weight": 0.6409170461120612,
+      "stressed_nav": 2104.715305003617,
+      "relative": {
+        "VTI": {
+          "extra_15min_week_at_50usd_hour": {
+            "cash": {
+              "recurring": 0.0,
+              "setup": 0,
+              "value": -945.1627351295388,
+              "including_setup": -945.1627351295388,
+              "annual_break_even": 0.0,
+              "capital_to_cover_at_5pp": 0.0,
+              "annual_gap_for_owner_goal": 0.05
+            },
+            "time_adjusted": {
+              "recurring": 5164.513987282422,
+              "setup": 0,
+              "value": -6109.676722411961,
+              "including_setup": -6109.676722411961,
+              "annual_break_even": 0.65,
+              "capital_to_cover_at_5pp": 13000.0,
+              "annual_gap_for_owner_goal": 0.7000000000000001
+            }
+          },
+          "cagr_gap": -0.05232166772777025,
+          "terminal_gap": -945.1627351295388,
+          "annual_mean_gap_ci95": [
+            -0.11104923435062741,
+            -0.004205243288466167
+          ]
+        },
+        "SP500TR": {
+          "extra_15min_week_at_50usd_hour": {
+            "cash": {
+              "recurring": 0.0,
+              "setup": 0,
+              "value": -1073.5643092570776,
+              "including_setup": -1073.5643092570776,
+              "annual_break_even": 0.0,
+              "capital_to_cover_at_5pp": 0.0,
+              "annual_gap_for_owner_goal": 0.05
+            },
+            "time_adjusted": {
+              "recurring": 5164.513987282422,
+              "setup": 0,
+              "value": -6238.078296539499,
+              "including_setup": -6238.078296539499,
+              "annual_break_even": 0.65,
+              "capital_to_cover_at_5pp": 13000.0,
+              "annual_gap_for_owner_goal": 0.7000000000000001
+            }
+          },
+          "cagr_gap": -0.0582945043407479,
+          "terminal_gap": -1073.5643092570776,
+          "annual_mean_gap_ci95": [
+            -0.11078051725593067,
+            -0.013005566672056688
+          ]
+        },
+        "MTUM": {
+          "extra_15min_week_at_50usd_hour": {
+            "cash": {
+              "recurring": 0.0,
+              "setup": 0,
+              "value": -685.2712469833327,
+              "including_setup": -685.2712469833327,
+              "annual_break_even": 0.0,
+              "capital_to_cover_at_5pp": 0.0,
+              "annual_gap_for_owner_goal": 0.05
+            },
+            "time_adjusted": {
+              "recurring": 5164.513987282422,
+              "setup": 0,
+              "value": -5849.785234265755,
+              "including_setup": -5849.785234265755,
+              "annual_break_even": 0.65,
+              "capital_to_cover_at_5pp": 13000.0,
+              "annual_gap_for_owner_goal": 0.7000000000000001
+            }
+          },
+          "cagr_gap": -0.03952926637048071,
+          "terminal_gap": -685.2712469833327,
+          "annual_mean_gap_ci95": [
+            -0.15157906857379694,
+            0.04088741831433099
+          ]
+        },
+        "trend": {
+          "extra_15min_week_at_50usd_hour": {
+            "cash": {
+              "recurring": 0.0,
+              "setup": 0,
+              "value": 233.54790356349054,
+              "including_setup": 233.54790356349054,
+              "annual_break_even": 0.0,
+              "capital_to_cover_at_5pp": 0.0,
+              "annual_gap_for_owner_goal": 0.05
+            },
+            "time_adjusted": {
+              "recurring": 5164.513987282422,
+              "setup": 0,
+              "value": -4930.966083718931,
+              "including_setup": -4930.966083718931,
+              "annual_break_even": 0.65,
+              "capital_to_cover_at_5pp": 13000.0,
+              "annual_gap_for_owner_goal": 0.7000000000000001
+            }
+          },
+          "cagr_gap": 0.01607394142163887,
+          "terminal_gap": 233.54790356349054,
+          "annual_mean_gap_ci95": [
+            -0.049491471399889075,
+            0.07833287632756956
+          ]
+        }
+      }
+    },
+    "factor": {
+      "nav": 2861.8761787129165,
+      "cagr": 0.14149382898717455,
+      "vol": 0.19315829398775972,
+      "drawdown": -0.3545699957454318,
+      "es05": -0.028948790599711532,
+      "beta": 0.970546597451223,
+      "proxy_loadings": {
+        "market": 1.0027674930279187,
+        "momentum": 0.32196338170148314,
+        "quality": 0.16812723683236985,
+        "value": 0.321158850564372
+      },
+      "sharpe": 0.6365598424244309,
+      "fees": 1.6951770765289274,
+      "turnover": 0.17445204338182366,
+      "exposure": 0.9994994994994995,
+      "peak_instrument_weight": 0.3855141318899294,
+      "stressed_nav": 2855.9361809178326,
+      "relative": {
+        "VTI": {
+          "extra_15min_week_at_50usd_hour": {
+            "cash": {
+              "recurring": 0.0,
+              "setup": 0,
+              "value": -196.90684135199172,
+              "including_setup": -196.90684135199172,
+              "annual_break_even": 0.0,
+              "capital_to_cover_at_5pp": 0.0,
+              "annual_gap_for_owner_goal": 0.05
+            },
+            "time_adjusted": {
+              "recurring": 5164.513987282422,
+              "setup": 0,
+              "value": -5361.420828634414,
+              "including_setup": -5361.420828634414,
+              "annual_break_even": 0.65,
+              "capital_to_cover_at_5pp": 13000.0,
+              "annual_gap_for_owner_goal": 0.7000000000000001
+            }
+          },
+          "cagr_gap": -0.009599711793792043,
+          "terminal_gap": -196.90684135199172,
+          "annual_mean_gap_ci95": [
+            -0.03673908984065235,
+            0.01801542468612317
+          ]
+        },
+        "SP500TR": {
+          "extra_15min_week_at_50usd_hour": {
+            "cash": {
+              "recurring": 0.0,
+              "setup": 0,
+              "value": -325.3084154795306,
+              "including_setup": -325.3084154795306,
+              "annual_break_even": 0.0,
+              "capital_to_cover_at_5pp": 0.0,
+              "annual_gap_for_owner_goal": 0.05
+            },
+            "time_adjusted": {
+              "recurring": 5164.513987282422,
+              "setup": 0,
+              "value": -5489.822402761953,
+              "including_setup": -5489.822402761953,
+              "annual_break_even": 0.65,
+              "capital_to_cover_at_5pp": 13000.0,
+              "annual_gap_for_owner_goal": 0.7000000000000001
+            }
+          },
+          "cagr_gap": -0.015572548406769693,
+          "terminal_gap": -325.3084154795306,
+          "annual_mean_gap_ci95": [
+            -0.039833486971981406,
+            0.012945846110119813
+          ]
+        },
+        "MTUM": {
+          "extra_15min_week_at_50usd_hour": {
+            "cash": {
+              "recurring": 0.0,
+              "setup": 0,
+              "value": 62.984646794214314,
+              "including_setup": 62.984646794214314,
+              "annual_break_even": 0.0,
+              "capital_to_cover_at_5pp": 0.0,
+              "annual_gap_for_owner_goal": 0.05
+            },
+            "time_adjusted": {
+              "recurring": 5164.513987282422,
+              "setup": 0,
+              "value": -5101.529340488208,
+              "including_setup": -5101.529340488208,
+              "annual_break_even": 0.65,
+              "capital_to_cover_at_5pp": 13000.0,
+              "annual_gap_for_owner_goal": 0.7000000000000001
+            }
+          },
+          "cagr_gap": 0.0031926895634974972,
+          "terminal_gap": 62.984646794214314,
+          "annual_mean_gap_ci95": [
+            -0.06695995895452374,
+            0.05356100226090103
+          ]
+        },
+        "trend": {
+          "extra_15min_week_at_50usd_hour": {
+            "cash": {
+              "recurring": 0.0,
+              "setup": 0,
+              "value": 981.8037973410376,
+              "including_setup": 981.8037973410376,
+              "annual_break_even": 0.0,
+              "capital_to_cover_at_5pp": 0.0,
+              "annual_gap_for_owner_goal": 0.05
+            },
+            "time_adjusted": {
+              "recurring": 5164.513987282422,
+              "setup": 0,
+              "value": -4182.710189941385,
+              "including_setup": -4182.710189941385,
+              "annual_break_even": 0.65,
+              "capital_to_cover_at_5pp": 13000.0,
+              "annual_gap_for_owner_goal": 0.7000000000000001
+            }
+          },
+          "cagr_gap": 0.05879589735561708,
+          "terminal_gap": 981.8037973410376,
+          "annual_mean_gap_ci95": [
+            -0.0298796142219427,
+            0.14696816066231536
+          ]
+        }
+      }
+    }
+  }
+}

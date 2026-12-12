@@ -1,5 +1,8 @@
 # Independent review and corrective actions
 
+## ECON-01 · engineering self-review, Dec 12
+Single-name ranks disagree across share classes. Require issuer reconciliation and retain both raw observations. Truncated Nasdaq series excluded. CLI authentication did not establish requested model or quota. Preserved NO_INFERENCE. No capital approval. A 252-session forecast exceeded the default XNYS calendar, so extend only forecast date validation. Four isolated draft checks reached Dec 15 2027 with the timing gate mocked in memory. All four genuine weekend attempts refused. No drafts persisted as decisions. Historical paths reconciled to direct hold calculations and repeated byte-identically. Costs reconcile separately including setup. Experiment lookup returned three records. Next independent review must verify the first registered prior book, receipt and subsequent daily mark.
+
 ## Lifecycle v1 · engineering review · Dec 12
 One decision per day conflated valuation with execution. New version binds receipts per batch and requires verified daily marks separately. First replay caught a missing forecast claim. Explicitly recorded the scripted direction. A later income check used the gross row before assignment, corrected before verification. Private read protection blocked sandbox paths with placeholder Git ancestors. Reran on the authorized private host with guards intact.
 
