@@ -1,5 +1,10 @@
 # Development state
 
+## Current · AI-20261212-01 · 13:01 UTC
+[Plan and feedback](research/AI-2026-12-12.md) BLOCKED. No verified actual Astra/effort, independent approval, registration or externally verified AI decision stream. $0 allocated. Two isolated sets of five daily-v1 records validated privately, including AI-CHECK-20261212. Accounting replay PASS, nine historical transitions, no investor or prospective result. [Review](REVIEWS.md) and [protocol](research/PAPER-V2.md). December pilot unchanged.
+
+Next obtain a signed mandate and verify model and receipt provenance before a future XNYS funding open. Refresh the watch independently on Dec 14 and check the Dec 16 EIA release. Never backdate. Matched owner histories and funded instructions remain separate inputs. Older dated checkpoints below retain their original context.
+
 Checkpoint 2026-12-12 (Asia/Taipei). Evidence anchor ddad648d8b95b02da8fba4cc10506078f1bad46d. This file describes verified evidence, not live status; refresh Git and Actions before resuming.
 
 Mode: RESEARCH / READ_ONLY. No live authorization. No recurring schedule. Main remains untouched by this documentation update.

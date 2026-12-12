@@ -1,0 +1,35 @@
+# Paper trading & evaluation protocol v2
+
+The [AI Portfolio v1 mandate](AI-PORTFOLIO-1.md) is the primary experiment. Estimate the value of the complete decision process, including discovery, allocation, abstention and revisions. DISC-01-A tests a restricted veto. Keep it and all failed rules as separate controls.
+
+## Launch gate and clock
+
+1. Independently review the mandate, [prior evidence](R0-evidence.md), methodology, universe, costs, downside, comparator choices, model attestation and source availability. Record reviewer, scope, conflicts, signed disposition and time. A code review or passing CI supplies no investment authorization.
+2. Before the funding session opens, register exact code and policy hashes, approved model and effort, cohort IDs, $1,000 per arm, controls, data conventions, risk limits, start, every reporting prefix and first 252-return review. No reset at review. No proof of alpha required to start. A new version needs a new receipt. No automatic promotion.
+3. On demand after each XNYS close, validate sources, corporate actions, publication time and prior books. Review all positions and screen alternatives. Before the next open seal the packet, decision record, pending ledger digest and independent acceptance time. Record actual provider/model/effort. Unauthenticated, missing or late decisions are gaps. A signed HOLD or WAIT is a real decision.
+4. After the target close, independently verify prior evidence and data availability before the following open. Accrue existing positions and bills, then fill eligible USD amounts at the model close, deduct fees and value. Store close, raw price, publication and processing times separately. No same-packet fill, limit interpolation or retroactive recovery. A missed observation stops the continuous series for review. Retain its last mark and count all gaps against expected sessions.
+5. Persist daily-v1 plan, ledger, performance, registry and feedback privately under one run ID. Keep separate IDs for historical, pending, forward and investor evidence. No owner records in Git. An unlaunched cohort has no NAV.
+
+## A · net portfolio
+
+Return-seeking. Primary net TWR minus S&P 500 TR. Also require comparison with monthly 60/40, risk-matched SPY, bills and available synchronized prior versions and actual IBKR TWR. Keep all days. Report wealth, excess by arm, drawdown, annualized volatility, Sharpe over bills, exposure, costs and coverage. Show MWR separately for investor experience. Distinguish frictionless index and investable alternatives. Beta uses the intended post-trade mix at prior marks. Execute the two tradeable controls first at the same next close, then daily for beta and first session of each month for 60/40.
+
+Proposed review limits, subject to approval: primary excess and its paired 95% lower bound above zero, IR ≥ 0, annual tracking error ≤ 20%, drawdown ≤ 25%, daily worst-5% mean loss ≤ 5%. These are risk review triggers, not stops. Use existing 21-session block diagnostics, require ≥252 returns and full coverage for formal review. Even passing these filters cannot establish skill across multiple versions. Examine other controls and multiplicity before inference. Future defensive mandates preregister their own loss and return tradeoffs.
+
+## B · decision quality
+
+For every material idea freeze ID, parent, cutoff and timestamp, sources and opposing evidence, thesis, scenarios, horizon, entry, allocation, funding, alternative, invalidation and exit. Join actual modeled price, amount, costs and later decisions by digest. Record next-session portfolio gap after the target and separately track the frozen thesis window. For WAIT or rejects use next eligible close to the first close after the declared event, or 21 sessions if no event. Freeze an expiry and mark unavailable outcomes missing.
+
+Compare selection with equal dollars in the frozen substitute at identical times, sizing with the same trade at half size, timing with one session later and exit with holding to the original horizon. Keep unused capital in bills, apply identical fees, enforce feasibility and mark truncated comparisons pending. These are overlapping diagnostics. Never sum them. Measure cycle P&L including distributions and fees divided by gross purchases including entry fees, contribution as net dollars / initial wealth for A, and market and IBKR TWR from entry through exit. For staggered capital also compare matched deployments. Keep open positions marked. The cycle module's reserved-equity denominator differs from deployed capital.
+
+## C · owner impact
+
+Use the existing [matched intervention contract](PERFORMANCE.md) with authorized combined holdings, dates, valuation, income, contributions, withdrawals and identical non-intervention instructions. Reconcile every transfer and fund each intervention by named cash or sale proceeds. Compare net wealth, TWR, concentration, volatility and drawdown. No inference from A. Missing history or instructions blocks this comparison only. B here denotes decision diagnosis, separate from the legacy performance API's level B incumbent pairing.
+
+Daily review covers all arms. At each close of a cycle revisit the original evidence and alternatives. Weekly identify the earliest process failure or genuine uncertainty. Monthly review total returns, risk and versions. Report 30/90/180 calendar days descriptively at the next session. Change one hypothesis at a time prospectively, keep the old portfolio intact and run both on matched new dates. Two to three tactical ideas per month is a research objective only.
+
+## Operating the Python path
+
+Use [pending_paper and settle](../src/inv/daily/agent.py) with the external trusted runtime. Start from funded(plan) only after registration. Archive pending_paper(previous, decision) before open. Supply settle with the registered Plan prefix and pin, pending Paper, and validated USD gross factors indexed by consecutive XNYS dates from 251 sessions before funding through the target. Include SPY, IEF, cash, sp500_tr and every held or traded symbol. Use split-adjusted prices and ex-date income. Optional references must match registered bindings. Trust.accepted verifies the signed plan, model, cutoff, packet and sealed prior book. Trust.published verifies the original price and action records and unchanged prefixes. Trust.verify authenticates the resulting evaluation as in the existing evaluator. Never use a local self-issued receipt. The first interval returns books only. From interval two archive Result with its prior decision feedback. Retain all benchmark paths and raw betas. No broker connection.
+
+[Offline example](portfolio_v1.py) runs with `python research/portfolio_v1.py` from the repository root. Supply the [discovery cache](DISCOVERY-01.md) for SPY, XLE, IEF and IWD and .research/agent1/{%5ESP500TR,DTB3} with [Yahoo chart](https://finance.yahoo.com/quote/%5ESP500TR/history/) daily JSON from Jan 2025 through Dec 11 2026 and [FRED CSV](https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3). This script cannot launch or write a forward series.

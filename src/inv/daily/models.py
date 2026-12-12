@@ -111,7 +111,7 @@ class Artifact(Record):
 
 
 class InvestmentPlan(Artifact):
-    status: Literal["BLOCKED", "HOLD", "WAIT"]
+    status: Literal["BLOCKED", "HOLD", "WAIT", "BUY", "SELL"]
     decisions: tuple[OrderIntent, ...]
 
 
@@ -146,7 +146,7 @@ class Registry(Artifact):
 
 
 class Feedback(Artifact):
-    status: Literal["BLOCKED", "WAIT", "HOLD"]
+    status: Literal["BLOCKED", "WAIT", "HOLD", "BUY", "SELL"]
     decision_hashes: tuple[str, ...]
     outcomes: tuple[str, ...]
     prior_outcomes: tuple[str, ...]
