@@ -13,3 +13,6 @@ description: Review a change to this repository before merging, especially finan
 
 ## Lifecycle changes
 Check zero-order days, independent batch receipts, cash before sale proceeds, fee-inclusive basis and daily ledger identities. Verify the shorter replay prefix, immutable parent and packet links, and an original forecast pending after exit. Keep actual IBKR separate from owner twins. Confirm unshared Drive destination and compare downloaded bytes with the pinned originals. Never copy private paths, IDs or signed URLs to Git or CI.
+
+## Minimum lab
+Compare against passive and simple active controls. Verify dated issuer membership and class aggregation before ranking. Check shared risk and uncertainty, net NAV versus separate incremental setup and recurring costs, break-even capital and time. Distinguish model catalog checks from authenticated answers. Require exact entitlement, usage authority and independent registration. Verify capture works with no model.

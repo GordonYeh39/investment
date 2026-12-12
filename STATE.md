@@ -1,5 +1,9 @@
 # Development state
 
+## Latest · Dec 12 2026 · minimum lab
+[ECON-01](research/ECON-01.md) locked a7894f6 after main e295a0d. PASS 122 tests, lint, formatting, synthetic daily review and 11 historical paths reproduced twice. FAIL comparable-risk five-point evidence. Saturday 14:37:03 UTC interim 314 captured, missing portfolio and indicative premarket. Dec 11 outcome retrieved 14:37:24 with 55 records. Seven further private Drive byte readbacks matched including two manifests, both packets, screen, options and model probe. No automated sync.
+BLOCKED exact runtime and quota, historical leadership inputs and personal benchmarks. PENDING independent review, registration and timely receipts. No new funded arms or AI inference. Next Dec 14 08:40 NY collect, freeze before 09:00 and capture the close independently. No scheduled job.
+
 ## Latest · 2026-12-12 UTC · unified lifecycle
 [Operational report](research/LIFECYCLE.md). Two new Saturday interim captures for Dec 14 and two Dec 11 outcome versions were uploaded to separate unshared Drive date partitions. All four source files downloaded byte-identical. Latest 14:28:20 UTC packet has 313 records and two gaps. Latest outcome 14:28:40, 55 records. No automatic replication. Nine-session reconstructed replay, five fills, $993.4164 NAV, two matured and two pending forecasts. Repeated archive reads verified. No AI inference or forward trades.
 

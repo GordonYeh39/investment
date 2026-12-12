@@ -1,5 +1,10 @@
 # Development and research plan — v0.5
 
+## Current priority · minimum lab
+1. Run the [on-demand steps](research/ECON-01.md) Dec 14. Archive premarket and close regardless of funding or AI.
+2. Independently review synchronized SPY and MTUM controls, receipt authority and funding. Maintain passive/DCA, simple rules, factor blends, assisted and autonomous challengers as competing alternatives. No AI prerequisite for deterministic arms.
+3. Continue annual issuer data verification and approved runtime access independently. Weekly log minutes, gaps and costs. Target ≤15 minutes oversight. Review monthly, with descriptive 30/90/180-day checkpoints. Freeze any change as a new arm. Prefer the cheaper credible alternative on ties. Earlier priorities below are context.
+
 ## Current priority · daily continuity and lifecycle
 Use [life-v1](research/LIFECYCLE.md) for new multi-order cohorts. Collect even with zero decisions. Preserve date indexes and verify private Drive copies. Before activation independently review revised batch mandate, authenticated provider and receipt binding. Next evidence is the Dec 14 premarket freeze and later independent close. No timer authorized.
 

@@ -1,12 +1,15 @@
 # Agent operating contract
 
+## Governing objective · low-cost research lab
+[ECON-01](research/ECON-01.md) supersedes earlier AI-first priorities. Maximize long-run risk-adjusted incremental wealth after trading, system and labor costs. Keep passive contributions as the reference. Active capital is separate and finite. Five annual points at comparable risk is an economic objective only. Maintain a credible simple champion, change one hypothesis per challenger and retire complexity without demonstrated benefit. Keep collecting without AI. Verify entitlement and costs before any model turn.
+
 ## Unified lifecycle v1
 Follow [the lifecycle contract](research/LIFECYCLE.md) for new life-v1 versions. Session counts are independent of batches, orders and fills. Preserve each packet, thesis revision, forecast window and rejected amount. Never infer intraday fills or end forecasts on sale. Check daily wealth, opportunity attribution and prediction maturity separately. Keep Drive private and verify readback before claiming persistence.
 
 ## First operational priority · preserve the information set
 Follow [Point-in-Time v1](research/POINT-IN-TIME.md). Collect independently before each XNYS session on demand. Keep source versions, observed times and gaps. Never treat publication alone as availability. Freeze once per attempt and preserve every pin. Keep outcomes and model records separate. No inference from later observations, private uploads to CI, automated schedule or paper launch by implication.
 
-## Primary direction · AI Portfolio v1
+## Optional challenger · AI Portfolio v1
 Follow [Paper v2](research/PAPER-V2.md) and the [mandate](research/AI-PORTFOLIO-1.md) ahead of older priorities. Evaluate the entire agent including discovery, allocation, revisions, cash and exits. A measures the whole portfolio, B diagnoses every material decision and C isolates funded owner impact. Preserve the older incumbent API and experiments. A blocked model never counts as WAIT. Preserve losing paths and prior versions. An engineering merge cannot approve a mandate or register paper capital.
 
 Read this file, PLAN.md, STATE.md and REVIEWS.md at the start of each task, after context compaction, and before handoff. Read VALIDATION.md and HISTORY.md for current financial semantics. Fetch the current remote branch head, inspect local changes and reconcile without discarding another agent's work. If remote access is unavailable, report the last known revision and do not claim synchronization.

@@ -24,7 +24,7 @@ def put(path, raw):
         save(path, raw)
 
 
-def index(root, day, kind, path, pin, policy=None, opportunities=(), cutoff=None):
+def index(root, day, kind, path, pin, policy=None, opportunities=(), cutoff=None, experiment=None):
     folder = partition(root, day)
     record = dict(
         day=day,
@@ -35,6 +35,8 @@ def index(root, day, kind, path, pin, policy=None, opportunities=(), cutoff=None
         opportunities=sorted(set(opportunities)),
         cutoff=cutoff,
     )
+    if experiment and experiment != policy:
+        record["experiment"] = experiment
     put(folder / (digest(record) + ".index.json"), encode(record))
 
 
@@ -48,7 +50,17 @@ def publish(root, record):
     pin = digest(record)
     path = partition(root, day) / (pin + ".json")
     put(path, encode(record))
-    index(root, day, record["kind"], path, pin, record["policy"], record["opportunities"])
+    index(
+        root,
+        day,
+        record["kind"],
+        path,
+        pin,
+        record["policy"],
+        record["opportunities"],
+        record.get("cutoff"),
+        record.get("experiment"),
+    )
     return pin
 
 
@@ -85,6 +97,7 @@ def retrieve(
     end="9999",
     opportunity=None,
     policy=None,
+    experiment=None,
     packet=None,
     cutoff=None,
     state=None,
@@ -97,6 +110,7 @@ def retrieve(
             not start <= idx["day"] <= end
             or (opportunity and opportunity not in idx["opportunities"])
             or (policy and policy != idx["policy"])
+            or (experiment and experiment != (idx.get("experiment") or idx["policy"]))
             or (packet and idx["sha256"] != packet and idx["kind"] != "reconstructed-input")
             or (cutoff and cutoff != idx["cutoff"])
         ):
@@ -110,14 +124,23 @@ def retrieve(
         else:
             for item in rec.get("predictions", []):
                 if not opportunity or item["opportunity"] == opportunity:
-                    latest[(idx["policy"], item["id"])] = item
+                    latest[(idx.get("experiment"), idx["policy"], item["id"])] = item
     yield from (p for p in latest.values() if p["state"] == state)
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("root", type=Path)
-    for field in ("start", "end", "opportunity", "policy", "packet", "cutoff", "state"):
+    for field in (
+        "start",
+        "end",
+        "opportunity",
+        "policy",
+        "experiment",
+        "packet",
+        "cutoff",
+        "state",
+    ):
         p.add_argument("--" + field, default=argparse.SUPPRESS)
     for rec in retrieve(**vars(p.parse_args())):
         print(encode(rec).decode())

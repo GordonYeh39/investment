@@ -2,9 +2,10 @@
 
 from copy import deepcopy
 from dataclasses import dataclass
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timezone, timedelta
 from typing import Literal
 
+import exchange_calendars as xc
 import numpy as np
 
 from pydantic import AwareDatetime, Field, PositiveFloat, model_validator
@@ -17,6 +18,11 @@ from inv.performance.contracts import Record, BatchProof
 from inv.performance.evaluation import evaluate, Path as ReturnPath
 from inv.performance.providers import Bundle, Reference
 from inv.prospective import CAL
+
+
+def horizon_calendar(day):
+    """Default XNYS ends about a year ahead, too soon for 252 future sessions."""
+    return xc.get_calendar("XNYS", start=day - timedelta(days=10), end=day + timedelta(days=550))
 
 
 class Forecast(Record):
@@ -85,12 +91,15 @@ class Batch(Record):
             raise ValueError("outside pre-open decision window")
         for t in self.theses:
             f = t.prediction
+            calendar = CAL if f.end <= CAL.last_session.date() else horizon_calendar(f.end)
             if (
                 t.asset not in UNIVERSE
                 or t.entry_until < t.entry_from
                 or not self.target <= f.start < f.end
-                or not CAL.is_session(f.start)
-                or not CAL.is_session(f.end)
+                or not (
+                    CAL if f.start <= CAL.last_session.date() else horizon_calendar(f.start)
+                ).is_session(f.start)
+                or not calendar.is_session(f.end)
                 or (f.interval and f.interval[1] < f.interval[0])
             ):
                 raise ValueError("invalid thesis or prediction dates")
