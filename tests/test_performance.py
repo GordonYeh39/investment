@@ -39,7 +39,7 @@ def change(obj, **values):
     return type(obj).model_validate({**obj.model_dump(), **values})
 
 
-def book(version="v2", scope="historical", values=TARGET, flows=(), weight=0.6):
+def book(version="v2", scope="historical", values=TARGET, flows=(), weight=0.6, role="candidate"):
     marks = tuple(
         PortfolioSnapshot(
             at=t,
@@ -52,6 +52,8 @@ def book(version="v2", scope="historical", values=TARGET, flows=(), weight=0.6):
         for i, (v, t) in enumerate(zip(values, TIMES))
     )
     return Book(
+        role=role,
+        risk_match_method="same fixed 60% equity budget" if role == "passive" else None,
         version=version,
         scope=scope,
         core="frozen-core",
@@ -110,11 +112,12 @@ def example(level="A", scope="historical", candidate=None):
             if b.role == "combined":
                 data = combined(b.version, references[4].data, references[5].data)
             elif b.role in {"ibkr", "robinhood"}:
-                data = book(b.version, "actual")
+                data = book(b.version, "actual", role=b.role)
             else:
                 data = book(
                     b.version,
                     "historical" if scope == "actual" else scope,
+                    role=b.role,
                     flows=candidate.external.flows if candidate else (),
                 )
         references.append(Reference(binding=b, data=data))
@@ -262,9 +265,13 @@ def test_forward_requires_complete_timely_external_attestation():
 
 
 def test_aggregate_before_normalizing():
-    left = book("left", "actual", flows=(Flow(at=TIMES[1], amount=10),))
+    left = book("left", "actual", role="ibkr", flows=(Flow(at=TIMES[1], amount=10),))
     right = book(
-        "right", "actual", values=np.array(TARGET) * 2, flows=(Flow(at=TIMES[1], amount=-10),)
+        "right",
+        "actual",
+        role="robinhood",
+        values=np.array(TARGET) * 2,
+        flows=(Flow(at=TIMES[1], amount=-10),),
     )
     aggregate = combined("both", left, right)
     assert aggregate.external.flows == ()
@@ -272,3 +279,17 @@ def test_aggregate_before_normalizing():
     assert aggregate.holdings.snapshots[0].holdings[0].value == 1800
     with pytest.raises(ValueError):
         combined("both", left, left)
+
+
+def test_misbound_sources_and_inconsistent_aggregate():
+    plan, data = example("B")
+    for index, edits, expected in [
+        (4, {"role": "robinhood"}, "provenance"),
+        (1, {"risk_match_method": "retrospective"}, "risk mandate"),
+        (6, {"external": CashFlowHistory(flows=(Flow(at=TIMES[1], amount=1),))}, "components"),
+    ]:
+        refs = list(data.references)
+        ref = refs[index]
+        refs[index] = change(ref, data=change(ref.data, **edits))
+        with pytest.raises(ValueError, match=expected):
+            run(plan, change(data, references=refs))

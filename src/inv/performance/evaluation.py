@@ -24,6 +24,7 @@ from .contracts import (
     Role,
     Scope,
 )
+from .providers import combined
 
 YEAR = 252
 BASE = 1000.0
@@ -223,12 +224,13 @@ def evaluate(
     if len(times) < 3 or times[0].date() != plan.start or times[-1].date() != plan.end:
         raise ValueError("require session endpoints and two returns")
     book = portfolios.portfolio(plan.version)
-    if book.version != plan.version or book.scope != plan.scope:
+    if book.role != "candidate" or book.version != plan.version or book.scope != plan.scope:
         raise ValueError("candidate provenance mismatch")
     digest = hashlib.sha256(pinned_digest.encode())
     digest.update(book.digest().encode())
     a = Path(book, times)
     refs = {}
+    actual = {}
     for binding in plan.cohorts:
         role = binding.role
         data = benchmarks.benchmark(binding)
@@ -242,10 +244,15 @@ def evaluate(
                 expected = "historical"
             if (
                 not isinstance(data, Book)
+                or data.role != role
                 or data.version != binding.version
                 or data.scope != expected
             ):
                 raise ValueError("benchmark provenance mismatch")
+            if role in INCUMBENTS:
+                actual[role] = data
+            if role == "passive" and data.risk_match_method != plan.profile.risk_match_method:
+                raise ValueError("passive risk mandate mismatch")
             if role == "without_ai" and (
                 not book.core or book.core != data.core or data.core != plan.core_version
             ):
@@ -262,6 +269,10 @@ def evaluate(
         ):
             raise ValueError("unmatched benchmark flows")
         refs[role] = ref
+    if actual.keys() == INCUMBENTS and actual["combined"] != combined(
+        actual["combined"].version, actual["ibkr"], actual["robinhood"]
+    ):
+        raise ValueError("combined portfolio differs from components")
     evidence = digest.hexdigest()
     if plan.scope == "forward":
         if receipts is None:

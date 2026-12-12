@@ -1,5 +1,7 @@
 # Investment research from a phone
 
+**Primary objective** — net risk-adjusted performance against a frozen alternative. [Comparison levels, private providers and reproducible checks](research/PERFORMANCE.md). Positive paper profit alone never qualifies.
+
 **Agent handoff and project control:** [AGENTS.md](AGENTS.md) · [PLAN.md](PLAN.md) · [STATE.md](STATE.md) · [REVIEWS.md](REVIEWS.md) · [RESEARCH_PRIOR_ART.md](RESEARCH_PRIOR_ART.md). Read these before development and update the checkpoint after verified work.
 
 [EXP-003 outcomes](EXP003.md) · [R0 evidence and decisions](RESEARCH_PRIOR_ART.md#research-supplements) · [Prospective protocol](FORWARD-003.md)

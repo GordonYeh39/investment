@@ -102,7 +102,11 @@ def combined(version: str, left: Book, right: Book) -> Book:
     )
 
     times = left.nav.closes
-    if left.version == right.version or left.scope != "actual" or right.scope != "actual":
+    if (
+        {left.role, right.role} != {"ibkr", "robinhood"}
+        or left.scope != "actual"
+        or right.scope != "actual"
+    ):
         raise ValueError("two distinct actual sources required")
     flows = defaultdict(float)
     for book in (left, right):
@@ -130,6 +134,7 @@ def combined(version: str, left: Book, right: Book) -> Book:
             )
         )
     return Book(
+        role="combined",
         version=version,
         scope="actual",
         currency="USD",

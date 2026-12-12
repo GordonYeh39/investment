@@ -90,6 +90,8 @@ class Plan(Record):
             raise ValueError("wrong primary for comparison level")
         if self.level == "C" and ("combined" not in roles or not self.core_version):
             raise ValueError("combined reference missing")
+        if self.level != "C" and "without_ai" in roles:
+            raise ValueError("intervention control outside level C")
         if self.scope == "actual" and (self.level != "A" or roles & {"previous", "without_ai"}):
             raise ValueError("counterfactual outcomes are simulations")
         if self.criteria.block * 2 > self.criteria.min_periods:
@@ -137,6 +139,8 @@ class NAVHistory(Record):
 
 
 class Book(Record):
+    role: Role | Literal["candidate"]
+    risk_match_method: str | None = None
     scope: Scope
     version: str
     currency: Literal["USD"]

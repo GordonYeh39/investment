@@ -39,3 +39,7 @@ The mode-0600 archive in ignored .research/history survived a workspace restart.
 December 11 data failed local validation on incomplete Cboe coverage. The [hosted attempt](https://github.com/GordonYeh39/investment/actions/runs/48885482284) recorded a stale FRED cutoff and stopped before creating any book or signal. Retry only while the next session is still unopened. Synthetic parity tests cover complete observations and gap handling. No genuine prospective performance is claimed.
 
 [Independent GitHub runner audit](https://github.com/GordonYeh39/investment/actions/runs/48885727542) fetched all five series on a separate machine, reproduced the normalized history and the legacy result, replayed from its ephemeral snapshot and passed the Backtrader and control comparison. The original ZIP stayed private. This is independent acquisition plus replay, not a transfer of private snapshot bytes.
+
+## Relative evaluation overlay
+
+Apply [the comparison protocol](research/PERFORMANCE.md) to new evaluations. Preserve original ledgers. Record each source scope and digest privately. Use the primary contrast and risk caps frozen at launch. No screen can authorize promotion. Actual investor outcomes, historical simulations and receipt-backed prospective evidence each retain separate provenance.
