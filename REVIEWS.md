@@ -70,3 +70,5 @@ R18 · History edits, late revisions, source changes below rounding precision, a
 R19 · Require Astra or stronger for consequential judgments. Preserve the failed Qwen reading fixture separately. No inference about Astra performance from that fixture. No paid API request or automatic fallback.
 
 R20 · The aggregate verdict hid simultaneous risk breaches and short samples. Reuse the existing thresholds and show each result separately. Initial regression 117/118 because the published report schema lacked checks. Regenerated with research/daily/schemas.py. All 118 passed including positive profit with relative loss and an early tracking error breach. [Timing decomposition](EXP003.md#historical-feedback) uses saved aggregates only. No signal tuning or promotion.
+
+R21 · Ruff B023 flagged the CSV parser closing over the current row. Pass the row explicitly. Ruff lint PASS, 15 focused format checks PASS, 119 tests PASS. Avoid unrelated formatting of 49 legacy files. Markdown checks cover local inline file links only.
