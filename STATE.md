@@ -1,5 +1,8 @@
 # Development state
 
+## INTEL-01 · Dec 12 2026 UTC
+From e351336. PASS [two restored projections](research/INTEL-01.md), 634 indexed rows and exact replay from private downloads. Configured ChatGPT thread returned the requested diagnostic settings. BLOCKED included-only allowance, zero model turns. No registered paper account. Owner permitted a single zero-additional-cost diagnostic and submission of controls, conditional on independent registration. Review request recorded privately. Next Dec 14 08:40 New York freeze with --controls, project, then independently collect the close. No automation or new spend.
+
 ## Dec 12 2026 · [OPS-01](research/OPS-01.md)
 From 5f87400 and 0ee71a2. Proxy lock 322d1fa. PASS nine historical session prefixes each for four arms, unchanged ECON-01 outputs, 57 Dec 11 outcome records retrieved 15:14:34 UTC and 316 Saturday interim records at 15:15:20 with two gaps. Restored 16 prior Drive files and six new ones. Verified new manifests and payload hashes. No forward decisions, forecasts or NAV. FAIL evidence for comparable-risk five points. BLOCKED AI-v1 and exact leadership panel. PENDING unsigned four-arm proposal, independent reviewer, receipt authority and authenticated funding close. No active schedule. Dec 14 08:40 New York collect with --controls. No new probe without changed access.
 

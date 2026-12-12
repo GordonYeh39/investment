@@ -19,3 +19,6 @@ Compare against passive and simple active controls. Verify dated issuer membersh
 
 ## Operational handoff
 Run [OPS-01](../../../research/OPS-01.md) replay and regenerate unsigned prefixes on the exact reviewed commit. Keep reference-only symbols outside the AI mandate. Verify direct Drive folder listing, manifests and payload hashes. Report absent decisions and marks as gaps. Check estimand labels and token assumptions. A catalog entry never verifies inference or included allowance.
+
+## Research input
+Verify [INTEL-01](../../../research/INTEL-01.md) packet, projection and input digests on restore. Check time cutoffs, private exclusions, changed and opposing evidence. Exercise malformed answer, invalid citation and reroute failures offline. Separate configured thread, requested turn and validated output. Never enable an overage to complete a test.

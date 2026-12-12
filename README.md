@@ -1,5 +1,7 @@
 # Investment research from a phone
 
+[Organized evidence and compact research input](research/INTEL-01.md) · Private on-demand operation. Model turn blocked on billing assurance.
+
 [On-demand steps and unsigned registration](research/OPS-01.md) · Use the controls flag for VTI and QQQ observations. No authorized launch.
 
 [Minimum research lab](research/ECON-01.md) · Historical comparisons, costs, model access and on-demand operating steps.
