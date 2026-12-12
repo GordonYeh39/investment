@@ -36,3 +36,5 @@ Use [the daily contract](research/daily/README.md) and [exporter boundary](resea
 
 ## Current priority · supersedes joint daily prerequisites
 Start from authorized read-only current values and timely public data. Produce one useful private plan even without history. Never treat a current indication as a settled close. Track A standalone, B each incumbent and C combined intervention independently. Do not share opening states, receipts or outcomes between experiments. Preserve the five-artifact fixture as a regression only. Focus review on credible evidence that changes today's decision. Defer infrastructure, broad searches and peripheral tests. No private inputs or plans in Git, CI or logs.
+
+For model-assisted research follow [the blind protocol](research/BLIND.md). Keep calculations and outcomes outside model context. Never count anonymization, a claimed training cutoff or a retrospective model run as prospective evidence. Record abstentions, failed controls and incremental benefit vs the same deterministic decision.

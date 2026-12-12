@@ -1,0 +1,247 @@
+{
+  "scope": "historical reading test only",
+  "sources": {
+    "AAPL": "8c1952a38e89ce43278253531b5c2666054ac9ce4e7e228c24d8aff2ae4b3370",
+    "MSFT": "cc0625b8aecb4bcb1bba694b17cce60703939eec79c66e6d1617d851f7362a3c",
+    "SPY": "31e00908ec8aa60d5310082ceb6d7695659931471e35bc430f40c62ce7723995",
+    "answers.json": "9d7459f56838dbd0a436f52f0e4bff60522e5fa5921debb2f58382dbf810c55c",
+    "checkbills": "d0132be9768ad57c18a6c6a1f395ff6dfb524ab13cdbfd838992aeaff6d913e5"
+  },
+  "model": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "months": 12,
+  "valid_pairs": 12,
+  "consistent": 0,
+  "swap_failures": 12,
+  "raw_correct": 12,
+  "agreement": 0,
+  "cases": [
+    {
+      "entry": "2025-01-02",
+      "exit": "2025-02-03",
+      "answers": [
+        "B",
+        "B"
+      ],
+      "selected": "BLOCKED",
+      "rule": "AAPL",
+      "valid": true,
+      "agreement": false,
+      "control_net": -0.06682622765386015,
+      "control_vs_spy": -0.08724162668640967,
+      "control_vs_equal": -0.023282442958227734,
+      "net": null,
+      "vs_python": null,
+      "vs_spy": null,
+      "vs_equal": null
+    },
+    {
+      "entry": "2025-02-03",
+      "exit": "2025-03-03",
+      "answers": [
+        "B",
+        "B"
+      ],
+      "selected": "BLOCKED",
+      "rule": "AAPL",
+      "valid": true,
+      "agreement": false,
+      "control_net": 0.04300380203873089,
+      "control_vs_spy": 0.06837538838441248,
+      "control_vs_equal": 0.04879785198895503,
+      "net": null,
+      "vs_python": null,
+      "vs_spy": null,
+      "vs_equal": null
+    },
+    {
+      "entry": "2025-03-03",
+      "exit": "2025-04-01",
+      "answers": [
+        "B",
+        "B"
+      ],
+      "selected": "BLOCKED",
+      "rule": "AAPL",
+      "valid": true,
+      "agreement": false,
+      "control_net": -0.0642185039158687,
+      "control_vs_spy": -0.026125951316949836,
+      "control_vs_equal": -0.023018150051806074,
+      "net": null,
+      "vs_python": null,
+      "vs_spy": null,
+      "vs_equal": null
+    },
+    {
+      "entry": "2025-04-01",
+      "exit": "2025-05-01",
+      "answers": [
+        "B",
+        "B"
+      ],
+      "selected": "BLOCKED",
+      "rule": "AAPL",
+      "valid": true,
+      "agreement": false,
+      "control_net": -0.04613203461359394,
+      "control_vs_spy": -0.039686370306899144,
+      "control_vs_equal": -0.07848353365564126,
+      "net": null,
+      "vs_python": null,
+      "vs_spy": null,
+      "vs_equal": null
+    },
+    {
+      "entry": "2025-05-01",
+      "exit": "2025-06-02",
+      "answers": [
+        "B",
+        "B"
+      ],
+      "selected": "BLOCKED",
+      "rule": "AAPL",
+      "valid": true,
+      "agreement": false,
+      "control_net": -0.055197431792565865,
+      "control_vs_spy": -0.11438739221206018,
+      "control_vs_equal": -0.07048951564280137,
+      "net": null,
+      "vs_python": null,
+      "vs_spy": null,
+      "vs_equal": null
+    },
+    {
+      "entry": "2025-06-02",
+      "exit": "2025-07-01",
+      "answers": [
+        "B",
+        "B"
+      ],
+      "selected": "BLOCKED",
+      "rule": "AAPL",
+      "valid": true,
+      "agreement": false,
+      "control_net": 0.028283518455291867,
+      "control_vs_spy": -0.014794090819029382,
+      "control_vs_equal": -0.017350404372428962,
+      "net": null,
+      "vs_python": null,
+      "vs_spy": null,
+      "vs_equal": null
+    },
+    {
+      "entry": "2025-07-01",
+      "exit": "2025-08-01",
+      "answers": [
+        "B",
+        "B"
+      ],
+      "selected": "BLOCKED",
+      "rule": "MSFT",
+      "valid": true,
+      "agreement": false,
+      "control_net": 0.06302779296833783,
+      "control_vs_spy": 0.05844955540074026,
+      "control_vs_equal": 0.045575001983025054,
+      "net": null,
+      "vs_python": null,
+      "vs_spy": null,
+      "vs_equal": null
+    },
+    {
+      "entry": "2025-08-01",
+      "exit": "2025-09-02",
+      "answers": [
+        "B",
+        "B"
+      ],
+      "selected": "BLOCKED",
+      "rule": "MSFT",
+      "valid": true,
+      "agreement": false,
+      "control_net": -0.03657521177002632,
+      "control_vs_spy": -0.06435425838856867,
+      "control_vs_equal": -0.0853480770997263,
+      "net": null,
+      "vs_python": null,
+      "vs_spy": null,
+      "vs_equal": null
+    },
+    {
+      "entry": "2025-09-02",
+      "exit": "2025-10-01",
+      "answers": [
+        "B",
+        "B"
+      ],
+      "selected": "BLOCKED",
+      "rule": "MSFT",
+      "valid": true,
+      "agreement": false,
+      "control_net": 0.02682856613118556,
+      "control_vs_spy": -0.01797260681983448,
+      "control_vs_equal": -0.0414777724568538,
+      "net": null,
+      "vs_python": null,
+      "vs_spy": null,
+      "vs_equal": null
+    },
+    {
+      "entry": "2025-10-01",
+      "exit": "2025-11-03",
+      "answers": [
+        "B",
+        "B"
+      ],
+      "selected": "BLOCKED",
+      "rule": "MSFT",
+      "valid": true,
+      "agreement": false,
+      "control_net": -0.007144406592834773,
+      "control_vs_spy": -0.027377333008394622,
+      "control_vs_equal": -0.029139689277246195,
+      "net": null,
+      "vs_python": null,
+      "vs_spy": null,
+      "vs_equal": null
+    },
+    {
+      "entry": "2025-11-03",
+      "exit": "2025-12-01",
+      "answers": [
+        "B",
+        "B"
+      ],
+      "selected": "BLOCKED",
+      "rule": "MSFT",
+      "valid": true,
+      "agreement": false,
+      "control_net": -0.05867858443251128,
+      "control_vs_spy": -0.052196909119556656,
+      "control_vs_equal": -0.05490522844640788,
+      "net": null,
+      "vs_python": null,
+      "vs_spy": null,
+      "vs_equal": null
+    },
+    {
+      "entry": "2025-12-01",
+      "exit": "2026-01-02",
+      "answers": [
+        "B",
+        "B"
+      ],
+      "selected": "BLOCKED",
+      "rule": "MSFT",
+      "valid": true,
+      "agreement": false,
+      "control_net": -0.030293222580050627,
+      "control_vs_spy": -0.035484611537549005,
+      "control_vs_equal": 0.007162598541397613,
+      "net": null,
+      "vs_python": null,
+      "vs_spy": null,
+      "vs_equal": null
+    }
+  ]
+}
