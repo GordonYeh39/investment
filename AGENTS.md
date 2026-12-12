@@ -28,3 +28,6 @@ Before selecting any new investment hypothesis or tuning parameters, read RESEAR
 
 ## Primary evaluation contract
 Judge net, risk-adjusted relative performance under [the evaluation contract](research/PERFORMANCE.md). Freeze version, cohort sources, primary comparison, dates and risk limits before launch. Require synchronized controls, matched initial holdings and flows for interventions, and separate historical, receipt-backed forward and actual outcomes. Absolute profit never qualifies. No automatic promotion. Keep private inputs, plans, hashes and reports outside Git and public CI. Use synthetic fixtures only for evaluation CI.
+
+## Daily Investment Pipeline v1
+Preserve versioned investment plan, paper ledger, performance report, strategy registry and feedback under one immutable run ID. Require explicit source scope, validated timestamps, separate private exporter, deterministic replay, negative-path tests and mobile summary. Never infer approval from registry inclusion. No automatic schedule or fabricated decision, mark or fill.

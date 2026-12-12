@@ -48,3 +48,5 @@ R14 · Local synthetic A/B/C PASS including +0.6% vs +1.5% failure, direct produ
 R14 · 568cf29 hosted baseline 48893675344 PASS 96. Review found that version alone could misbind incumbent roles and simultaneously supplied combined data could disagree. Added role binding, passive method check and canonical component reconciliation. 97 local tests PASS including swapped source, changed method and incorrect combined flow. Private replay repeated successfully. Synthetic engineering checks only. Authentic provider inputs, economic risk match and genuine receipts remain BLOCKED.
 
 R14 · 2026-12-12. Rechecking §22.A.9 found that reporting annual XIRR alone extrapolated short windows. A 29-day example showed 34.41% annualized vs 2.38% realized over the period. Now report period MWR and suppress annual MWR before the first anniversary. Published example, independent SciPy root and two-year closed form pass. No previously recorded investment evidence was evaluated with the new module.
+
+R15 · Open. Isolated modules lack a daily review loop. Require synchronized artifacts, provenance, repeatability and adverse-case evidence. Event signals deferred after liquidity review.

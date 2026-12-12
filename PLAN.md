@@ -35,3 +35,6 @@ T05 is now a mandatory prerequisite R0 for any new strategy or parameter search:
 
 ## 2026-12-11 UTC · relative performance amendment
 T03 priority expands to a provider-independent evaluation layer. Require A standalone vs total return, passive risk match and cash, B matched incumbent challenge, C combined portfolio with and without intervention. Freeze primary contrast and risk gates before launch. Accept only after synchronized validation, independent arithmetic checks, private runtime isolation and separate evidence provenance. [Methods](research/PERFORMANCE.md). Preserve earlier pilot versions and negative controls. This changes how incremental value is judged, without authorizing a strategy search.
+
+## 2026-12-12 · Daily Investment Pipeline v1
+Current milestone integrates T03–T05 and T07–T10 on demand. Accept a single synthetic command, five typed artifacts with one ID, byte-stable repeat, safe data failures, receipt isolation, profitable underperformance regression, private exporter schema and CI evidence. Separate private integration and forward gates remain mandatory. [Research](research/daily/R0.md).

@@ -36,3 +36,5 @@ Read the [initial decision register](PRIOR_ART_REGISTER.md) with the [cross-sour
 The [ETF convention check](research/R0-fund-conventions.md) compares issuer reports to existing inputs, with a specific SPY exception and decision implications. [Index adjudication](research/T06-source-review.md) documents the unresolved 50-year quarantine. These are data and methodology checks only.
 
 [Relative evaluation methods](research/PERFORMANCE.md) record institutional standards, attribution limits, library selection and numerical conventions.
+
+[Daily R0 register](research/daily/R0.md) adds fundamental and event-driven implementation constraints, liquidity counterevidence and five decision families.
