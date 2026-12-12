@@ -51,3 +51,6 @@ Keep the current plan and independent cohorts. First establish observable baseli
 
 ### Tactical feedback priority
 Require explicit position transitions and closed-cycle net results against the same-window actual IBKR aggregate. Keep open risk visible and DCA separate. Next bind signed fills to independently frozen decisions and verifiable borrow records before any prospective signed sleeve. Do not change the benchmark pilot.
+
+## Research checkpoint · 2026-12-12
+Prioritize the [US market decision](research/US-2026-12-12.md). Review the negative USMV result against scaled SPY before considering a shadow year. Recheck Microsoft cash conversion on the next comparable quarter. Do not expand infrastructure or optimize the failed sleeve.

@@ -1,0 +1,26 @@
+{
+  "run_id": "US-20261212-USMV-01",
+  "as_of": "2026-12-11",
+  "scope": "public research only",
+  "investment_plan": {
+    "action": "WAIT",
+    "size_usd": 0,
+    "paper_budget_usd": 1000,
+    "candidate": "USMV-01-P",
+    "status": "BLOCKED",
+    "policy": "USMV-01.md",
+    "market_report": "US-2026-12-12.md"
+  },
+  "registry": [
+    {"version":"USMV-01","family":"strategic","rule":"One annual minimum volatility ETF cycle versus SPY and volatility-scaled SPY with bills","evidence":"USMV-01.md","disposition":"REJECT","validation":"Failed historical adoption test. Preserve as a negative control."},
+    {"version":"USMV-01-P","family":"strategic","rule":"One separate 2027 shadow cycle with frozen timing and no leverage","evidence":"USMV-01.md","disposition":"DEFER","validation":"Await independent approval and receipts. No entry."},
+    {"version":"QUAL-watch-01","family":"fundamental","rule":"Quality valuation parity and lower volatility review","evidence":"US-2026-12-12.md","disposition":"DEFER","validation":"Premium to broad reference. No test run."},
+    {"version":"MSFT-watch-01","family":"fundamental","rule":"Review cash conversion after next filing","evidence":"US-2026-12-12.md","disposition":"DEFER","validation":"Cash less capex declined. No test run."}
+  ],
+  "feedback": [
+    {"stage":"selection","result":"USMV alone cleared both screen conditions. Prior market and YTD information was visible."},
+    {"stage":"historical","result":"2/10 completed years ahead of SPY, 5/10 ahead of scaled SPY. One open year. No IBKR outcome."},
+    {"stage":"attribution","result":"Lower equity volatility did not beat mechanically scaled exposure. Selection skill unproven. Do not tune."},
+    {"stage":"decision","result":"Retain existing allocation as the control. Zero new commitment. No forward evidence. Request independent review before launch."}
+  ]
+}
