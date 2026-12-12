@@ -38,3 +38,5 @@ The [ETF convention check](research/R0-fund-conventions.md) compares issuer repo
 [Relative evaluation methods](research/PERFORMANCE.md) record institutional standards, attribution limits, library selection and numerical conventions.
 
 [Daily R0 register](research/daily/R0.md) adds fundamental and event-driven implementation constraints, liquidity counterevidence and five decision families.
+
+[Current review](research/daily/CURRENT.md) narrows R0 to observable exposure, documented allocation gaps and cash opportunity cost.

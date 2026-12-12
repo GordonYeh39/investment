@@ -54,3 +54,5 @@ R15 · Open. Isolated modules lack a daily review loop. Require synchronized art
 R15 · Five synthetic artifacts validated under one ID. Repeat and tamper tests PASS, stale and mismatched inputs BLOCKED, synthetic forward boundary requires an authenticated previous ledger and plan receipts. A changed mobile renderer could collide with older immutable output, so the run identity now includes implementation hashes. Separate local synthetic adapter rehearsal PASS. Production acquisition remains external.
 
 R15 · FAIL then PASS. test_fail_closed[asset] reproduced HOLD instead of BLOCKED because a frozen intent did not name the instrument. Bound the asset and USD ceiling to the decision, checked the fill identity and regenerated schemas. 114 tests and synthetic private smoke PASS locally. Independent production receipts, approvals and data still absent.
+
+R16 · Joint historical inputs blocked current decisions and forced one opening allocation across experiments. Separate current snapshot review and evaluate independent cohorts. Preserve original replay as a regression.

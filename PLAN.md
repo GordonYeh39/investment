@@ -5,6 +5,9 @@ Baseline: independent review of ddad648, 2026-12-12. Generic public engineering 
 ## Goal
 Build a mobile-first, reproducible research system for long-term core allocation and tactical opportunity discovery. Optimize time to reliable evidence and total risk-adjusted wealth, not code volume, backtest return or trade count. Target roughly 2–3 distinct tactical opportunities/month for research, never a required trade count.
 
+## Now · 2026-12-12 UTC
+Success means a private, evidence-backed current plan followed by a matched feedback loop. First consume an authorized snapshot and timely market information. Reuse reviewed findings, explain opportunities and risks, and size no change when evidence is missing. Then maintain separate receipt-backed $1,000 paper versions and evaluate each against its own frozen market, incumbent or combined controls. Missing histories block only the affected comparisons. The older roadmap below is backlog, including synthetic feature expansion, wider history and infrastructure. [Current input and research](research/daily/CURRENT.md).
+
 ## Active backlog
 | ID | Priority | Task | Acceptance evidence |
 |---|---|---|---|
