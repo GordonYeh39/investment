@@ -48,3 +48,6 @@ Current milestone integrates T03–T05 and T07–T10 on demand. Accept a single 
 
 ### Current priority · low-cost experimental feedback
 Keep the current plan and independent cohorts. First establish observable baseline outcomes. Evaluate a new signal against an otherwise identical frozen control on the same eligible dates, with the same cost model and risk budget. Record coverage and abstentions, include incremental feed costs separately, and require a new prospective version after any change. Defer vendor, database and cloud commitments. See [worked comparison](EXP003.md#historical-feedback).
+
+### Tactical feedback priority
+Require explicit position transitions and closed-cycle net results against the same-window actual IBKR aggregate. Keep open risk visible and DCA separate. Next bind signed fills to independently frozen decisions and verifiable borrow records before any prospective signed sleeve. Do not change the benchmark pilot.

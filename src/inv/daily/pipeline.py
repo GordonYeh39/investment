@@ -97,7 +97,13 @@ def check_history(paper: Paper, previous: Paper | None):
         if f.at in fills:
             raise ValueError("only one aggregate fill per close supported")
         fills[f.at] = f
-    for t, decision, mark in zip(times, paper.decisions, b.holdings.snapshots[1:]):
+    for t, decision, before, mark in zip(
+        times, paper.decisions, b.holdings.snapshots, b.holdings.snapshots[1:]
+    ):
+        if decision.action == "SELL" and not any(
+            pos.asset == decision.asset for pos in before.holdings
+        ):
+            raise ValueError("no prior long position")
         session = CAL.next_session(t.astimezone(timezone.utc).date())
         if (
             decision.action == "BLOCKED"
