@@ -34,3 +34,6 @@ Check provider status and output composition before judging answer quality. Reas
 
 ## Focused issuer review
 Use [FOCUS-01](../../../research/FOCUS-01.md) when evidence is dispersed across a filing. Bind the question, cutoff, parent note, source versions, missing facts and counterevidence before inference. Recompute each subtotal using the filing's line-item scope. Verify apparent gaps in the underlying filing. Separate incremental reasoning from newly supplied disclosures and simple arithmetic.
+
+## Multi-horizon evaluation
+Use the [audit](../../../research/EVALUATION-AUDIT.md) to separate method, implementation, tests, runtime and prospective proof. Check same-close revisions against original eligibility, sourced event maturity and inactive periods. Never confuse arithmetic active intervals with geometric gaps or diagnostic controls with AI attribution.

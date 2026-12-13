@@ -1,5 +1,8 @@
 # Independent review and corrective actions
 
+## Dec 13 · Multi-horizon audit
+A later thesis unlocked an earlier $100 order. Enforce both windows. Blank evidence matured event outcomes. Require usable source, value and in-window time. Three failing cases now pass plus a held/rejected quarter. Temp storage guard rejected the sandbox root. Private-host replay matched. See [audit](research/EVALUATION-AUDIT.md).
+
 ## Dec 13 · Interim source review
 A return target was filtered as commentary. Separately dated source verification shows new coverage of an older disclosure. Preserve the miss outside the scored sample and review target language independently of hash sampling.
 

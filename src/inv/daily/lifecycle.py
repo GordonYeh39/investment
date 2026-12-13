@@ -142,7 +142,7 @@ def execute(lots, cash, orders, day, prior, prices):
     # purchases use opening cash and sales can only use opening inventory.
     floor = sum(values(lots, cash, prices).values()) * (1 - COST)
     traded = {}
-    for b, i, d in orders:
+    for b, i, d, frozen_thesis in orders:
         key = d.opportunity
         lot = lots[key]
         t = lot.thesis
@@ -155,6 +155,8 @@ def execute(lots, cash, orders, day, prior, prices):
             reason = "opposing instructions at one close"
         elif buy and (
             lot.status in {"closed", "expired", "rejected", "invalidated"}
+            # A later pre-open batch cannot relax the original order window.
+            or not frozen_thesis.entry_from <= day <= frozen_thesis.entry_until
             or not t.entry_from <= day <= t.entry_until
         ):
             reason = "inactive or outside entry window"
@@ -245,16 +247,29 @@ def score(predictions, gross, end, events):
         row["benchmark_return"] = float(period[f.benchmark].prod() - 1)
         row["state"] = "matured"
         if f.target in {"fundamental", "catalyst"}:
-            event = events.get(row["id"])
-            if event is None or not CAL.session_close(f.start) <= event[
-                "observed"
-            ] <= CAL.session_close(f.end):
+            event = events.get(row["id"]) or {}
+            observed = event.get("observed")
+            source = event.get("source")
+            value = event.get("outcome")
+            # False and zero are observations. Empty, non-finite or ungrounded values are not.
+            numeric = type(value) in (int, float) and np.isfinite(value)
+            categorical = f.target == "catalyst" and (
+                isinstance(value, bool) or (isinstance(value, str) and value.strip())
+            )
+            if not (
+                isinstance(observed, datetime)
+                and observed.utcoffset() is not None
+                and CAL.session_close(f.start) <= observed <= CAL.session_close(f.end)
+                and isinstance(source, str)
+                and source.strip()
+                and (numeric or categorical)
+            ):
                 row["state"] = "missing"
                 continue
-            row.update(evidence=event["source"], outcome=event["outcome"])
+            row.update(evidence=source, observed=observed.isoformat(), outcome=value)
             if f.target == "catalyst":
                 continue
-            actual = float(event["outcome"])
+            actual = float(value)
         else:
             actual = float(period[t.asset].prod() - 1)
         row["actual"] = actual
@@ -433,7 +448,7 @@ def run(
             for j, d in enumerate(b.orders):
                 if d.opportunity not in lots:
                     raise ValueError("unknown opportunity")
-                orders.append((b, j, d))
+                orders.append((b, j, d, lots[d.opportunity].thesis))
         preview = deepcopy(lots)
         funds, _ = execute(preview, cash, orders, day, prior, prior)
         v = values(preview, funds, prior)
