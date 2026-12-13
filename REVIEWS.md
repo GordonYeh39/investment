@@ -1,5 +1,8 @@
 # Independent review and corrective actions
 
+## Dec 13 · Focused issuer research
+Review the full line-item perimeter before accepting a subtotal. Separate missing input from missing issuer disclosure. The focused diagnostic completed under the old output token count but changed scope, schema and limit together. No causal attribution.
+
 ## Dec 13 · Financial diagnostics
 Preserve both paid outcomes. Exact pointers did not prevent unsupported issuer assignments. Two repeat releases survived semantic screening. Keep deterministic identity and sample both sides of the filter. Verify a usable answer separately from usage and charge estimates. No model promotion.
 
