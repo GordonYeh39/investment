@@ -1,6 +1,9 @@
 # Development and research plan — v0.5
 
-## Active · [Personal V3](research/PERSONAL-V3.md)
+## Current · [DAILY-INTEL-01](research/DAILY-INTEL-01.md)
+Prioritize genuine information and independent outcomes under both V3 mandates. Preserve the two Dec 14 collection requests. Review a fresh pre-open packet separately. No new paid inference, autonomous arms or broad backtests. Keep the owner checklist and V3 funded reviews for wealth evaluation.
+
+## Mandates · [Personal V3](research/PERSONAL-V3.md)
 Use the next actual proposal for a matched, owner-first review. Verify settled resources and incremental overlap before sizing. Keep tax scenarios separate from verified obligations. Maintain the existing observation windows and 30-day usefulness check. No new signal search. Previous queue archived.
 
 ## Previous · [Personal V2](research/PERSONAL-V2.md)

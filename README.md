@@ -1,5 +1,7 @@
 # Investment research from a phone
 
+[Daily intelligence and forward checks](research/DAILY-INTEL-01.md) · Collection independent of model access.
+
 **Start here** · [Personal decision review V3](research/PERSONAL-V3.md). Protect combined wealth, compare funded alternatives and keep the final decision with the owner.
 
 [Organized evidence and compact research input](research/INTEL-01.md) · Private on-demand operation. Paid diagnostics paused.
