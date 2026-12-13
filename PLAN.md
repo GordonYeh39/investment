@@ -1,5 +1,8 @@
 # Development and research plan — v0.5
 
+## Next gate · Dec 13 UTC
+The synthetic API slot is spent. Preserve its immutable record. Require independent storage verification and the original frozen input before any financial diagnostic. Continue deterministic host collection at 08:40 ET on Dec 14 and independent outcome capture at 16:15 ET. Verify actual timestamps before classifying evidence.
+
 ## P0 · [Private operation](research/runtime/README.md)
 Supersedes the Codex production path. Verify private visibility, single-writer trust, secret rotation, project rights, billing, Drive grant and reviewed pins before authorizing separate Mini and Astra diagnostics. Keep the host capture and OPS-01 gates independent. Evaluate cited claims before expanding usage.
 
