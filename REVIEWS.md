@@ -1,5 +1,8 @@
 # Independent review and corrective actions
 
+## Dec 13 UTC · Personal V2
+Corrected stale front-page model and research priorities. Replaced routine agent evaluation as primary work with prospective decision comparisons. Quantity reconciliation alone cannot establish performance. Require synchronized NAV, flows and proceeds reuse before account attribution. Reviewed both workflow surfaces. No workflow or policy version changed. See [scope and limits](research/PERSONAL-V2.md).
+
 ## Dec 13 · Multi-horizon audit
 A later thesis unlocked an earlier $100 order. Enforce both windows. Blank evidence matured event outcomes. Require usable source, value and in-window time. Three failing cases now pass plus a held/rejected quarter. Temp storage guard rejected the sandbox root. Private-host replay matched. See [audit](research/EVALUATION-AUDIT.md).
 

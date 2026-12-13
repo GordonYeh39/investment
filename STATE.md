@@ -1,5 +1,8 @@
 # Development state
 
+## Dec 13 UTC · [Personal V2](research/PERSONAL-V2.md)
+Audited public and private responsibilities. Public indicator check covered 740 sessions per proxy. Historical context only. Preserve existing collection and hypotheses. Await a genuine pre-advice proposal with funded alternatives and risk limits. No autonomous launch, paid call or new schedule. Combined wealth improvement remains unverified.
+
 ## Dec 13 · Multi-horizon audit
 [Evaluation audit](research/EVALUATION-AUDIT.md) verified zero and multiple batches, independent horizons and multi-month marks. Two integrity fixes, no launch. Nine-session replay stdout unchanged. Forecast aggregates and automated improvement tests remain absent.
 

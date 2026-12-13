@@ -1,6 +1,8 @@
 # Investment research from a phone
 
-[Organized evidence and compact research input](research/INTEL-01.md) · Private on-demand operation. Model turn blocked on billing assurance.
+**Start here** · [Personal decision review V2](research/PERSONAL-V2.md). Protect combined wealth, compare funded alternatives and keep the final decision with the owner.
+
+[Organized evidence and compact research input](research/INTEL-01.md) · Private on-demand operation. Paid diagnostics paused.
 
 [On-demand steps and unsigned registration](research/OPS-01.md) · Use the controls flag for VTI and QQQ observations. No authorized launch.
 
@@ -8,14 +10,14 @@
 
 [Evaluation audit](research/EVALUATION-AUDIT.md) · [Unified lifecycle v1](research/LIFECYCLE.md) · Independent daily valuation, multiple pre-open batches, opportunity records and forecast review. No active AI paper account.
 
-**First daily task** · [Freeze point-in-time information](research/POINT-IN-TIME.md) on a private host even if AI or settlement is blocked. No timer is active.
+**First daily task** · [Freeze point-in-time information](research/POINT-IN-TIME.md) on a private host even if AI or settlement is blocked. Verify actual capture independently of any task request.
 
-**Current research** · [AI Portfolio plan and evidence](research/AI-2026-12-12.md) · [Paper v2 operating protocol](research/PAPER-V2.md) · [decision mandate](research/AI-PORTFOLIO-1.md). Independent launch approval pending. The existing benchmark workflow does not run the AI portfolio.
+**Paused experiments** · [AI Portfolio plan and evidence](research/AI-2026-12-12.md) · [Paper v2 operating protocol](research/PAPER-V2.md) · [decision mandate](research/AI-PORTFOLIO-1.md). Independent launch approval pending. The existing benchmark workflow does not run the AI portfolio.
 [Latest discovery and decision log](research/discovery/2026-12-12.md) · [Frozen sector comparison](research/DISCOVERY-01.md)
 
 **Current private plan** — [Review one authorized snapshot without any account history](research/daily/CURRENT.md). Use separate cohorts for performance.
 
-**Daily review** — [Run the synthetic pipeline and inspect five linked artifacts](research/daily/README.md) · [Private exporter specification](research/daily/EXPORTER.md).
+**Synthetic regression** — [Run the synthetic pipeline and inspect five linked artifacts](research/daily/README.md) · [Private exporter specification](research/daily/EXPORTER.md).
 
 **Primary objective** — net risk-adjusted performance against a frozen alternative. [Comparison levels, private providers and reproducible checks](research/PERFORMANCE.md). Positive paper profit alone never qualifies.
 
