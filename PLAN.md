@@ -1,5 +1,10 @@
 # Development and research plan — v0.5
 
+## Current · [Personal V2](research/PERSONAL-V2.md)
+Day 1 is Dec 14, 2026 in Taipei. Days 1–3 reconcile evidence and unknowns. Days 4–7 revisit the two-repository inventory only for concrete blockers. Days 8–14 test whether expectation and risk context changes a real review beyond price alone. Throughout, preserve authorized collection. Capture the owner's proposal first when a decision arises. No forced case. Day 30 (Jan 12, 2027) review utility against an owner-only checklist, missing evidence, net cost and effort. Targets ≤15 minutes weekly maintenance and ≤USD 5 monthly API cost confer no spending authority.
+
+## Earlier checkpoints · inactive unless consistent with V2
+
 ## Dec 13 · Multi-horizon audit
 Collect Dec 14 independently of model and trading. Keep review triggered by material evidence and frozen horizons. Before any formal use re-pin corrected code, complete registration and verify booked inputs. No expansion pending observations.
 

@@ -1,5 +1,8 @@
 # Agent operating contract
 
+## Governing priority · personal decisions V2
+[Personal V2](research/PERSONAL-V2.md) supersedes older work queues. Maximize combined long-term net wealth within owner risk limits. Preserve deterministic collection and evidence. Study one decision question at a time. Freeze the original proposal before advice and matched alternatives before outcomes. Keep personal reviews in authorized private channels. Chat access grants no GitHub brokerage access. Owner decides. Pause autonomous experiments, paid calls, new schedules and unrelated engineering. Older protocols still govern their frozen versions.
+
 ## Runtime boundary
 Follow [API-01](research/runtime/README.md). Codex develops and tests. Python monitors by default. Official inference belongs only in a separately reviewed, pinned private runtime with explicit per-task spend, persistent single-use reservation and verified private evidence storage. Public CI uses offline fixtures only. Never transfer credentials or weaken private account guards.
 

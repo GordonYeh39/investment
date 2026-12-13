@@ -37,3 +37,6 @@ Use [FOCUS-01](../../../research/FOCUS-01.md) when evidence is dispersed across 
 
 ## Multi-horizon evaluation
 Use the [audit](../../../research/EVALUATION-AUDIT.md) to separate method, implementation, tests, runtime and prospective proof. Check same-close revisions against original eligibility, sourced event maturity and inactive periods. Never confuse arithmetic active intervals with geometric gaps or diagnostic controls with AI attribution.
+
+## Personal review
+Apply [V2](../../../research/PERSONAL-V2.md) first. Verify pre-advice intent, cutoff, matched funds, contrary evidence, risk and exit horizon. Check splits, reinvestments and overlapping capital. Keep personal cases out of both repositories. Avoid feature work without a demonstrated decision need.
