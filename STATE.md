@@ -1,5 +1,8 @@
 # Development state
 
+## Dec 13 UTC · [Personal V3](research/PERSONAL-V3.md)
+Audited 18187e9 and unchanged private ad38b87. Design e81df4b, [flow-01 results](research/flow-01.json). Reject routine exit, defer flow timing. Funding validator is standalone. Household attribution needs verified private flows, lots and tax context. Dec 14 collection tasks active, execution pending. No launch.
+
 ## Dec 13 UTC · [Personal V2](research/PERSONAL-V2.md)
 Audited public and private responsibilities. Public indicator check covered 740 sessions per proxy. Historical context only. Preserve existing collection and hypotheses. Await a genuine pre-advice proposal with funded alternatives and risk limits. No autonomous launch, paid call or new schedule. Combined wealth improvement remains unverified.
 

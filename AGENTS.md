@@ -1,6 +1,9 @@
 # Agent operating contract
 
-## Governing priority · personal decisions V2
+## Governing priority · [Personal V3](research/PERSONAL-V3.md)
+Optimize combined after-tax wealth under separate funding and risk limits. Strategic accumulation favors contribution allocation and exceptional complete defense cycles. Finite capital requires a funded comparison to doing nothing. No quotas, cross-funding, assumed taxes or legacy target authority. Use owner-approved private review only. Preserve old experiments and data collection. Pause autonomous expansion and paid calls. Earlier instructions apply only where compatible.
+
+## Previous · personal decisions V2
 [Personal V2](research/PERSONAL-V2.md) supersedes older work queues. Maximize combined long-term net wealth within owner risk limits. Preserve deterministic collection and evidence. Study one decision question at a time. Freeze the original proposal before advice and matched alternatives before outcomes. Keep personal reviews in authorized private channels. Chat access grants no GitHub brokerage access. Owner decides. Pause autonomous experiments, paid calls, new schedules and unrelated engineering. Older protocols still govern their frozen versions.
 
 ## Runtime boundary
@@ -38,7 +41,7 @@ Read this file, PLAN.md, STATE.md and REVIEWS.md at the start of each task, afte
 6. Update STATE.md and REVIEWS.md at each meaningful checkpoint and before ending a session. Keep historical evidence; do not rewrite failed results. Continue to the next unblocked task without requiring a human to say continue; stop only for genuine external blockers, bounded task completion or runtime limits. Report blockers and exact resume step rather than promising background work.
 
 ## Research invariants
-- Objective: combined portfolio risk-adjusted wealth, long-term diversified core plus evidence-based tactical opportunities (~2–3/month research objective, never a quota).
+- Objective: combined portfolio risk-adjusted wealth, long-term diversified core plus evidence-based tactical opportunities (no frequency objective).
 - Historical, prospective paper and real user-executed observations are distinct. Frozen strategy versions, same kernel/semantics, $1,000 simulated capital per version and matched concurrent incumbent/candidate/cash/index/risk-matched cohorts. No resets, hindsight fills or retroactive promotion. Mark missed observations and stale data.
 - Preserve temporal causality and point-in-time data. Before simulated execution freeze a decision and verify its receipt before deadline. Close-price modeled fills are not actual executable quotes.
 - Retain failed strategies as controls. Report uncertainty, costs, turnover, exposure, risk, benchmark comparison and limitations. Do not optimize a failed rule merely to improve backtest or satisfy frequency.

@@ -1,0 +1,231 @@
+{
+  "crossings": [
+    "2008-07-14",
+    "2020-03-12",
+    "2022-06-13"
+  ],
+  "missed": 0,
+  "false_alarms": 13,
+  "windows": [
+    {
+      "exit": "2008-01-02",
+      "reentry": "2009-07-01",
+      "lead": 133,
+      "delay": 80,
+      "spy_minus_bills": -0.354734
+    },
+    {
+      "exit": "2010-07-01",
+      "reentry": "2010-08-02",
+      "lead": null,
+      "delay": 20,
+      "spy_minus_bills": 0.097176
+    },
+    {
+      "exit": "2010-09-01",
+      "reentry": "2010-10-01",
+      "lead": null,
+      "delay": 21,
+      "spy_minus_bills": 0.062234
+    },
+    {
+      "exit": "2011-09-01",
+      "reentry": "2012-02-01",
+      "lead": null,
+      "delay": 83,
+      "spy_minus_bills": 0.107873
+    },
+    {
+      "exit": "2015-09-01",
+      "reentry": "2015-11-02",
+      "lead": null,
+      "delay": 25,
+      "spy_minus_bills": 0.102862
+    },
+    {
+      "exit": "2016-02-01",
+      "reentry": "2016-04-01",
+      "lead": null,
+      "delay": 34,
+      "spy_minus_bills": 0.073502
+    },
+    {
+      "exit": "2018-11-01",
+      "reentry": "2018-12-03",
+      "lead": null,
+      "delay": 6,
+      "spy_minus_bills": 0.019105
+    },
+    {
+      "exit": "2019-01-02",
+      "reentry": "2019-03-01",
+      "lead": null,
+      "delay": 39,
+      "spy_minus_bills": 0.117031
+    },
+    {
+      "exit": "2019-06-03",
+      "reentry": "2019-07-01",
+      "lead": null,
+      "delay": 20,
+      "spy_minus_bills": 0.080326
+    },
+    {
+      "exit": "2020-03-02",
+      "reentry": "2020-06-01",
+      "lead": 8,
+      "delay": 48,
+      "spy_minus_bills": -0.006068
+    },
+    {
+      "exit": "2022-03-01",
+      "reentry": "2022-04-01",
+      "lead": null,
+      "delay": 18,
+      "spy_minus_bills": 0.056251
+    },
+    {
+      "exit": "2022-05-02",
+      "reentry": "2022-12-01",
+      "lead": 29,
+      "delay": 35,
+      "spy_minus_bills": -0.023671
+    },
+    {
+      "exit": "2023-01-03",
+      "reentry": "2023-02-01",
+      "lead": null,
+      "delay": 18,
+      "spy_minus_bills": 0.075092
+    },
+    {
+      "exit": "2023-11-01",
+      "reentry": "2023-12-01",
+      "lead": null,
+      "delay": 21,
+      "spy_minus_bills": 0.081775
+    },
+    {
+      "exit": "2025-04-01",
+      "reentry": "2025-06-02",
+      "lead": null,
+      "delay": 37,
+      "spy_minus_bills": 0.049245
+    },
+    {
+      "exit": "2026-04-01",
+      "reentry": "2026-05-01",
+      "lead": null,
+      "delay": 21,
+      "spy_minus_bills": 0.096795
+    }
+  ],
+  "paths": {
+    "0.0": {
+      "hold": {
+        "net": 124191.095267,
+        "profit": 98191.095267,
+        "twr": 7.39995,
+        "drawdown": -0.550634,
+        "es": -0.029513,
+        "fees": 150.292298,
+        "taxes": 0.0,
+        "turnover": 4.644633,
+        "mean_cash": 0.000694,
+        "cash_days": 1.0,
+        "ordinary": 7.44595,
+        "crisis": -0.005446
+      },
+      "defer": {
+        "net": 125617.045304,
+        "profit": 99617.045304,
+        "twr": 7.988388,
+        "drawdown": -0.442576,
+        "es": -0.027086,
+        "fees": 151.738869,
+        "taxes": 0.0,
+        "turnover": 4.519507,
+        "mean_cash": 0.020222,
+        "cash_days": 1.0,
+        "ordinary": 7.42716,
+        "crisis": 0.066598
+      },
+      "exit": {
+        "net": 65892.169976,
+        "profit": 39892.169976,
+        "twr": 3.855272,
+        "drawdown": -0.265026,
+        "es": -0.020745,
+        "fees": 1029.798673,
+        "taxes": 0.0,
+        "turnover": 35.80276,
+        "mean_cash": 0.195823,
+        "cash_days": 1028.0,
+        "ordinary": 3.977884,
+        "crisis": -0.024631
+      }
+    },
+    "0.2": {
+      "hold": {
+        "net": 101483.529996,
+        "profit": 75483.529996,
+        "twr": 5.686829,
+        "drawdown": -0.553204,
+        "es": -0.029983,
+        "fees": 144.265063,
+        "taxes": 18870.882499,
+        "turnover": 4.670356,
+        "mean_cash": 0.000699,
+        "cash_days": 1.0,
+        "ordinary": 5.91306,
+        "crisis": -0.032725
+      },
+      "defer": {
+        "net": 102606.713458,
+        "profit": 76606.713458,
+        "twr": 6.165048,
+        "drawdown": -0.444795,
+        "es": -0.027545,
+        "fees": 145.657058,
+        "taxes": 19151.678615,
+        "turnover": 4.543138,
+        "mean_cash": 0.02035,
+        "cash_days": 1.0,
+        "ordinary": 5.89341,
+        "crisis": 0.039405
+      },
+      "exit": {
+        "net": 51736.215313,
+        "profit": 25736.215313,
+        "twr": 2.505186,
+        "drawdown": -0.308301,
+        "es": -0.021367,
+        "fees": 878.743413,
+        "taxes": 9137.900081,
+        "turnover": 35.853277,
+        "mean_cash": 0.195835,
+        "cash_days": 1028.0,
+        "ordinary": 3.073721,
+        "crisis": -0.139562
+      }
+    }
+  },
+  "deferred_terminal_effect_by_reentry_untaxed": {
+    "2009-07-01": 2318.75,
+    "2010-08-02": -83.99,
+    "2010-10-01": -52.64,
+    "2012-02-01": -369.94,
+    "2015-11-02": -82.37,
+    "2016-04-01": -51.5,
+    "2018-12-03": -5.64,
+    "2019-03-01": -44.91,
+    "2019-07-01": -22.08,
+    "2020-06-01": -82.59,
+    "2022-04-01": -9.65,
+    "2022-12-01": -36.66,
+    "2023-02-01": -14.03,
+    "2023-12-01": -13.51,
+    "2025-06-02": -13.4,
+    "2026-05-01": -9.88
+  }
+}
