@@ -1,0 +1,21 @@
+# PERSONAL-V3 · two mandates, one household
+
+Supersedes [V2](PERSONAL-V2.md) for new reviews. Maximize long-term after-tax household wealth within owner liquidity and loss limits. Five annual points of comparable-risk improvement remains a hypothesis. One investigation at a time. Preserve prior versions including rejected ideas. No automatic actions.
+
+## Evidence gate and one historical question · 13 Dec 2026 UTC
+
+Does deferring only new money during an established defensive signal retain more spendable wealth than selling accumulated shares? Existing [EXP-003](../EXP003.md) and its timing audit found smaller drawdowns but weaker wealth and sensitivity to execution. [ECON-01](ECON-01.md) trend lagged. Neither resolves recurring inflows and tax deferral. All history was accessible before design. This is exploratory, with no untouched test or release claim.
+
+|Prior work reviewed|Decision|
+|---|---|
+|[Vanguard cash-flow rebalancing](https://investor.vanguard.com/investor-resources-education/portfolio-management/rebalancing-your-portfolio) and [Schwab timing scenarios](https://www.schwab.com/learn/story/does-market-timing-work)|Adopt flow-first review and continuous investment as default comparator. Idle cash risks missing recoveries. Neither supplies an individual optimum.|
+|[Moehle et al.](https://web.stanford.edu/~boyd/papers/tax_aware_portfolio.html) lot-aware optimization and [cvxportfolio costs](https://www.cvxportfolio.com/en/stable/costs.html)|Adapt realization, basis and proportional costs. Defer optimization without lots, jurisdiction and risk inputs.|
+|[Faber](https://mebfaber.com/wp-content/uploads/2016/05/SSRN-id962461.pdf) and [time-series momentum evidence](../PRIOR_ART_REGISTER.md)|Reuse ECON-01 month-end rule only as an established defensive comparator. Multi-asset futures results do not transfer directly. Reject short moving-average retuning and unvalidated legacy signal thresholds.|
+|[Indicator review](PERSONAL-V2.md) and [point-in-time limits](POINT-IN-TIME.md)|Monitor relative breadth for narrow leadership and spreads for financing stress. Volatility and trend share price information. Liquidity, macro revisions and earnings expectations lack consistent vintage data here. Positioning and sentiment are indirect and lagged. Defer challenger and composite indicators.|
+
+## Frozen comparison · flow-01
+
+- Restore EXP-003 SPY and DTB3. Warm up from Dec 2004. Start with USD 1,000 cash at last 2005 close. Add 100 immediately after each subsequent completed month-end mark through October 2026. First XNYS close of each month Jan 2006 through Nov 2026 executes using only prior month-end reinvested SPY vs ten completed month ends. Above invests all available, below defensive, equal keeps state. Cash earns existing lagged bill proxy. No same-close reuse of sales.
+- A always buys. B defers new purchases in defensive months, keeps existing shares and invests accumulated cash on return. C exits fully on defensive, reinvests all on return. C is a stress comparator only. No grid or fourth arm. All liquidate Nov 30 2026. Charge 10 bp per side, fractional shares, reinvest net distributions at ex-close. Hypothetical flat 0% and 20% on distributions, interest and positive realized gains net of fees, no loss credits. Track basis including reinvestments. No claim of personal tax law.
+- Primary terminal dollars after liquidation. Compare contribution-adjusted TWR, daily drawdown, worst 5% mean daily return, gross turnover, costs, taxes and underinvestment. Major event = first −20% SPY total-return crossing from running high until recovery. Match at most one crossing to each defensive interval from modeled exit close through reentry close (exclude exit-day return). Count unmatched completed alarms, uncovered crossings and lead sessions. Show delay from lowest close within defensive window to reentry, positive SPY rebound forgone vs bills across profitable risk-on alternatives, and unresolved intervals separately. Contrast days inside peak-to-recovery episodes with ordinary days descriptively. No hindsight signal.
+- Defer any override without robust after-cost benefit at accepted risk. Drawdown relief alone cannot justify timing without an explicit risk preference. No causal or prospective attribution.
