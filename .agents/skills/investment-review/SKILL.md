@@ -28,3 +28,6 @@ Match issuer, filed accession, units and exact periods. Reconcile cash changes a
 
 ## Production separation
 Check [API-01](../../../research/runtime/README.md). Audit actual workflow triggers, permissions, secret names only, private writer trust, commit pins, wheel hashes and single-use slots. Verify an offline transport cannot send traffic. Keep unresolved attempts reserved. Report estimate, authorized limit, observed usage, actual bill and semantic claim review separately.
+
+## Diagnostic closure
+Check provider status and output composition before judging answer quality. Reasoning tokens consume the output limit. A billed incomplete response stays in the cost ledger even when no claim is reviewable. Verify host recovery and private downloaded hashes separately. Freeze labels, entity conventions, negative routing classes and evidence offsets before a blind batch. Audit both accepted and filtered observations against the complete archive. See [EVENT-01](../../../research/EVENT-01.md).

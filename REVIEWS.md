@@ -1,5 +1,8 @@
 # Independent review and corrective actions
 
+## Dec 13 · Financial diagnostics
+Preserve both paid outcomes. Exact pointers did not prevent unsupported issuer assignments. Two repeat releases survived semantic screening. Keep deterministic identity and sample both sides of the filter. Verify a usable answer separately from usage and charge estimates. No model promotion.
+
 ## Dec 13 · Financial event review
 Matching titles alone would collapse different central bank decisions. URL and content checks preserved both. A keyword rule missed a revenue target reaffirmation. Preserve this failure for a separately reviewed comparison. Self-labelled cases are exploratory.
 

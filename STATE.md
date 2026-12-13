@@ -1,5 +1,8 @@
 # Development state
 
+## Dec 13 · Financial diagnostics
+[EVENT-01 follow-up](research/EVENT-01.md) scored one real 19-item batch. Python led 17 to 13 on class and 12 to 11 on material recall counts. Deep inference reached its reasoning limit without an answer. No retry. Encrypted staging, host recovery and interactive Drive readback matched all nine transport and diagnostic records. Dec 14 collections pending. Independent paper sign-off still absent.
+
 ## Dec 13 · Financial event review
 [EVENT-01](research/EVENT-01.md) evaluated 19 observations with Python. Confirmed 4 SEC records and distinct central bank releases. One material miss. Three private records matched downloaded bytes. No new API call, registration or session outcome.
 
