@@ -1,5 +1,8 @@
 # Independent review and corrective actions
 
+## Dec 13 UTC · Personal V3
+V2 compared choices without enforcing distinct funding. Added mutually exclusive single-book checks, reserve scenarios and reentry requirement. Initial flow replay failed on read-only pandas output. Nonmutating normalization fixed it. Independent passive and delayed-deposit identities pass. Nine-session replay identical. Research-only, no private workflow changes.
+
 ## Dec 13 UTC · Personal V2
 Corrected stale front-page model and research priorities. Replaced routine agent evaluation as primary work with prospective decision comparisons. Quantity reconciliation alone cannot establish performance. Require synchronized NAV, flows and proceeds reuse before account attribution. Reviewed both workflow surfaces. No workflow or policy version changed. See [scope and limits](research/PERSONAL-V2.md).
 
