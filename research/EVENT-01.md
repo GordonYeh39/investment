@@ -32,3 +32,30 @@ With [published prices](https://developers.openai.com/api/docs/pricing), 4,448 e
 A $5 monthly ceiling could allocate $0.50 to lightweight batches, $3.20 to at most five material research calls, $0.64 for one exceptional failure review and leave $0.66 unused. Trigger review on material guidance changes, conflicting primary evidence or a thesis threshold crossing. Repeated headlines alone do not qualify. Keep deterministic capture every session. Daily deep generation at the same $0.64 ceiling for 21 sessions would cost up to $13.44.
 
 At $60 per year, five points of incremental return would require $1,200 of active capital merely to cover that expense. Include trading costs once in NAV. Track runner minutes, data, storage, subscription allocation and human time separately. Actual marginal charges and labor remain unknown. Do not enable monthly spending without explicit authority and persistent enforcement.
+
+## Dec 13 follow-up · one blind batch
+
+The sections above preserve the earlier offline checkpoint. Before viewing predictions, rechecked the frozen sample against actions, four SEC form/item records, Fed release identities and issuer mentions. No labels changed. Engineering adjudication only. The prompt gave category names and guidance on reaffirmations, but no gold rows. Same examples as development, no generalization claim.
+
+|Frozen measure|Python|Mini|
+|---|---:|---:|
+|Class|17/19|13/19|
+|Exact issuer set including empty|14/19|12/19|
+|Material sent to review|12/13|11/13|
+|Nonmaterial sent to review|0/6|2/6|
+|Exact offsets, hashes and first observations|19/19|19/19|
+
+Review rejects duplicate, price, commentary and unrelated labels. Ambiguity stays reviewable. One correctly preserved citation can still support a wrong answer.
+
+* Both missed an implicit revenue target reaffirmation. Mini also discarded explicit unchanged guidance. Treat both as leads until confirmed by primary sources.
+* Two duplicate policy releases passed Mini as new macro events. All five policy rows contained an institution in an issuer-ticker field. Keep deterministic identity and typed fields. Distinct statement dates still matter.
+* An Item 2.02 filing retained the correct general form but lost its earnings subtype. Keep structured filing precedence.
+* Both missed an unnamed target. Mini asserted an unsupported ticker there and another in place of two named issuers. On the five issuer sets Python missed, Mini recovered four. This post-hoc subset motivates checking an issuer alias map, without treating an inferred ticker as evidence.
+
+One completed batch took 5.93 seconds at the API boundary, 4,569 input and 1,521 output tokens. Standard generation estimate $0.01027125 or $0.000541 per event. No measured incremental advantage for full-batch replacement.
+
+### Next observation rule
+
+Archive all permitted evidence first. Keep actions, filings, URL plus content identity and date/version checks deterministic. Queue guidance including maintained targets, conflicts, exclusions and unresolved names for source review. Never discard an item solely on a semantic label. On each new packet audit the smallest SHA-256 of packet digest plus record ID in each nonempty accepted and rejected group, independent of rule confidence. Log omissions against untouched evidence. No recurring model calls. Reconsider narrow semantic assistance only with new held-out labels and no additional material misses.
+
+Deep research should require a thesis trigger, conflicting primary evidence or material guidance. A separate historical diagnostic exhausted its output allowance entirely on reasoning. There was no final answer to assess, no forecast and no action. Preserve the failed configuration. A future separately authorized question should narrow scope before increasing spend. Continue the paired rates/credit watch and [CRM test](LOOP-01.md) unchanged.

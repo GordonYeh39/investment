@@ -1,5 +1,8 @@
 # Development and research plan — v0.5
 
+## Dec 13 · Financial diagnostics
+Keep Python screening. Audit accepted and rejected evidence on the next genuine session. Review guidance and unresolved names against primary sources. Recheck the first common rates/credit release and CRM at its filing trigger. No recurring inference.
+
 ## Dec 13 · Financial event review
 Review provisional event labels independently. Monitor paired rates and credit releases. Keep the financial inference archive gate unchanged and use the verified host for daily collection. No recurring model spend.
 
