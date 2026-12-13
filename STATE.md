@@ -1,5 +1,8 @@
 # Development state
 
+## Dec 13 UTC · [DAILY-INTEL-01](research/DAILY-INTEL-01.md)
+Interim packet, projection, index and question verified by private Drive readback. Weekend forward seal correctly rejected. Model absent, baseline prepared only. Dec 14 tasks active and unrun at inspection. Verify actual capture first. Five-return evaluation also needs Dec 15–18 and 21 closes. No paid authorization or model receipt.
+
 ## Dec 13 UTC · [Personal V3](research/PERSONAL-V3.md)
 Audited 18187e9 and unchanged private ad38b87. Design e81df4b, [flow-01 results](research/flow-01.json). Reject routine exit, defer flow timing. Funding validator is standalone. Household attribution needs verified private flows, lots and tax context. Dec 14 collection tasks active, execution pending. No launch.
 

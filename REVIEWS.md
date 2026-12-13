@@ -1,5 +1,8 @@
 # Independent review and corrective actions
 
+## Dec 13 UTC · Daily intelligence
+A benchmark field did not change absolute directional scoring. Added an isolated relative comparison across six independent closes with pre-open and missing-data checks. Original lifecycle untouched. Synthetic positive return below benchmark correctly loses. No inference or realized performance. Verify future receipts and source support independently.
+
 ## Dec 13 UTC · Personal V3
 V2 compared choices without enforcing distinct funding. Added mutually exclusive single-book checks, reserve scenarios and reentry requirement. Initial flow replay failed on read-only pandas output. Nonmutating normalization fixed it. Independent passive and delayed-deposit identities pass. Nine-session replay identical. Research-only, no private workflow changes.
 
