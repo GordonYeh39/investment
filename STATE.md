@@ -1,5 +1,8 @@
 # Development state
 
+## Dec 13 · Financial event review
+[EVENT-01](research/EVENT-01.md) evaluated 19 observations with Python. Confirmed 4 SEC records and distinct central bank releases. One material miss. Three private records matched downloaded bytes. No new API call, registration or session outcome.
+
 ## Dec 13 UTC · First authenticated classification
 One fixed synthetic event classified correctly through the official Responses API. Confirmed returned model, effort, usage and identical private readback. This measures connectivity only. No investment inference, registered paper capital or forward marks. Weekend refresh had 102/104 sources and the same Dec 11 close. Independent runner storage verification remains blocked. Two one-time session requests remain pending.
 

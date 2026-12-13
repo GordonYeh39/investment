@@ -1,5 +1,8 @@
 # Development and research plan — v0.5
 
+## Dec 13 · Financial event review
+Review provisional event labels independently. Monitor paired rates and credit releases. Keep the financial inference archive gate unchanged and use the verified host for daily collection. No recurring model spend.
+
 ## Next gate · Dec 13 UTC
 The synthetic API slot is spent. Preserve its immutable record. Require independent storage verification and the original frozen input before any financial diagnostic. Continue deterministic host collection at 08:40 ET on Dec 14 and independent outcome capture at 16:15 ET. Verify actual timestamps before classifying evidence.
 

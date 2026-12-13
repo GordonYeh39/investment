@@ -1,5 +1,8 @@
 # Independent review and corrective actions
 
+## Dec 13 · Financial event review
+Matching titles alone would collapse different central bank decisions. URL and content checks preserved both. A keyword rule missed a revenue target reaffirmation. Preserve this failure for a separately reviewed comparison. Self-labelled cases are exploratory.
+
 ## Dec 13 · Synthetic diagnostic
 A storage precondition skipped the entire earlier job. A separate synthetic-only path verified a single structured classification, 88 input and 19 output tokens. Estimated standard generation cost $0.0001515, invoice unavailable. The standalone record placed the application revision inside its approval. Checked the corrected verifier against the unchanged record. Interactive backup succeeded. No unattended storage, classification quality study or financial recommendation inferred.
 
