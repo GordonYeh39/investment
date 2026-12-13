@@ -1,5 +1,8 @@
 # Development and research plan — v0.5
 
+## Dec 13 · Focused issuer research
+Preserve EVENT-01. Continue original issuer and paired rate/spread tests at their next eligible observations. No benchmark tuning. Require independent future labels. See [OPS-01](research/OPS-01.md) for formal gates and separate exploratory proposal.
+
 ## Dec 13 · Financial diagnostics
 Keep Python screening. Audit accepted and rejected evidence on the next genuine session. Review guidance and unresolved names against primary sources. Recheck the first common rates/credit release and CRM at its filing trigger. No recurring inference.
 

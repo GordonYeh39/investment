@@ -1,5 +1,8 @@
 # Development state
 
+## Dec 13 · Focused issuer research
+[FOCUS-01](research/FOCUS-01.md) completed with six cited sections. Two scope corrections, limited incremental insight. No recurring model spend. Dec 14 one-time tasks pending. Four formal controls remain unsigned. No exploratory launch.
+
 ## Dec 13 · Financial diagnostics
 [EVENT-01 follow-up](research/EVENT-01.md) scored one real 19-item batch. Python led 17 to 13 on class and 12 to 11 on material recall counts. Deep inference reached its reasoning limit without an answer. No retry. Encrypted staging, host recovery and interactive Drive readback matched all nine transport and diagnostic records. Dec 14 collections pending. Independent paper sign-off still absent.
 

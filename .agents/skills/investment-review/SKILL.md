@@ -31,3 +31,6 @@ Check [API-01](../../../research/runtime/README.md). Audit actual workflow trigg
 
 ## Diagnostic closure
 Check provider status and output composition before judging answer quality. Reasoning tokens consume the output limit. A billed incomplete response stays in the cost ledger even when no claim is reviewable. Verify host recovery and private downloaded hashes separately. Freeze labels, entity conventions, negative routing classes and evidence offsets before a blind batch. Audit both accepted and filtered observations against the complete archive. See [EVENT-01](../../../research/EVENT-01.md).
+
+## Focused issuer review
+Use [FOCUS-01](../../../research/FOCUS-01.md) when evidence is dispersed across a filing. Bind the question, cutoff, parent note, source versions, missing facts and counterevidence before inference. Recompute each subtotal using the filing's line-item scope. Verify apparent gaps in the underlying filing. Separate incremental reasoning from newly supplied disclosures and simple arithmetic.
