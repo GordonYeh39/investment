@@ -1,5 +1,8 @@
 # Independent review and corrective actions
 
+## Dec 13 · Synthetic diagnostic
+A storage precondition skipped the entire earlier job. A separate synthetic-only path verified a single structured classification, 88 input and 19 output tokens. Estimated standard generation cost $0.0001515, invoice unavailable. The standalone record placed the application revision inside its approval. Checked the corrected verifier against the unchanged record. Interactive backup succeeded. No unattended storage, classification quality study or financial recommendation inferred.
+
 ## API-01 · engineering check
 No public pull_request_target or secret use. Existing pilot writes only from development. Pinned action revisions. Private 404 and access denials leave actual configuration unknown. The first clean SDK import dragged in performance dependencies with no compatible pinned peewee wheel. Split the unchanged output contract and canonical bytes, then imported with 17 hash-locked packages. Fixed an offline SDK test double that interfered with client class loading. Seven transport cases cover denial, lost slot, input overflow, timeout, reroute, malformed and valid fixture. Caught an unquoted colon in the inert workflow and added a parse check. No external entitlement or inferred quality. Drive byte checks are interactive only.
 

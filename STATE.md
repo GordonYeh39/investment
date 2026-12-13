@@ -1,5 +1,8 @@
 # Development state
 
+## Dec 13 UTC · First authenticated classification
+One fixed synthetic event classified correctly through the official Responses API. Confirmed returned model, effort, usage and identical private readback. This measures connectivity only. No investment inference, registered paper capital or forward marks. Weekend refresh had 102/104 sources and the same Dec 11 close. Independent runner storage verification remains blocked. Two one-time session requests remain pending.
+
 ## Dec 12 UTC · [API-01](research/runtime/README.md)
 Base c3bccc6. Public main and development unprotected. No production secret references in public workflows. Secret listing and Actions billing denied, private repo absent or inaccessible. Prepared inert manual template and offline-tested SDK. No migration, private runner, API call or spending approval. Verified two rebuilt Saturday projections, private proposal and CRM readbacks and new Drive preflight download. Next owner step is private repository access and key rotation. Preserve Dec 14 collection separately. Zero newly registered arms.
 
