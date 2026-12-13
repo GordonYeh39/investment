@@ -1,5 +1,8 @@
 # Development and research plan — v0.5
 
+## Dec 13 · Multi-horizon audit
+Collect Dec 14 independently of model and trading. Keep review triggered by material evidence and frozen horizons. Before any formal use re-pin corrected code, complete registration and verify booked inputs. No expansion pending observations.
+
 ## Dec 13 · Focused issuer research
 Preserve EVENT-01. Continue original issuer and paired rate/spread tests at their next eligible observations. No benchmark tuning. Require independent future labels. See [OPS-01](research/OPS-01.md) for formal gates and separate exploratory proposal.
 

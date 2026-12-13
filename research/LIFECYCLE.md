@@ -43,3 +43,7 @@ Run `python research/lifecycle_v1.py "$REPLAY_ROOT"` in a separate private root 
 Dec 2 had two batches, two fills and one price-ineligible SPY instruction. XLE added Dec 3, revised Dec 4, trimmed Dec 8 and closed Dec 9. IWD stayed open. Six batches, six instructions, five fills. Dec 11 NAV **$993.4164** = $849.1448 cash + $144.2716 IWD. XLE realized −$1.7227, open IWD −$5.8784 and bills +$1.0175. Costs $0.4486 already included. TWR −0.6584%, drawdown 0.6700%, exposure 18.76%. S&P TR $962.73, balanced $977.08, beta $997.50, bills $1,001.29.
 
 Matched market P&L on XLE's staggered deployment was −$2.8964 versus −$1.7227 actual scripted loss. Its original positive direction still failed at Dec 11 (−7.57%). The unfilled SPY prediction also failed. Revised energy and original value forecasts remain pending. Two of four matured. These are scripted accounting diagnostics, no skill inference or investor result.
+
+## Dec 13 evaluation erratum
+
+See the [seven-layer audit](EVALUATION-AUDIT.md). With the corrected code pin, buy eligibility must hold under the thesis at instruction freeze and the final pre-open version. A revision cannot open an earlier instruction's window. Published events use a nonblank source, aware observed datetime and finite numeric level or explicit catalyst outcome. Unknown evidence remains missing. Retain the observation timestamp. Old runs remain bound to their original code.

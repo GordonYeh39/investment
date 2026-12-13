@@ -1,5 +1,8 @@
 # Development state
 
+## Dec 13 · Multi-horizon audit
+[Evaluation audit](research/EVALUATION-AUDIT.md) verified zero and multiple batches, independent horizons and multi-month marks. Two integrity fixes, no launch. Nine-session replay stdout unchanged. Forecast aggregates and automated improvement tests remain absent.
+
 ## Dec 13 · Interim source review
 Five of six rolling feeds usable. Two private delta and review records restored byte-identically. [KeyCorp disclosure check](research/EVENT-01.md) found a screening miss outside the frozen sample. No paid call, trade or prospective market observation.
 
