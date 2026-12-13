@@ -63,3 +63,11 @@ Deep research should require a thesis trigger, conflicting primary evidence or m
 ## Dec 13 · Monitoring beyond the benchmark
 
 On the archived weekend packet, excluded the original cases and checked the lowest SHA-256 of packet digest plus content digest in each RSS routing group. Of 212 other title observations, 29 were retained and 183 filtered. The retained sample concerned Fed task-force organization, which alone establishes no policy-rate change. The filtered commentary identified Bloom Energy without a supplied symbol. Preserve these review leads for subtype and issuer checks. This is an audit of prior inputs, not a new session or held-out score. Leave all 19 gold rows and both predictions unchanged. Require newly observed, independently adjudicated examples for any new paid comparison.
+
+## Dec 13 · A new headline can describe an old target
+
+At 10:44 UTC an interim check of six rolling feeds recovered five usable responses, 70 unchanged items and 15 newly covered items. Discussion returned HTTP 200 with no usable parsed result. Rules routed three to earnings review and twelve to commentary. The hash sample from each group identified an earnings transcript and a retirement-contribution article respectively. Neither sample exposed the following failure. It surfaced through separate scrutiny of target language.
+
+The frozen rule classified an issuer return-target increase as commentary. [KeyCorp's Dec 7 Form 8-K](https://www.sec.gov/Archives/edgar/data/91576/000009157626000026/key-20261207.htm) furnished [Exhibit 99.1, slide 2](https://www.sec.gov/Archives/edgar/data/91576/000009157626000026/goldmansachsconferencepr.htm). Management changed its Q4 2027 target for return on average tangible common equity from continuing operations from 15%+ to 17–19%. This is a forward non-GAAP operating target. The original disclosure predates the headline. No fresh catalyst, shareholder return forecast or verified deposit surprise follows from it.
+
+At the next earnings disclosure, look for revised targets and separate recurring earnings from changes in tangible equity and selected items. Keep the original target until like-for-like Q4 2027 results. Retain this as a discovered failure outside the investment universe, excluded from independent test scoring. Leave EVENT-01 and the mandate unchanged.

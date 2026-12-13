@@ -1,5 +1,8 @@
 # Independent review and corrective actions
 
+## Dec 13 · Interim source review
+A return target was filtered as commentary. Separately dated source verification shows new coverage of an older disclosure. Preserve the miss outside the scored sample and review target language independently of hash sampling.
+
 ## Dec 13 · Focused issuer research
 Review the full line-item perimeter before accepting a subtotal. Separate missing input from missing issuer disclosure. The focused diagnostic completed under the old output token count but changed scope, schema and limit together. No causal attribution.
 
