@@ -3,7 +3,8 @@
 import argparse
 from datetime import date, datetime
 from pathlib import Path
-from inv.ingest.point import encode, digest, load, private, save
+
+from inv.ingest.point import digest, encode, load, private, save
 from inv.performance.providers import _read
 
 
@@ -26,15 +27,15 @@ def put(path, raw):
 
 def index(root, day, kind, path, pin, policy=None, opportunities=(), cutoff=None, experiment=None):
     folder = partition(root, day)
-    record = dict(
-        day=day,
-        kind=kind,
-        path=str(path.relative_to(root)),
-        sha256=pin,
-        policy=policy,
-        opportunities=sorted(set(opportunities)),
-        cutoff=cutoff,
-    )
+    record = {
+        "day": day,
+        "kind": kind,
+        "path": str(path.relative_to(root)),
+        "sha256": pin,
+        "policy": policy,
+        "opportunities": sorted(set(opportunities)),
+        "cutoff": cutoff,
+    }
     if experiment and experiment != policy:
         record["experiment"] = experiment
     put(folder / (digest(record) + ".index.json"), encode(record))
@@ -79,14 +80,14 @@ def freeze_batch(root, batch):
         raise ValueError("missing session packet")
     return publish(
         root,
-        dict(
-            day=day,
-            kind="pending-batch",
-            policy=batch.policy,
-            opportunities=sorted({x.opportunity for x in (*batch.theses, *batch.orders)}),
-            decision=batch.digest(),
-            batch=batch.model_dump(mode="json"),
-        ),
+        {
+            "day": day,
+            "kind": "pending-batch",
+            "policy": batch.policy,
+            "opportunities": sorted({x.opportunity for x in (*batch.theses, *batch.orders)}),
+            "decision": batch.digest(),
+            "batch": batch.model_dump(mode="json"),
+        },
     )
 
 
@@ -121,9 +122,9 @@ def retrieve(
         ):
             continue
         rec = load(root / idx["path"], idx["sha256"])
-        if rec["kind"] == "reconstructed-input":
-            if packet and digest(rec["packet"]) != packet:
-                continue
+        # Raw diagnostic stages have a type in the index only. Keep original bytes intact.
+        if idx["kind"] == "reconstructed-input" and packet and digest(rec["packet"]) != packet:
+            continue
         if model and rec.get("runtime", {}).get("model") != model:
             continue
         if any((entity, source, category, event)):
