@@ -1,5 +1,8 @@
 # Development state
 
+## Dec 13 · Interim source review
+Five of six rolling feeds usable. Two private delta and review records restored byte-identically. [KeyCorp disclosure check](research/EVENT-01.md) found a screening miss outside the frozen sample. No paid call, trade or prospective market observation.
+
 ## Dec 13 · Focused issuer research
 [FOCUS-01](research/FOCUS-01.md) completed with six cited sections. Two scope corrections, limited incremental insight. No recurring model spend. Dec 14 one-time tasks pending. Four formal controls remain unsigned. No exploratory launch.
 
