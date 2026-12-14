@@ -1,33 +1,19 @@
 # Investment research from a phone
 
-[Daily intelligence and forward checks](research/DAILY-INTEL-01.md) · Collection independent of model access.
+**[Start with the five questions](research/PLAYBOOK-01.md)** · Protect long-term after-tax wealth. Use [PERSONAL-V3](research/PERSONAL-V3.md) for funding, tax scenarios and alternatives. Keep private records outside Git. The owner decides.
 
-**Start here** · [Personal decision review V3](research/PERSONAL-V3.md). Protect combined wealth, compare funded alternatives and keep the final decision with the owner.
+- [Phone guide](RUN.md) · [Current queue](PLAN.md) · [Verified status](STATE.md) · [Failures and lessons](REVIEWS.md)
+- [Data collection](research/POINT-IN-TIME.md) · [Evidence and information gaps](research/INTEL-01.md) · [Five-session question](research/DAILY-INTEL-01.md)
+- [Evaluation audit](research/EVALUATION-AUDIT.md) · [Lifecycle](research/LIFECYCLE.md) · [Performance](research/PERFORMANCE.md)
+- [Operating contract](AGENTS.md) · [Prior art](RESEARCH_PRIOR_ART.md) · [Historical register](PRIOR_ART_REGISTER.md)
 
-[Organized evidence and compact research input](research/INTEL-01.md) · Private on-demand operation. Paid diagnostics paused.
+## Reference only
 
-[On-demand steps and unsigned registration](research/OPS-01.md) · Use the controls flag for VTI and QQQ observations. No authorized launch.
-
-[Minimum research lab](research/ECON-01.md) · Historical comparisons, costs, model access and on-demand operating steps.
-
-[Evaluation audit](research/EVALUATION-AUDIT.md) · [Unified lifecycle v1](research/LIFECYCLE.md) · Independent daily valuation, multiple pre-open batches, opportunity records and forecast review. No active AI paper account.
-
-**First daily task** · [Freeze point-in-time information](research/POINT-IN-TIME.md) on a private host even if AI or settlement is blocked. Verify actual capture independently of any task request.
-
-**Paused experiments** · [AI Portfolio plan and evidence](research/AI-2026-12-12.md) · [Paper v2 operating protocol](research/PAPER-V2.md) · [decision mandate](research/AI-PORTFOLIO-1.md). Independent launch approval pending. The existing benchmark workflow does not run the AI portfolio.
-[Latest discovery and decision log](research/discovery/2026-12-12.md) · [Frozen sector comparison](research/DISCOVERY-01.md)
-
-**Current private plan** — [Review one authorized snapshot without any account history](research/daily/CURRENT.md). Use separate cohorts for performance.
-
-**Synthetic regression** — [Run the synthetic pipeline and inspect five linked artifacts](research/daily/README.md) · [Private exporter specification](research/daily/EXPORTER.md).
-
-**Primary objective** — net risk-adjusted performance against a frozen alternative. [Comparison levels, private providers and reproducible checks](research/PERFORMANCE.md). Positive paper profit alone never qualifies.
-
-**Agent handoff and project control:** [AGENTS.md](AGENTS.md) · [PLAN.md](PLAN.md) · [STATE.md](STATE.md) · [REVIEWS.md](REVIEWS.md) · [RESEARCH_PRIOR_ART.md](RESEARCH_PRIOR_ART.md). Read these before development and update the checkpoint after verified work.
-
-[EXP-003 outcomes](EXP003.md) · [R0 evidence and decisions](RESEARCH_PRIOR_ART.md#research-supplements) · [Prospective protocol](FORWARD-003.md)
+Earlier experiments retain their own rules. None is a current launch instruction. [DISCOVERY-01](research/DISCOVERY-01.md), [ECON-01](research/ECON-01.md), [Paper v2](research/PAPER-V2.md), [OPS-01](research/OPS-01.md), [synthetic regression](research/daily/README.md) and [historical controls](EXP003.md).
 
 ## Phone control
+
+Historical benchmark operator reference only. Public workflows do not run private reviews. Do not trigger without separate authority.
 Open [Actions → Run workflow](https://github.com/GordonYeh39/investment/actions/workflows/research-baseline.yml) and select `research/experiment-runner`.
 
 * **review** (default) verifies the last published receipt and reports benchmark NAV, drawdown, costs and gaps. Read only. See the benchmark section, separate from the synthetic test summary.
@@ -38,15 +24,7 @@ Open [Actions → Run workflow](https://github.com/GordonYeh39/investment/action
 
 ### Earlier SPY controls
 
-Research only. All balances are simulations. No brokerage connection is needed.
-
-1. Select [research/experiment-runner](https://github.com/GordonYeh39/investment/tree/research/experiment-runner) in a phone browser. Edit [RUN.md](https://github.com/GordonYeh39/investment/edit/research/experiment-runner/RUN.md) and commit to that branch with a message starting with `run research`.
-2. Open [Actions](https://github.com/GordonYeh39/investment/actions/workflows/research-baseline.yml). Run after an XNYS close and **before the next open**. Allow time for publication and the workflow commit. WAITING means incomplete data and zero new evidence. Retry in the same window when available. Use a fresh run after the next close to settle a previously frozen decision.
-3. For an independent historical check, use the message `verify history` instead. It fetches public sources in a read-only job. Normal development commits and PRs run offline tests. No recurring trigger is configured.
-
-[Current protocol and results](VALIDATION.md) · [Prospective attempts](prospective/attempts) · [Historical audit](evidence/validation-2026-12-10.json)
-
-The archived [registry](registry/) includes fields named paper from an earlier reconstruction model. **All legacy records are retrospective.** Two new $1,000 simulated SPY books start only on the first valid observation. Historical runs cannot advance them.
+Historical only. [Verification protocol](VALIDATION.md) · [attempts](prospective/attempts) · [historical audit](evidence/validation-2026-12-10.json). Commit prefixes `run research`, `observe benchmarks` and `verify history` are reserved. Do not use them for normal reviews. [Legacy registry](registry/) fields called paper are retrospective.
 
 ## Reproduce locally
 
@@ -66,6 +44,8 @@ Keep financial data, vendor files and credentials out of Git and Actions. The le
 ---
 
 ## Legacy monitoring system
+
+The YAML sources, target weights and signal thresholds below describe legacy monitoring. They do not define the V3 mandate or the point-in-time collector.
 
 ## investment — local-first investment research system (V1)
 
@@ -186,7 +166,7 @@ Secrets go in env vars; see `.env.example`.
 - **Reports**: `reports/YYYY-MM-DD/*.md`
 
 ### Scheduling (macOS)
-For V1, prefer `launchd` or `cron` calling `inv run daily` once per day.
+Historical V1 scheduling is inactive. No new schedule without explicit authorization.
 
 ## Development checks
 

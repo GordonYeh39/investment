@@ -1,5 +1,15 @@
 # Development state
 
+## Current · 14 Dec 2026 UTC
+
+[PLAYBOOK-01](research/PLAYBOOK-01.md) governs new work. [PLAN](PLAN.md) is the active queue. Reviewed public 42fdc3c and private ad38b87. Dec 14 01:13:11 UTC **interim** capture had 102/104 feeds, 376/378 slots, 52 newly covered RSS identities and no new price session. Private Drive packet, index, projection and five-row gap note matched local bytes after download. No portfolio or premarket quote. Manual synchronization only.
+
+The original XLK case remains preparation with no answer. Both single-use tasks pending at inspection. Check actual pre-open timestamps, obtain the separate eligible seal and collect closes independently. No paid calls or new schedules.
+
+Local verification passed 149 public tests, four private tests, lint, formatting, schema regeneration with no changes, drift template checks, synthetic review and both replay checks. No personal inputs in the change.
+
+## Prior observations · historical, not a work queue
+
 ## Dec 13 UTC · [DAILY-INTEL-01](research/DAILY-INTEL-01.md)
 Interim packet, projection, index and question verified by private Drive readback. Weekend forward seal correctly rejected. Model absent, baseline prepared only. Dec 14 tasks active and unrun at inspection. Verify actual capture first. Five-return evaluation also needs Dec 15–18 and 21 closes. No paid authorization or model receipt.
 

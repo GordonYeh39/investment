@@ -5,6 +5,15 @@ description: Review a change to this repository before merging, especially finan
 
 # Review one change
 
+## First gate for every review
+
+- Start with [PLAYBOOK-01](../../../research/PLAYBOOK-01.md). Name the principle, transferable source, institutional advantage that may not transfer, counterevidence, mandate and actual decision need. Apply [R0](../../../RESEARCH_PRIOR_ART.md) before inventing or tuning. Reject unsupported features.
+- Check pre-advice intent, portfolio overlap, liquidity and tolerated loss. Compare no change and the best funded alternative. Verify settled cash, proceeds reuse, lot evidence, tax uncertainty, friction, missed upside and reentry. Preserve exceptions and expired hypotheses.
+- Apply the [gap review](../../../research/INTEL-01.md#information-gap-review) to surfaced and ignored items. Verify speaker, measure and period against the release. Separate observation, interpretation and forecast. Never credit later evidence at an earlier cutoff.
+- Keep private cases out of Git. Freeze hypotheses before outcomes. Check exact receipts and independent outcomes at maturity. Separate research quality, forecast accuracy and net wealth. Reject alpha claims based on anecdote, backtest or a short review. Prefer no code if a checklist suffices.
+
+## When implementation is justified
+
 1. Follow [the operating contract](../../../AGENTS.md). Fetch the target branch and read the three-dot diff. Separate unrelated changes and avoid reformatting frozen engines. Check whether the source hash is part of a running experiment.
 2. Explain one behavior with a concrete before/after example. Use typed inputs and small named calculations. Document units, sign, availability time and the reason for any non-obvious convention.
 3. For financial changes, trace a frozen decision through its receipt, fill and next mark. Check a hand-computed example with fees and a cash flow. Test rejection of a late or inconsistent observation. Use the same dates and cost model for controls. Keep historical, actual and forward results distinct.
@@ -39,4 +48,4 @@ Use [FOCUS-01](../../../research/FOCUS-01.md) when evidence is dispersed across 
 Use the [audit](../../../research/EVALUATION-AUDIT.md) to separate method, implementation, tests, runtime and prospective proof. Check same-close revisions against original eligibility, sourced event maturity and inactive periods. Never confuse arithmetic active intervals with geometric gaps or diagnostic controls with AI attribution.
 
 ## Personal review
-Check separate settled funds, reserves and reentry. Apply [V3](../../../research/PERSONAL-V3.md) first. Verify pre-advice intent, cutoff, matched funds, contrary evidence, risk and exit horizon. Check splits, reinvestments and overlapping capital. Keep personal cases out of both repositories. Avoid feature work without a demonstrated decision need.
+Check separate settled funds, reserves and reentry. Apply [V3](../../../research/PERSONAL-V3.md) to funding. Verify pre-advice intent, cutoff, matched funds, contrary evidence, risk and exit horizon. Check splits, reinvestments and overlapping capital. Keep personal cases out of both repositories. Avoid feature work without a demonstrated decision need.

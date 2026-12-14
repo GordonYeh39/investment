@@ -1,5 +1,13 @@
-# Phone run control
+# 手機投資複核｜Phone review
 
-Edit the note below on research/experiment-runner. Commit directly to that branch with the message `run research`. Wait for Actions to finish before editing again. Use public text only.
+先開啟[投資手冊](research/PLAYBOOK-01.md)，只在私人環境記下以下五項。沒有決策需求就不用填。
 
-Last request note — initial verification
+1. **原案**　我原本想做什麼、金額多少、理由是什麼？先記錄，再看建議。
+2. **資金**　長期帳戶先考慮如何配置已入帳的新錢。有限資金帳戶若要換股，必須說明犧牲哪個持倉的未來價值、何時交割。
+3. **證據**　誰在何時改了哪一期的哪個數字？目前價格已經反映多少？最有力的反證是什麼？
+4. **選擇**　比較維持現狀、較簡單的替代方案與原案。納入重疊風險、稅、成本與錯過反彈的代價。若要防禦性減碼，先決定如何重新進場。
+5. **複查**　分開記錄原案、建議與最後決定。何時檢查、什麼證據會改變看法？保留失敗和錯過的機會。
+
+[目前狀態](STATE.md) · [私人收集程序](research/POINT-IN-TIME.md) · [資料缺口審查](research/INTEL-01.md#information-gap-review)
+
+排定任務不代表已取得資料。須核對實際時間與下載雜湊。請勿在此填寫個人資料，也不要用公開提交啟動個人複核。[舊版公開操作](README.md#phone-control)可能更動模擬紀錄。

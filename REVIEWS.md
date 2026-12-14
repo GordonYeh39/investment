@@ -1,5 +1,14 @@
 # Independent review and corrective actions
 
+## Current review · PLAYBOOK-01 · 14 Dec 2026 UTC
+
+- Keep V3 capital, prior-art and temporal controls. Adapt phone and drift reports, skill and [source review](research/INTEL-01.md#information-gap-review). Retire public commit triggers as personal instructions. Defer paid feeds, extra agents and trading experiments.
+- Existing Finding and Answer carry evidence, countercase and invalidation. Thesis and Forecast carry horizons. AllocationReview checks resources. Principle, mandate, missing context, correction and later outcome belong in linked private notes. Archive.publish and retrieve round-tripped the five-item review. No schema change or classifier retuning.
+- Both missed target context and regulatory ambiguity justify checking speaker and period. Next test on independently labelled fresh items. Incorrect vendor or speech links and blocked full text were excluded in favor of verified originals. The sealed runtime's pinned diagnostic code and consumed slots serve no new purpose here. No deployment.
+- EXP-003 inputs reproduced FLOW-01 byte-for-byte. Nine-session replay matched previous stdout, including rejected valuation. No new forward evidence.
+
+## Earlier reviews · historical dispositions retained
+
 ## Dec 13 UTC · Daily intelligence
 A benchmark field did not change absolute directional scoring. Added an isolated relative comparison across six independent closes with pre-open and missing-data checks. Original lifecycle untouched. Synthetic positive return below benchmark correctly loses. No inference or realized performance. Verify future receipts and source support independently.
 

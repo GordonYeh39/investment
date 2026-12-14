@@ -1,4 +1,15 @@
-# Development and research plan — v0.5
+# Current work queue
+
+1. Protect the two existing Dec 14 XNYS collections. Verify actual times, source gaps and private readbacks. At a fresh eligible cutoff apply [DAILY-INTEL-01](research/DAILY-INTEL-01.md) separately. No answer on the interim question. Dec 15–18 and 21 closes need independent capture. No implicit schedule or paid call.
+2. For the next real proposal use [PLAYBOOK-01](research/PLAYBOOK-01.md) and [V3](research/PERSONAL-V3.md). Preserve original intent first. Sample both routes on fresh disclosures using the [speaker and period check](research/INTEL-01.md#information-gap-review). No new strategy in progress.
+3. On Jan 12, 2027 (Taipei day 30) compare against the owner-only checklist. Include errors, unresolved cases, cost, time and net effects at original maturities. Target under 15 maintenance minutes/week and at most $5 API/month, not spending authority or a deadline for skill.
+
+## Historical work queues · inactive
+
+Every item below is a dated record, including sections formerly named current, P0 or immediate. Do not resume them automatically.
+
+<details>
+<summary>Prior plans through Dec 13 UTC</summary>
 
 ## Current · [DAILY-INTEL-01](research/DAILY-INTEL-01.md)
 Prioritize genuine information and independent outcomes under both V3 mandates. Preserve the two Dec 14 collection requests. Review a fresh pre-open packet separately. No new paid inference, autonomous arms or broad backtests. Keep the owner checklist and V3 funded reviews for wealth evaluation.
@@ -113,3 +124,5 @@ Prioritize the [US market decision](research/US-2026-12-12.md). Review the negat
 
 ## Discovery v1 · 12 Dec 2026
 Use [the ranked review](research/discovery/2026-12-12.md). Before January registration, independently review DISC-01-P/A, verify the model and sealed source packet, confirm common controls and execution feasibility. Check Jan 12 EIA against the dated supply hypothesis even if trading is blocked. Review NVDA and CRM on new comparable filings. No additional engineering or USMV search.
+
+</details>
