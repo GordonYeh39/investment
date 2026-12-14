@@ -1,5 +1,12 @@
 # Independent review and corrective actions
 
+## OPERATE-02 · 14 Dec 2026 UTC
+
+- PASS · Reviewed #27 at 59c247b against the skill. Philosophy, ten procedures, mandates, gap checks, evidence boundaries and historical controls are consistent. No merge authorization. No release or runtime change needed.
+- Context limitation · One headline and two issuer filings retained their types. The compact index cannot answer a cash-conversion question alone. Read the matching quarterly statement and management discussion, then reconcile with SEC structured facts from the same filing. Four matched series verified, one revenue tag lookup empty. Never substitute zero. Separately retain governance evidence.
+- Exploratory review proxy · Both forms would send one irrelevant document for this question. Selecting the matching statement sent one relevant document, no false lead and no miss on these three records. Neither policy establishes classifier accuracy. Labels preceded measured replay, with projection logic already known. Three public reads took about 2.14 seconds excluding analysis. Human time unknown. No tuning.
+- BLOCKED · No independently receipted model route for the question. Defer paid XLK research on relevance grounds. PENDING · Fresh seal, subsequent observations and a real funded comparison. No personal proposal supplied.
+
 ## OPERATE-01 · 14 Dec 2026 UTC
 
 Reviewed PR #27 at 31051a5 against the investment skill. No material change required to mandates or controls. CI success does not approve merge. Private pin unchanged.
