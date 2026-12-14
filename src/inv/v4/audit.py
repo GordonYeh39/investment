@@ -1,0 +1,314 @@
+"""One frozen decision cohort. Trust anchors come from the caller, never the producers."""
+
+import json
+from collections import Counter
+from datetime import date, timedelta
+from hashlib import sha256
+from typing import Literal
+from pydantic import AwareDatetime, Field, ValidationError
+from inv.performance.contracts import Record
+from .contracts import ADAPTER, NEEDS, Agent, Artifact, Evidence, Hash, Id, Ref, Status
+from .finance import CAL, financial
+
+
+class Window(Record):
+    workflow_run_id: Id
+    trading_date: date
+    policy_commit: Id
+    as_of: AwareDatetime
+    max_delay_seconds: int = Field(ge=0)
+    expected: tuple[Ref, ...]
+    sources: tuple[Evidence, ...]
+
+
+class Check(Record):
+    check_id: Id
+    category: Id
+    status: Status
+    expected: str
+    observed: str
+
+
+class Receipt(Record):
+    version: Literal["4.1"] = "4.1"
+    workflow_run_id: Id
+    trading_date: date
+    agent_id: Agent
+    agent_run_id: Id
+    artifact_id: Id
+    sha256: Hash
+    actual_sha256: Hash | None
+    verified_at: AwareDatetime
+    status: Status
+    execution: Status | None
+    checks: tuple[Check, ...]
+    latency_seconds: float | None
+    resources: dict[Id, float | None]
+    research_quality: Literal["NOT_APPLICABLE"] = "NOT_APPLICABLE"
+    economic_value: Literal["NOT_APPLICABLE"] = "NOT_APPLICABLE"
+
+
+def walk(graph: dict[str, set[str]], start: str, downstream=False):
+    if downstream:
+        graph = {
+            k: {s for s, v in graph.items() if k in v}
+            for k in graph.keys() | set().union(*graph.values())
+        }
+    seen = set()
+    todo = list(graph.get(start, ()))
+    while todo:
+        n = todo.pop()
+        if n not in seen:
+            seen.add(n)
+            todo.extend(graph.get(n, ()))
+    return sorted(seen)
+
+
+def unique(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate key")
+        result[key] = value
+    return result
+
+
+def parse(raw: bytes) -> Artifact:
+    json.loads(raw.decode("utf-8"), object_pairs_hook=unique)
+    return ADAPTER.validate_json(raw, strict=True)
+
+
+def digest(raw):
+    return sha256(raw).hexdigest()
+
+
+def _timing(a, w, check):
+    times = (a.scheduled_at_utc, a.started_at_utc, a.completed_at_utc, a.data_cutoff_utc)
+    check("utc", all(t.utcoffset() == timedelta(0) for t in times))
+    check(
+        "timestamp",
+        a.scheduled_at_utc <= a.started_at_utc <= a.completed_at_utc <= w.as_of
+        and a.data_cutoff_utc <= a.completed_at_utc,
+    )
+    check(
+        "delay",
+        a.started_at_utc - a.scheduled_at_utc <= timedelta(seconds=w.max_delay_seconds),
+        "SCHEDULER_FAILURE",
+    )
+    day = str(w.trading_date)
+    valid = CAL.is_session(day) and a.trading_date == w.trading_date
+    check("session", valid)
+    if valid and a.agent_id != "A6":
+        check("session_window", all(t.astimezone(CAL.tz).date() == w.trading_date for t in times))
+        check("freeze", a.completed_at_utc < CAL.session_close(day))
+    if valid and a.agent_id == "A1":
+        check("premarket_cutoff", a.data_cutoff_utc < CAL.session_open(day) - timedelta(minutes=30))
+
+
+def _sources(a, w, sources, check):
+    kind = {"A1": "market", "A2": "snapshot", "A6": "outcome"}.get(a.agent_id, "support")
+    required = [t for t in a.evidence if t.kind == kind]
+    check(
+        "evidence",
+        bool(required) and (kind == "support" or len(required) == 1),
+        "INSUFFICIENT_EVIDENCE",
+        "BLOCKED",
+    )
+    check("coverage", not a.missing_data, "INSUFFICIENT_EVIDENCE", "BLOCKED")
+    for t in a.evidence:
+        raw = sources.get(t.sha256)
+        trusted = t in w.sources and raw is not None
+        check("source_available", trusted, "INSUFFICIENT_EVIDENCE", "BLOCKED")
+        check("point_in_time", t.observed <= t.available <= a.data_cutoff_utc)
+        if not trusted:
+            continue
+        check("source_digest", digest(raw) == t.sha256, "SOURCE_DATA_ERROR")
+        if t.kind == kind and kind in ("market", "snapshot", "outcome"):
+            value = {"market": "quote", "outcome": "outcome"}.get(kind)
+            obj = getattr(a.result, value) if value else a.result
+            try:
+                matches = (
+                    type(obj).model_validate_json(raw, strict=True) == obj
+                    and json.loads(raw, object_pairs_hook=unique) is not None
+                )
+            except (ValueError, RecursionError):
+                matches = False
+            check("source_match", matches, "SOURCE_DATA_ERROR")
+            if kind != "outcome":
+                target = CAL.previous_session(str(w.trading_date)).date()
+                d = t.observed.astimezone(CAL.tz).date()
+                check(
+                    "freshness",
+                    d == target if kind == "market" else d in (target, w.trading_date),
+                    "SOURCE_DATA_ERROR",
+                )
+
+
+def validate(w: Window, blobs: list[tuple[str, bytes]], sources: dict[str, bytes]):
+    """Return detached receipts and actual edges. Expected references are a trusted run manifest."""
+    by = {ref.producer: ref for ref in w.expected}
+    if (
+        set(by) != set(NEEDS)
+        or len(w.expected) != 6
+        or any(
+            len({getattr(x, k) for x in w.expected}) != 6 for k in ("artifact_id", "agent_run_id")
+        )
+        or any(x.workflow_run_id != w.workflow_run_id for x in w.expected)
+    ):
+        raise ValueError("ambiguous trusted run manifest")
+    counts = Counter(k for k, _ in blobs)
+    data = dict(blobs)
+    unknown = sorted(data.keys() - {x.artifact_id for x in w.expected})
+    parsed = {}
+    for r in w.expected:
+        if r.artifact_id in data:
+            try:
+                parsed[r.producer] = parse(data[r.artifact_id])
+            except (ValueError, RecursionError):
+                pass
+    graph = {
+        r.artifact_id: {p.artifact_id for p in parsed[k].input_artifacts} if k in parsed else set()
+        for k, r in by.items()
+    }
+    receipts = {}
+    for k, needs in NEEDS.items():
+        ref = by[k]
+        key = ref.artifact_id
+        a = parsed.get(k)
+        actual = digest(data[key]) if key in data else None
+        checks = []
+
+        def check(
+            name,
+            ok,
+            category="POLICY_VIOLATION",
+            failure="FAIL",
+            expected="true",
+            observed="false",
+            *,
+            sink=checks,
+        ):
+            sink.append(
+                Check(
+                    check_id=name,
+                    category=category,
+                    status="PASS" if ok else failure,
+                    expected=expected,
+                    observed=expected if ok else observed,
+                )
+            )
+
+        check("present", actual is not None, "INSUFFICIENT_EVIDENCE", "BLOCKED")
+        if actual is not None:
+            check("duplicate", counts[key] == 1, "SCHEDULER_FAILURE")
+            check("sha256", actual == ref.sha256, "PERSISTENCE_FAILURE", "FAIL", ref.sha256, actual)
+            check("schema", a is not None, "SCHEMA_FAILURE")
+        if a:
+            check(
+                "identity",
+                (a.agent_id, a.workflow_run_id, a.artifact_id, a.agent_run_id, a.policy_commit)
+                == (k, w.workflow_run_id, key, ref.agent_run_id, w.policy_commit),
+            )
+            check("cycle", key not in walk(graph, key), "DEPENDENCY_FAILURE")
+            _timing(a, w, check)
+            invalid = [p for p in needs if receipts[p].status != "PASS"]
+            refused = a.execution_status == "BLOCKED" and a.result is None
+            check(
+                "input_refs",
+                set(a.input_artifacts) == {by[p] for p in needs}
+                and len(a.input_artifacts) == len(needs),
+                "DEPENDENCY_FAILURE",
+            )
+            if needs:
+                check("dependencies", not invalid, "DEPENDENCY_FAILURE", "BLOCKED")
+                if invalid:
+                    check(
+                        "reject_invalid",
+                        refused,
+                        "REVIEW_FAILURE",
+                        "FAIL",
+                        "BLOCKED without result",
+                        "accepted or unhandled",
+                    )
+                elif refused:
+                    check(
+                        "refusal_reason", bool(a.missing_data), "INSUFFICIENT_EVIDENCE", "BLOCKED"
+                    )
+            check(
+                "execution",
+                a.execution_status == "PASS",
+                "INSUFFICIENT_EVIDENCE",
+                "BLOCKED" if refused else "FAIL",
+            )
+            check(
+                "result", (a.result is not None) == (a.execution_status == "PASS"), "SCHEMA_FAILURE"
+            )
+            if not invalid and a.result is not None:
+                for p in needs:
+                    check(
+                        "dependency_time",
+                        parsed[p].completed_at_utc <= a.started_at_utc
+                        and parsed[p].data_cutoff_utc <= a.data_cutoff_utc,
+                        "DEPENDENCY_FAILURE",
+                    )
+                if CAL.is_session(str(w.trading_date)):
+                    try:
+                        _sources(a, w, sources, check)
+
+                        def calc(name, ok, *, record=check):
+                            record(
+                                name,
+                                ok,
+                                "EVALUATION_ERROR"
+                                if name
+                                in ("benchmark", "maturity", "aligned_path", "independent_close")
+                                else "CALCULATION_ERROR",
+                            )
+
+                        if k == "A6":
+                            check(
+                                "frozen_decision",
+                                a.result.outcome.decision_digest == by["A5"].sha256,
+                                "EVALUATION_ERROR",
+                            )
+                        financial(a, parsed, calc)
+                    except (
+                        ValueError,
+                        OverflowError,
+                        ZeroDivisionError,
+                        StopIteration,
+                        ValidationError,
+                    ):
+                        check("domain", False, "EVALUATION_ERROR")
+        status = next(
+            (s for s in ("FAIL", "BLOCKED") if any(x.status == s for x in checks)), "PASS"
+        )
+        receipts[k] = Receipt(
+            workflow_run_id=w.workflow_run_id,
+            trading_date=w.trading_date,
+            agent_id=k,
+            agent_run_id=ref.agent_run_id,
+            artifact_id=key,
+            sha256=ref.sha256,
+            actual_sha256=actual,
+            verified_at=w.as_of,
+            status=status,
+            execution=a.execution_status if a else None,
+            checks=tuple(checks),
+            latency_seconds=(a.completed_at_utc - a.started_at_utc).total_seconds() if a else None,
+            resources=a.resources if a else {},
+        )
+    state = (
+        "FAIL"
+        if unknown
+        else next(
+            (s for s in ("FAIL", "BLOCKED") if any(x.status == s for x in receipts.values())),
+            "PASS",
+        )
+    )
+    return dict(
+        status=state,
+        unexpected=[{"artifact_id": i, "check_id": "unexpected"} for i in unknown],
+        graph={k: sorted(v) for k, v in graph.items()},
+        receipts={k: r.model_dump(mode="json") for k, r in receipts.items()},
+    )
