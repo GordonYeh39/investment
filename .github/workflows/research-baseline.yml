@@ -4,16 +4,6 @@ on:
     branches: [research/runtime-baseline, research/experiment-runner, main]
   pull_request:
   workflow_dispatch:
-    inputs:
-      operation:
-        description: Select research/experiment-runner above for the paper pilot
-        type: choice
-        required: true
-        default: review
-        options:
-          - review
-          - observe-benchmarks
-          - legacy-spy
 permissions:
   contents: read
 jobs:
@@ -21,11 +11,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Require the paper branch for manual runs
-        if: github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/research/experiment-runner'
-        run: |
-          echo "::error::Select research/experiment-runner in Run workflow"
-          exit 1
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
@@ -46,81 +31,3 @@ jobs:
           name: baseline-test-evidence
           path: baseline.xml
           retention-days: 7
-  review:
-    if: github.event_name == 'workflow_dispatch' && inputs.operation == 'review'
-    needs: baseline
-    permissions:
-      contents: read
-      actions: read
-    runs-on: ubuntu-latest
-    timeout-minutes: 8
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
-        with:
-          python-version: '3.12'
-      - run: python -m pip install -c research.lock -e '.[research]'
-      - name: Verify pilot receipt and report observed results
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python -m inv.pilot_review >> "$GITHUB_STEP_SUMMARY"
-  research:
-    needs: baseline
-    if: >-
-      (github.ref == 'refs/heads/research/experiment-runner' &&
-      ((github.event_name == 'workflow_dispatch' && (inputs.operation == 'observe-benchmarks' || inputs.operation == 'legacy-spy')) ||
-      (github.event_name == 'push' && (startsWith(github.event.head_commit.message, 'run research') || startsWith(github.event.head_commit.message, 'observe benchmarks')))))
-    runs-on: ubuntu-latest
-    timeout-minutes: 12
-    concurrency: research-registry
-    permissions:
-      contents: write
-      actions: read
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        with:
-          fetch-depth: 0
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
-        with:
-          python-version: '3.12'
-      - run: python -m pip install -c research.lock -e '.[research]'
-      - name: Observe one prospective session
-        env:
-          CORE_RUN: ${{ inputs.operation == 'observe-benchmarks' || startsWith(github.event.head_commit.message, 'observe benchmarks') }}
-          GH_TOKEN: ${{ github.token }}
-        run: ./research.sh | tee -a "$GITHUB_STEP_SUMMARY"
-        shell: bash
-      - name: Preserve attempts and frozen decisions
-        if: always() && hashFiles('prospective/**/attempts/*.json') != ''
-        run: |
-          git config user.name github-actions[bot]
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- prospective
-          git diff --cached --quiet && exit 0
-          git commit -m 'Record on-demand observation'
-          git push origin HEAD:research/experiment-runner
-  historical-audit:
-    needs: baseline
-    if: >-
-      github.event_name == 'push' &&
-      github.ref == 'refs/heads/research/experiment-runner' &&
-      startsWith(github.event.head_commit.message, 'verify history')
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
-        with:
-          python-version: '3.12'
-      - run: python -m pip install -c research.lock -r reference.lock -e '.[research]'
-      - name: Fetch independently and verify aggregate results
-        shell: bash
-        run: |
-          python -m inv.history_verify evidence/spy-2026-12-10.json --fresh | tee "$RUNNER_TEMP/paths"
-          manifest=$(head -1 "$RUNNER_TEMP/paths")
-          python -m inv.validate_research "$manifest" --check >> "$GITHUB_STEP_SUMMARY"

@@ -1,8 +1,8 @@
 # Operational checkpoint · 14 December 2026 UTC
 
-Verified public main 42fdc3c and PR #27 input 90300a5. Only investment is active. Investment-runtime remains dormant.
+Main 490bf38 and PR #28 input 35ec1ea passed baseline CI. Investment-runtime remains dormant at ad38b87. No new schedules, permissions, paid calls or services. Actual maintenance time and available included capacity are unmeasured.
 
-- Latest verified handoff · 02:42:17 UTC interim for Dec 14, last close Dec 11. Rechecked original Drive downloads of both brief files and the separate Dec 11 outcome collected Dec 12 at 15:14:34 UTC. Close factors reconciled. No Dec 14 outcome yet.
-- Demonstrated interactively · Private-host public collection and Drive readback. Owner confirms ChatGPT can read the brief, authorized brokerage data and history, and review them together. Scheduled access, private decision persistence and authenticated prospective inference remain unverified.
-- Operations · At 02:56 UTC the Dec 14 one-time tasks were active with no run history. Neither explicitly invokes the brief command. Scheduled host and connector access and free recurring capacity are unverified. No recurring approval. No new paid calls or services. Prior capture took about 45 seconds. Human maintenance time unknown.
-- Next action · Verify actual 08:40 New York capture before 09:00, generate the pair from that packet if missing and check private readback. Independently verify the 16:15 outcome. See [PLAN](PLAN.md).
+- Scheduled · At 06:07 UTC the existing private-host one-time tasks for Dec 14 and weekday recurrence from Dec 15 were enabled with no recorded runs. New York 08:40 collection and brief, freeze before 09:00, 16:15 independent close. ChatGPT has one enabled private test at 09:10 Dec 14 (22:10 Taipei), no recurrence.
+- Executed and retrieved · The 02:42:17 UTC interim packet produced a verified brief. The Dec 11 independent outcome was captured Dec 12 at 15:14:34 UTC. Drive downloads previously matched local bytes. This review reloaded the indexed brief and reconciled the prior close. Neither is evidence of scheduled execution.
+- Pending · Check actual scheduled times and private readback per [RUN](RUN.md). Interactive ChatGPT access was demonstrated. ChatGPT must separately confirm scheduled account and Drive access, journal write/readback and follow-up retrieval.
+- Economic validation · No matured personal comparison verified. No claim of incremental wealth or investment skill. Codex remains on demand.
