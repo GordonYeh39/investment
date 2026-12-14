@@ -1,22 +1,16 @@
 # Personal investment review
 
-Start with the [five decision questions](AGENTS.md#five-decision-questions). Verify resources and exposure, compare the next best use with waiting, then check what the judgment added. Only investment is under development. Investment-runtime is dormant.
+The owner controls decisions. This system supports long-term after-tax wealth within risk and liquidity limits. It cannot trade autonomously.
 
-Use [RUN](RUN.md) for a proactive review or a specific owner question. [PLAYBOOK-01](research/PLAYBOOK-01.md) guides judgment. [PERSONAL-V3](research/PERSONAL-V3.md) keeps funding separate.
+1. **GitHub-side financial intelligence.** Reviewed Python on the authorized host collects public observations and independent closes. It produces dated market briefs and supports funding and outcome calculations without brokerage access or model calls.
+2. **ChatGPT-side investment research.** ChatGPT uses the verified brief, authorized account history and primary sources to challenge assumptions, compare alternatives under [PERSONAL-V3](research/PERSONAL-V3.md) and [PLAYBOOK-01](research/PLAYBOOK-01.md), and revisit private judgments.
 
-| Capability | Available today | Limit |
-|---|---|---|
-| Daily Financial Intelligence | Validated public packet to dated JSON and phone Markdown | Collection and private readback need verification each session |
-| Personal Portfolio Review | Private ChatGPT procedure and six-section template | Account reads require authorized connectors in that session |
-| Account-Specific Capital Allocation | Deterministic funding, weight and scenario comparisons | Inputs require settlement, dated exposures and explicit tax assumptions |
-| Decision Journal and Outcome Evaluation | Private append-only notes and linked follow-ups | Manual qualitative review, no automatic attribution |
-
-The owner decides. No trading, scheduled execution or paid inference is enabled by these instructions. See [current evidence](STATE.md) and [tasks](PLAN.md). Historical material is catalogued separately in the [archive index](archive/INDEX.md).
+The existing private Drive connects the two. Interactive readback works. Unattended archival and scheduled personal access remain unverified. Only investment is active. Codex handles specific maintenance issues on demand.
 
 ## Phone control
 
-Open [RUN](RUN.md) for either review mode. Historical links to this heading refer to retired controls in the archive.
+Use [RUN](RUN.md) and the latest verified Drive folder. Start with Markdown and check the cutoff. The owner can request a review or consider a proactive finding.
 
 ## Development checks
 
-Use the repository Python environment with the pinned research and performance dependencies. Run `python -m pytest -q`. Private-host checks run separately outside CI.
+Follow [AGENTS](AGENTS.md) and its five decision questions, [current priorities](PLAN.md) and [checkpoint](STATE.md). Public CI runs synthetic checks. The [archive index](archive/INDEX.md) is for explicit reproduction only.
