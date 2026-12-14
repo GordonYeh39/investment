@@ -1,6 +1,8 @@
 # Prior-art research gate — v0.1
 2026-12-12. Owner requirement: do not invent arbitrary strategies and run arbitrary tests. Reuse public evidence, data and code before new research. This initial catalog is a starting point, not an exhaustive survey or investment recommendation.
 
+For active decision procedures use [PLAYBOOK-01](research/PLAYBOOK-01.md) and the [source register](research/INTEL-01.md#source-choice). [Earlier register](PRIOR_ART_REGISTER.md) dates and scope remain unchanged.
+
 ## Gate R0 (mandatory before new hypothesis or parameter search)
 1. Specify portfolio objective, constraints, decision frequency, investable universe, capacity, data availability and risk. Separate strategic core from tactical overlay.
 2. Search primary academic literature, institutional public research, published index methodologies and mature open-source implementations. Log query, date, source/version, coverage, access/license, empirical evidence, costs, timing, implementation details, limitations, conflicting evidence and reproducibility. Include null results and failure to replicate. Do not claim exhaustive coverage or access to proprietary alpha.

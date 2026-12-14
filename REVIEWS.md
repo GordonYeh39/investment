@@ -1,5 +1,30 @@
 # Independent review and corrective actions
 
+## OPERATE-02 · 14 Dec 2026 UTC
+
+- PASS · Reviewed #27 at 59c247b against the skill. Philosophy, ten procedures, mandates, gap checks, evidence boundaries and historical controls are consistent. No merge authorization. No release or runtime change needed.
+- Context limitation · One headline and two issuer filings retained their types. The compact index cannot answer a cash-conversion question alone. Read the matching quarterly statement and management discussion, then reconcile with SEC structured facts from the same filing. Four matched series verified, one revenue tag lookup empty. Never substitute zero. Separately retain governance evidence.
+- Exploratory review proxy · Both forms would send one irrelevant document for this question. Selecting the matching statement sent one relevant document, no false lead and no miss on these three records. Neither policy establishes classifier accuracy. Labels preceded measured replay, with projection logic already known. Three public reads took about 2.14 seconds excluding analysis. Human time unknown. No tuning.
+- BLOCKED · No independently receipted model route for the question. Defer paid XLK research on relevance grounds. PENDING · Fresh seal, subsequent observations and a real funded comparison. No personal proposal supplied.
+
+## OPERATE-01 · 14 Dec 2026 UTC
+
+Reviewed PR #27 at 31051a5 against the investment skill. No material change required to mandates or controls. CI success does not approve merge. Private pin unchanged.
+
+- PASS · Four previously unsampled official items labeled before baseline replay. Later primary checks kept separate from the information cutoff. Official publication predates collection. No evidence of new positioning or current bank stress.
+- FAIL · Using macro as a review priority proxy surfaced a student competition and left a proposed short-reporting change under commentary. Two relevant leads surfaced, one missed and one false alert. Checking the changed measure manually swapped the latter pair with three leads either way. Four page checks and one PDF, human time unknown. Selected cases only. Retest independently before changing rules.
+- BLOCKED · No approved prospective invocation, unused task authority or independent timely receipt. PENDING · Eligible packet, separate seal, six independent closes and an actual owner proposal. No post hoc answer. No new fees incurred for data or inference.
+- Local checks passed 149 tests and CI-scoped lint and formatting. Wider non-CI Ruff checks exposed pre-existing style findings including 49 files outside formatting compliance. Leave unrelated files intact.
+
+## Current review · PLAYBOOK-01 · 14 Dec 2026 UTC
+
+- Keep V3 capital, prior-art and temporal controls. Adapt phone and drift reports, skill and [source review](research/INTEL-01.md#information-gap-review). Retire public commit triggers as personal instructions. Defer paid feeds, extra agents and trading experiments.
+- Existing Finding and Answer carry evidence, countercase and invalidation. Thesis and Forecast carry horizons. AllocationReview checks resources. Principle, mandate, missing context, correction and later outcome belong in linked private notes. Archive.publish and retrieve round-tripped the five-item review. No schema change or classifier retuning.
+- Both missed target context and regulatory ambiguity justify checking speaker and period. Next test on independently labelled fresh items. Incorrect vendor or speech links and blocked full text were excluded in favor of verified originals. The sealed runtime's pinned diagnostic code and consumed slots serve no new purpose here. No deployment.
+- EXP-003 inputs reproduced FLOW-01 byte-for-byte. Nine-session replay matched previous stdout, including rejected valuation. No new forward evidence.
+
+## Earlier reviews · historical dispositions retained
+
 ## Dec 13 UTC · Daily intelligence
 A benchmark field did not change absolute directional scoring. Added an isolated relative comparison across six independent closes with pre-open and missing-data checks. Original lifecycle untouched. Synthetic positive return below benchmark correctly loses. No inference or realized performance. Verify future receipts and source support independently.
 
