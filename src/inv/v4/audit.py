@@ -9,6 +9,7 @@ from pydantic import AwareDatetime, Field, ValidationError
 from inv.performance.contracts import Record
 from .contracts import ADAPTER, NEEDS, Agent, Artifact, Evidence, Hash, Id, Ref, Status
 from .finance import CAL, financial
+from .research import DailyReview, Severity, companion
 
 
 class Window(Record):
@@ -19,6 +20,13 @@ class Window(Record):
     max_delay_seconds: int = Field(ge=0)
     expected: tuple[Ref, ...]
     sources: tuple[Evidence, ...]
+    scheduled: dict[Id, AwareDatetime]
+    gaps: dict[Id, dict[str, Severity]] = Field(default_factory=dict)
+    case_gaps: dict[Id, dict[Id, Severity]] = Field(default_factory=dict)
+    research_pin: Hash | None = None
+    semantic_pin: Hash | None = None
+    independent_reviewer: Id | None = None
+    decision_cutoff: AwareDatetime | None = None
 
 
 class Check(Record):
@@ -47,7 +55,10 @@ class Receipt(Record):
     checks: tuple[Check, ...]
     latency_seconds: float | None
     resources: dict[Id, float | None]
-    research_quality: Literal["NOT_APPLICABLE"] = "NOT_APPLICABLE"
+    gaps: dict[str, Severity] = Field(default_factory=dict)
+    case_gaps: dict[Id, dict[Id, Severity]] = Field(default_factory=dict)
+    semantic_verdicts: dict[Id, Status] = Field(default_factory=dict)
+    research_quality: Status = "NOT_APPLICABLE"
     economic_value: Literal["NOT_APPLICABLE"] = "NOT_APPLICABLE"
 
 
@@ -76,8 +87,10 @@ def unique(pairs):
     return result
 
 
-def parse(raw: bytes) -> Artifact:
-    json.loads(raw.decode("utf-8"), object_pairs_hook=unique)
+def parse(raw: bytes) -> Artifact | DailyReview:
+    obj = json.loads(raw.decode("utf-8"), object_pairs_hook=unique)
+    if isinstance(obj, dict) and obj.get("schema_version") == "4.2":
+        return DailyReview.model_validate_json(raw, strict=True)
     return ADAPTER.validate_json(raw, strict=True)
 
 
@@ -85,7 +98,9 @@ def digest(raw):
     return sha256(raw).hexdigest()
 
 
-def _timing(a, w, check):
+def _timing(a, w, check, run):
+    anchor = w.scheduled[run]
+    check("schedule_anchor", anchor == a.scheduled_at_utc, "SCHEDULER_FAILURE")
     times = (a.scheduled_at_utc, a.started_at_utc, a.completed_at_utc, a.data_cutoff_utc)
     check("utc", all(t.utcoffset() == timedelta(0) for t in times))
     check(
@@ -95,7 +110,7 @@ def _timing(a, w, check):
     )
     check(
         "delay",
-        a.started_at_utc - a.scheduled_at_utc <= timedelta(seconds=w.max_delay_seconds),
+        timedelta(0) <= a.started_at_utc - anchor <= timedelta(seconds=w.max_delay_seconds),
         "SCHEDULER_FAILURE",
     )
     day = str(w.trading_date)
@@ -111,13 +126,17 @@ def _timing(a, w, check):
 def _sources(a, w, sources, check):
     kind = {"A1": "market", "A2": "snapshot", "A6": "outcome"}.get(a.agent_id, "support")
     required = [t for t in a.evidence if t.kind == kind]
+    if isinstance(a, DailyReview):
+        kind = None
     check(
         "evidence",
-        bool(required) and (kind == "support" or len(required) == 1),
+        (not a.evidence or all(t.kind in ("support", "history") for t in a.evidence))
+        if kind is None
+        else bool(required) and (kind == "support" or len(required) == 1),
         "INSUFFICIENT_EVIDENCE",
         "BLOCKED",
     )
-    check("coverage", not a.missing_data, "INSUFFICIENT_EVIDENCE", "BLOCKED")
+
     for t in a.evidence:
         raw = sources.get(t.sha256)
         trusted = t in w.sources and raw is not None
@@ -153,7 +172,10 @@ def validate(w: Window, blobs: list[tuple[str, bytes]], sources: dict[str, bytes
     """Return detached receipts and actual edges. Expected references are a trusted run manifest."""
     by = {ref.producer: ref for ref in w.expected}
     if (
-        set(by) != set(NEEDS)
+        set(w.scheduled) != {x.agent_run_id for x in w.expected}
+        or not w.gaps.keys() <= w.scheduled.keys()
+        or any(t.utcoffset() != timedelta(0) for t in w.scheduled.values())
+        or set(by) != set(NEEDS)
         or len(w.expected) != 6
         or any(
             len({getattr(x, k) for x in w.expected}) != 6 for k in ("artifact_id", "agent_run_id")
@@ -161,6 +183,10 @@ def validate(w: Window, blobs: list[tuple[str, bytes]], sources: dict[str, bytes
         or any(x.workflow_run_id != w.workflow_run_id for x in w.expected)
     ):
         raise ValueError("ambiguous trusted run manifest")
+    if w.case_gaps and not w.research_pin:
+        raise ValueError("case gaps require research")
+    if (w.case_gaps or w.research_pin or w.semantic_pin) and by["A6"].schema_version != "4.2":
+        raise ValueError("companions require a daily review registration")
     if w.as_of > datetime.now(timezone.utc):
         raise ValueError("future validation clock")
     verified_at = datetime.now(timezone.utc)
@@ -185,6 +211,8 @@ def validate(w: Window, blobs: list[tuple[str, bytes]], sources: dict[str, bytes
         a = parsed.get(k)
         actual = digest(data[key]) if key in data else None
         checks = []
+        gaps = dict(w.gaps.get(ref.agent_run_id, {}))
+        verdicts = {}
 
         def check(
             name,
@@ -217,8 +245,17 @@ def validate(w: Window, blobs: list[tuple[str, bytes]], sources: dict[str, bytes
                 (a.agent_id, a.workflow_run_id, a.artifact_id, a.agent_run_id, a.policy_commit)
                 == (k, w.workflow_run_id, key, ref.agent_run_id, w.policy_commit),
             )
+            check("version", a.schema_version == ref.schema_version, "SCHEMA_FAILURE")
+            for item in a.missing_data:
+                gaps.setdefault(item, "critical")
+            check(
+                "coverage",
+                not gaps and not (k == "A6" and any(w.case_gaps.values())),
+                "INSUFFICIENT_EVIDENCE",
+                "BLOCKED" if "critical" in gaps.values() else "NOT_APPLICABLE",
+            )
             check("cycle", key not in walk(graph, key), "DEPENDENCY_FAILURE")
-            _timing(a, w, check)
+            _timing(a, w, check, ref.agent_run_id)
             invalid = [p for p in needs if receipts[p].status != "PASS"]
             refused = a.execution_status == "BLOCKED" and a.result is None
             check(
@@ -227,7 +264,8 @@ def validate(w: Window, blobs: list[tuple[str, bytes]], sources: dict[str, bytes
                 and len(a.input_artifacts) == len(needs),
                 "DEPENDENCY_FAILURE",
             )
-            if needs:
+            daily = isinstance(a, DailyReview) and k == "A6"
+            if needs and not daily:
                 check("dependencies", not invalid, "DEPENDENCY_FAILURE", "BLOCKED")
                 if invalid:
                     check(
@@ -251,8 +289,15 @@ def validate(w: Window, blobs: list[tuple[str, bytes]], sources: dict[str, bytes
             check(
                 "result", (a.result is not None) == (a.execution_status == "PASS"), "SCHEMA_FAILURE"
             )
-            if not invalid and a.result is not None and a.agent_id == k and actual == ref.sha256:
+            if (
+                (not invalid or daily)
+                and a.result is not None
+                and a.agent_id == k
+                and actual == ref.sha256
+            ):
                 for p in needs:
+                    if p in invalid:
+                        continue
                     check(
                         "dependency_time",
                         parsed[p].completed_at_utc <= a.started_at_utc
@@ -262,6 +307,21 @@ def validate(w: Window, blobs: list[tuple[str, bytes]], sources: dict[str, bytes
                 if CAL.is_session(str(w.trading_date)):
                     try:
                         _sources(a, w, sources, check)
+                        if daily:
+                            if w.research_pin:
+                                check(
+                                    "original_cutoff",
+                                    "A5" not in invalid
+                                    and w.decision_cutoff == parsed["A5"].data_cutoff_utc,
+                                    "DEPENDENCY_FAILURE",
+                                    "BLOCKED",
+                                )
+                            if w.semantic_pin and "A5" not in invalid:
+                                check(
+                                    "review_after_decision",
+                                    a.started_at_utc >= parsed["A5"].completed_at_utc,
+                                )
+                            verdicts = companion(a, w, sources, check, parsed.get("A5"))
 
                         def calc(name, ok, *, record=check):
                             record(
@@ -285,19 +345,21 @@ def validate(w: Window, blobs: list[tuple[str, bytes]], sources: dict[str, bytes
                                 else "CALCULATION_ERROR",
                             )
 
-                        if k == "A6":
+                        if k == "A6" and not daily:
                             check(
                                 "frozen_decision",
                                 a.result.outcome.decision_digest == by["A5"].sha256,
                                 "EVALUATION_ERROR",
                             )
-                        financial(a, parsed, calc)
+                        if not daily:
+                            financial(a, parsed, calc)
                     except (
                         ValueError,
                         OverflowError,
                         ZeroDivisionError,
                         StopIteration,
                         ValidationError,
+                        RecursionError,
                     ):
                         check("domain", False, "EVALUATION_ERROR")
         status = next(
@@ -314,7 +376,18 @@ def validate(w: Window, blobs: list[tuple[str, bytes]], sources: dict[str, bytes
             verified_at=verified_at,
             window_digest=w.digest(),
             evaluated_as_of=w.as_of,
-            evidence_pins=tuple(t.sha256 for t in a.evidence) if a else (),
+            gaps=gaps,
+            case_gaps=w.case_gaps if k == "A6" else {},
+            semantic_verdicts=verdicts if status == "PASS" else {},
+            research_quality=next(
+                (s for s in ("FAIL", "BLOCKED", "PASS") if s in verdicts.values()), "NOT_APPLICABLE"
+            )
+            if status == "PASS"
+            else "BLOCKED",
+            evidence_pins=tuple(t.sha256 for t in a.evidence)
+            + (tuple(p for p in (w.research_pin, w.semantic_pin) if p) if k == "A6" else ())
+            if a
+            else (),
             status=status,
             execution=a.execution_status if a else None,
             checks=tuple(checks),
@@ -352,9 +425,13 @@ def evaluate_case(w: Window, blobs: list[tuple[str, bytes]], sources: dict[str, 
     data = dict(blobs)
     d = parse(data[reviews["A5"]["artifact_id"]]).result
     a6 = reviews["A6"]
-    if a6["status"] == "FAIL":
+    if (
+        a6["status"] == "FAIL"
+        and next(x for x in w.expected if x.producer == "A6").schema_version == "4.1"
+    ):
         return unavailable("invalid_evaluation", "FAIL")
-    e = parse(data[a6["artifact_id"]]).result if a6["status"] == "PASS" else None
+    review = parse(data[a6["artifact_id"]]) if a6["status"] == "PASS" else None
+    e = review.result if review and not isinstance(review, DailyReview) else None
     state = eligible(d, e, w.as_of)
     if state != "matured":
         return unavailable(state, "NOT_APPLICABLE" if state == "abstained" else "BLOCKED")

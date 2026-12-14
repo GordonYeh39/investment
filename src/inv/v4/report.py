@@ -48,7 +48,7 @@ def incidents(report):
     results = {}
     for key, r in by.items():
         affected = [key, *[n for n in walk(graph, key, True) if n in by and n != key]]
-        failed = [x for x in r.checks if x.status != "PASS"]
+        failed = [x for x in r.checks if x.status in ("BLOCKED", "FAIL")]
         for x in failed:
             if x.check_id == "dependencies" or (
                 x.check_id == "execution" and x.status == "BLOCKED"
@@ -136,6 +136,14 @@ def scorecard(reports, labels: dict[str, ReviewLabels] | None = None):
         dates = [r.trading_date.isoformat() for r in runs]
         card = dict(
             n=len(items),
+            missing_by_severity={
+                level: sum(
+                    list(items.values()).count(level)
+                    for r in runs
+                    for items in (r.gaps, *r.case_gaps.values())
+                )
+                for level in ("critical", "material", "optional")
+            },
             start=min(dates, default=None),
             end=max(dates, default=None),
             execution=rate([None if r.execution is None else r.execution == "PASS" for r in runs]),

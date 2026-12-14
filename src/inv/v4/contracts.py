@@ -34,7 +34,7 @@ class Ref(Record):
     artifact_id: Id
     workflow_run_id: Id
     agent_run_id: Id
-    schema_version: Version
+    schema_version: Literal["4.1", "4.2"]
     sha256: Hash
 
 

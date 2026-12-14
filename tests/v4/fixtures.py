@@ -198,6 +198,11 @@ def case(mode):
             trading_date=day,
             policy_commit="a" * 40,
             as_of="2026-01-07T00:00:00Z",
+            scheduled={
+                **{f"runA{i}": f"2026-01-05T13:4{i}:00Z" for i in range(1, 6)},
+                "runA1": at if mode == "late" else "2026-01-05T13:41:00Z",
+                "runA6": "2026-01-06T18:00:00Z" if mode == "early" else "2026-01-06T21:20:00Z",
+            },
             max_delay_seconds=300,
             expected=list(refs.values()),
             sources=trusted,
