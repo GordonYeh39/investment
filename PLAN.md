@@ -1,7 +1,7 @@
 # Current work queue
 
-1. Protect the two existing Dec 14 XNYS collections. Verify actual times, source gaps and private readbacks. At a fresh eligible cutoff apply [DAILY-INTEL-01](research/DAILY-INTEL-01.md) separately. No answer on the interim question. Dec 15–18 and 21 closes need independent capture. No implicit schedule or paid call.
-2. For the next real proposal use [PLAYBOOK-01](research/PLAYBOOK-01.md) and [V3](research/PERSONAL-V3.md). Preserve original intent first. Sample both routes on fresh disclosures using the [speaker and period check](research/INTEL-01.md#information-gap-review). No new strategy in progress.
+1. Protect the two existing Dec 14 XNYS collections. Verify actual times, source gaps and private readbacks. At a fresh eligible cutoff apply [DAILY-INTEL-01](research/DAILY-INTEL-01.md) separately. Verify the seal explicitly since the collection task alone does not guarantee it. No answer on the interim question. Dec 15–18 and 21 closes need independent capture. No implicit schedule or paid call.
+2. For the next real proposal use [PLAYBOOK-01](research/PLAYBOOK-01.md) and [V3](research/PERSONAL-V3.md). Preserve original intent first. Recheck both routes on unseen releases, including non-economic official announcements and proposed reporting changes, using the [speaker and period check](research/INTEL-01.md#information-gap-review). No new strategy in progress.
 3. On Jan 12, 2027 (Taipei day 30) compare against the owner-only checklist. Include errors, unresolved cases, cost, time and net effects at original maturities. Target under 15 maintenance minutes/week and at most $5 API/month, not spending authority or a deadline for skill.
 
 ## Historical work queues · inactive

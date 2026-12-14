@@ -1,5 +1,14 @@
 # Independent review and corrective actions
 
+## OPERATE-01 · 14 Dec 2026 UTC
+
+Reviewed PR #27 at 31051a5 against the investment skill. No material change required to mandates or controls. CI success does not approve merge. Private pin unchanged.
+
+- PASS · Four previously unsampled official items labeled before baseline replay. Later primary checks kept separate from the information cutoff. Official publication predates collection. No evidence of new positioning or current bank stress.
+- FAIL · Using macro as a review priority proxy surfaced a student competition and left a proposed short-reporting change under commentary. Two relevant leads surfaced, one missed and one false alert. Checking the changed measure manually swapped the latter pair with three leads either way. Four page checks and one PDF, human time unknown. Selected cases only. Retest independently before changing rules.
+- BLOCKED · No approved prospective invocation, unused task authority or independent timely receipt. PENDING · Eligible packet, separate seal, six independent closes and an actual owner proposal. No post hoc answer. No new fees incurred for data or inference.
+- Local checks passed 149 tests and CI-scoped lint and formatting. Wider non-CI Ruff checks exposed pre-existing style findings including 49 files outside formatting compliance. Leave unrelated files intact.
+
 ## Current review · PLAYBOOK-01 · 14 Dec 2026 UTC
 
 - Keep V3 capital, prior-art and temporal controls. Adapt phone and drift reports, skill and [source review](research/INTEL-01.md#information-gap-review). Retire public commit triggers as personal instructions. Defer paid feeds, extra agents and trading experiments.
