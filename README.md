@@ -1,5 +1,7 @@
 # Personal investment review
 
+Start with the [five decision questions](AGENTS.md#five-decision-questions). Verify resources and exposure, compare the next best use with waiting, then check what the judgment added. Only investment is under development. Investment-runtime is dormant.
+
 Use [RUN](RUN.md) for a proactive review or a specific owner question. [PLAYBOOK-01](research/PLAYBOOK-01.md) guides judgment. [PERSONAL-V3](research/PERSONAL-V3.md) keeps funding separate.
 
 | Capability | Available today | Limit |

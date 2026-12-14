@@ -1,5 +1,7 @@
 # Private operation
 
+Use the [five questions](AGENTS.md#five-decision-questions) in both modes. The operator handles public evidence. Only authorized ChatGPT handles private account reads and personal judgment. No account inputs in either repository.
+
 ## A · Proactive daily review
 
 No owner proposal required. On the existing authorized private host with the reviewed checkout and its Python environment, outside CI and Git storage, use the existing owner-only root. The operator checks the XNYS calendar and completed records by session and phase first. Skip holidays and completed phases. Never repeat an existing scheduled capture. For a missing phase within the authorized window only, use the corresponding line.
@@ -34,6 +36,12 @@ Freeze the original wording, funds, reason and fallback privately before advice.
 2. In authorized ChatGPT the owner opens that link or selects the newest verified “Market brief” pair by cutoff from connected Drive. Grant personal read consent only if prompted. Ask ChatGPT to read **both** originals, verify raw file hashes against the receipt where available and report cutoff, packet digest, stale fields and missing items. If bytes cannot be verified there, mark independent verification pending. Do not treat a search result, generated summary or latest upload time as verification.
 3. Owner prompt for A — “Use the verified pair and the personal brief template. Read IBKR and Robinhood positions, account values, settled cash, transactions and available lots read-only through my connected accounts. Read prior private decisions, compare changes and apply the two mandates. No proposal from me. Identify unsupported conclusions.” For B append the already frozen question instead of the no-proposal sentence. Supply the [template](templates/personal-investment-brief.md) as text if the chat cannot open the repository.
 4. ChatGPT records connector observation times, coverage, currency and reconciliation gaps. Do not transfer credentials, export statements to GitHub or use buying power as cash. Ask only for missing material owner facts such as confirmed contributions, tax jurisdiction or liquidity constraints. Without a verified account, withhold its personalized conclusions. Store the completed report only in the owner's private workspace. No code in this checkout reads these accounts.
+
+### Complete the two private comparisons
+
+- For IBKR verify the amount, date and posted status of the next confirmed contribution. Reconcile earlier contribution allocations with current look-through and recent exits. Compare the existing contribution policy with redirecting the same cash toward a less overlapping exposure, a broad comparator and retaining cash at its actual yield. Contrast valuation and growth requirements. Leave unposted money conditional. Prefer continued ownership unless the full defensive and reentry comparison passes.
+- For Robinhood start with the actual incumbent and settled cash net of commitments. Review prior exits, leverage and proceeds reuse. Compare no action, cash only and the best supported replacement using the same resources and horizon. Include the full forgone return, sale timing, spread, settlement, liquidity and explicit lot-based tax scenarios. No extra funding. If no credible candidate clears the hurdle, explain why waiting deserves consideration.
+- Verify the returned report separately. Check the cited packet and cutoff, reconcile snapshot totals and history, repeat the funding and hurdle math and check no unsupported recommendation survives missing facts. Save the actual private judgment before outcomes. An unverified handoff leaves this step pending.
 
 ### Fictional output example · no owner information
 
@@ -76,7 +84,7 @@ print(pin)
 PYTHON
 ```
 
-At the frozen trigger, independently collect the relevant release or close, record missing or pending if unavailable and compare against the original reference. Append a separate outcome citing the parent digest. Keep actual action distinct from review, and compare identical funded paths net of costs or report local contrasts only. Qualitative notes need no paper registration. For actual numerical forecasts use the existing [lifecycle](research/LIFECYCLE.md) at their own maturity, including after exit. Do not relax registration, timing and receipt controls for formal experiments.
+At the frozen trigger, separate information completeness, reasoning against the evidence then available, feasibility and discipline of the actual decision, and incremental after-tax wealth net of operating costs versus waiting and existing policy. Unknown inputs leave economic value unknown. For an informal note do not claim authenticated forecast evidence. Then independently collect the relevant release or close, record missing or pending if unavailable and compare against the original reference. Append a separate outcome citing the parent digest. Keep actual action distinct from review, and compare identical funded paths net of costs or report local contrasts only. Qualitative notes need no paper registration. For actual numerical forecasts use the existing [lifecycle](research/LIFECYCLE.md) at their own maturity, including after exit. Do not relax registration, timing and receipt controls for formal experiments.
 
 ## Continuity pending owner approval
 

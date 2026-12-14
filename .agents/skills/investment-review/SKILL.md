@@ -7,6 +7,8 @@ description: Review daily intelligence, private review, allocation and decision 
 
 Apply [the operating contract](../../../AGENTS.md) and [playbook](../../../research/PLAYBOOK-01.md).
 
+Require answers or explicit unknowns for [all five questions](../../../AGENTS.md#five-decision-questions). Verify the exact evidence, exposed capital, funded alternative, after-tax case for acting versus waiting and independent test of value. Keep judgment quality separate from what the owner actually did. Leave Investment-runtime dormant.
+
 1. Which actual investment or operational problem does this change solve?
 2. Which account mandate does it serve?
 3. Can an existing mature method solve it more simply?

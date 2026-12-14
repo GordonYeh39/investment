@@ -1,10 +1,10 @@
 # Active checklist
 
-| Deliverable | Status | Acceptance test | Blocker |
+Apply the [five decision questions](AGENTS.md#five-decision-questions) in order. Leave unknowns explicit.
+
+| Deliverable | Status | Acceptance test | Remaining blocker |
 |---|---|---|---|
-| Daily collection and independent outcomes | Pending | Dated packet before 09:00 New York and separate verified close for each XNYS session | Dec 14 tasks pending, further automation unapproved |
-| Daily intelligence | Passed locally | One packet produces matching private JSON and Markdown, repeat unchanged | Separate ChatGPT receipt pending |
-| Private portfolio handoff | Pending | Authorized ChatGPT opens latest verified pair, cites cutoff and separately retrieves both accounts | Separate session test |
-| Account-specific comparisons | Passed locally | Reconcile confirmed cash, exposures and replacement scenarios by hand | Real cases need verified inputs |
-| Journal and outcomes | Passed locally | Append an outcome and recover unchanged original by digest | Actual follow-up depends on a real case |
-| Operational fixes | Pending | Confirm receipts and recover missed sync without duplicate captures | Calendar tasks require evidence of execution |
+| Daily facts and independent outcomes | Interim verified | Check the Dec 14 premarket packet and separate post-close readback against actual session times | Neither one-time task due yet. Recurrence unapproved |
+| Capital and exposures | Pending | Authorized ChatGPT reads the verified pair and reconciles separate cash, history and dated look-through | No verified private review returned |
+| Better funded use versus waiting | Pending | Compare the next confirmed contribution with existing policy and a settled replacement with its incumbent, net of cost and tax scenarios | Actual resources, exposure and tax evidence required |
+| Judgment and value | Research only | Preserve original intent if any, judgment and cutoff before outcomes. Append independent results and compare identical funded resources | Informal public-market review available. Personal judgment and later outcomes absent |
