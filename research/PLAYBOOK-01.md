@@ -4,7 +4,7 @@
 
 ## One screen before acting
 
-1. **Before advice**, write the proposed action, size, funding, reason, UTC cutoff and what you would otherwise do. Identify the relevant account and procedure below.
+1. **Before advice**, preserve any owner proposal, size, funding and reason. In proactive mode record the evidence trigger and leave owner intent absent. Identify the relevant account and procedure below.
 2. **What changed?** Cite the original release, period and first observation. Separate measured facts from interpretation. State what growth, margins or durability today's price seems to require. If consensus is unavailable, label it unknown.
 3. **Try to disprove the idea.** Give the strongest contrary evidence and a plausible alternative explanation. Separate business, valuation, sentiment, timing, size and instrument. What would change your mind?
 4. **Can you afford to be wrong?** Compare doing nothing, the best simpler funded alternative and the proposal under favorable, ordinary and adverse paths. Include cash needs and overlapping exposures across accounts. No shared spending pool.
@@ -47,4 +47,4 @@ These four layers have different revision rules. Principles below constrain [PER
 
 Use the private review history to select checks. For strategic flows reconstruct the marginal overlap of repeated purchases and any rapid reentry (1–4). For active reallocations reconcile sales and subsequent funding before claiming missed compounding (5–6, 9–10). Separate voluntary adds from reinvestment, daily leverage from sector exposure, and open losses from completed cycles (7–9). A closed-only sample can reverse a behavioral conclusion. Keep all account evidence private.
 
-For each material case retain principle and procedure, original proposal, cutoff and source references, contrary facts, unknowns, expected observation, independent judgment or absence, actual choice, horizon and comparator. Link revisions to the original. Apply the [gap review](INTEL-01.md#information-gap-review) before any correction. Report research integrity, forecast results and funded economic effects separately. Never sum overlapping alternatives. Use a chronological funded path or report only local contrasts. Compare with the owner-only checklist after incremental costs and time. At day 30 review usefulness and failures, not proof of alpha.
+Use the [journal procedure](../RUN.md) for follow-up. Compare with the owner-only checklist after incremental costs and time. A short review can diagnose failures, not prove alpha.
