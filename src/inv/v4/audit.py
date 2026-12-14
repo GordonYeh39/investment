@@ -2,7 +2,7 @@
 
 import json
 from collections import Counter
-from datetime import date, timedelta
+from datetime import date, timedelta, datetime, timezone
 from hashlib import sha256
 from typing import Literal
 from pydantic import AwareDatetime, Field, ValidationError
@@ -39,6 +39,8 @@ class Receipt(Record):
     sha256: Hash
     actual_sha256: Hash | None
     evidence_pins: tuple[Hash, ...]
+    window_digest: Hash
+    evaluated_as_of: AwareDatetime
     verified_at: AwareDatetime
     status: Status
     execution: Status | None
@@ -140,7 +142,9 @@ def _sources(a, w, sources, check):
                 d = t.observed.astimezone(CAL.tz).date()
                 check(
                     "freshness",
-                    d == target if kind == "market" else d in (target, w.trading_date),
+                    (d == target and t.observed >= CAL.session_close(str(target)))
+                    if kind == "market"
+                    else d in (target, w.trading_date),
                     "SOURCE_DATA_ERROR",
                 )
 
@@ -157,6 +161,9 @@ def validate(w: Window, blobs: list[tuple[str, bytes]], sources: dict[str, bytes
         or any(x.workflow_run_id != w.workflow_run_id for x in w.expected)
     ):
         raise ValueError("ambiguous trusted run manifest")
+    if w.as_of > datetime.now(timezone.utc):
+        raise ValueError("future validation clock")
+    verified_at = datetime.now(timezone.utc)
     counts = Counter(k for k, _ in blobs)
     data = dict(blobs)
     unknown = sorted(data.keys() - {x.artifact_id for x in w.expected})
@@ -304,7 +311,9 @@ def validate(w: Window, blobs: list[tuple[str, bytes]], sources: dict[str, bytes
             artifact_id=key,
             sha256=ref.sha256,
             actual_sha256=actual,
-            verified_at=w.as_of,
+            verified_at=verified_at,
+            window_digest=w.digest(),
+            evaluated_as_of=w.as_of,
             evidence_pins=tuple(t.sha256 for t in a.evidence) if a else (),
             status=status,
             execution=a.execution_status if a else None,
@@ -356,3 +365,25 @@ def evaluate_case(w: Window, blobs: list[tuple[str, bytes]], sources: dict[str, 
         additive=False,
         economic_value="NOT_APPLICABLE",
     )
+
+
+def verify_receipt(raw: bytes, trusted_pin: str, ref: Ref, window: Window):
+    """Read detached validator bytes with a separately delivered trusted receipt pin."""
+    if digest(raw) != trusted_pin:
+        raise ValueError("unverified receipt")
+    json.loads(raw, object_pairs_hook=unique)
+    receipt = Receipt.model_validate_json(raw, strict=True)
+    if (
+        receipt.window_digest != window.digest()
+        or ref not in window.expected
+        or (
+            receipt.agent_id,
+            receipt.agent_run_id,
+            receipt.artifact_id,
+            receipt.workflow_run_id,
+            receipt.sha256,
+        )
+        != (ref.producer, ref.agent_run_id, ref.artifact_id, ref.workflow_run_id, ref.sha256)
+    ):
+        raise ValueError("wrong receipt")
+    return receipt.model_dump(mode="json")

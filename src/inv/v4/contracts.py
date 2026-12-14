@@ -115,7 +115,20 @@ class Portfolio(Record):
     books: tuple[Book, Book]
 
 
+class CostScenario(Record):
+    """Explicit scenario, never a tax determination. No implicit loss credit."""
+
+    alternative: Id
+    fee: Money
+    spread_slippage_bps: Money
+    sold_basis: Money
+    gain_rate: float = Field(ge=0, le=1)
+    remaining_settled: Money
+
+
 class Proposal(Record):
+    costs: tuple[CostScenario, ...] = ()
+
     allocation: AllocationReview
     pe: float | None
     assumptions: tuple[Text, ...] = Field(min_length=1)

@@ -141,6 +141,10 @@ def scorecard(reports, labels: dict[str, ReviewLabels] | None = None):
             execution=rate([None if r.execution is None else r.execution == "PASS" for r in runs]),
             validation=rate([r.status == "PASS" for r in runs]),
             latency_seconds=[r.latency_seconds for r in runs],
+            latency_missing=sum(r.latency_seconds is None for r in runs),
+            resource_missing=sum(
+                not r.resources or any(v is None for v in r.resources.values()) for r in runs
+            ),
             reported_resources=[r.resources for r in runs],
         )
         for name, keys in {

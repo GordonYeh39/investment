@@ -68,9 +68,36 @@ def metrics(d: Decision, e: Evaluation):
     )
 
 
+def costs(proposal: Proposal, check):
+    options = {p.label: p for p in proposal.allocation.alternatives}
+    check(
+        "cost_scenarios",
+        len(set(x.alternative for x in proposal.costs)) == len(proposal.costs)
+        and all(x.alternative in options for x in proposal.costs),
+    )
+    for scenario in proposal.costs:
+        option = options.get(scenario.alternative)
+        if option is None:
+            continue
+        bought = sum(x.value for x in option.buys)
+        sold = sum(x.value for x in option.sells)
+        fee = scenario.fee + (bought + sold) * scenario.spread_slippage_bps / 10000
+        reserve = max(0, sold - scenario.sold_basis) * scenario.gain_rate
+        check("friction", same(option.friction, fee))
+        check(
+            "tax_scenario",
+            same(option.tax_reserve, reserve) and (sold > 0 or not scenario.sold_basis),
+        )
+        check(
+            "remaining_settled",
+            same(scenario.remaining_settled, proposal.allocation.settled - bought - fee - reserve),
+        )
+
+
 def financial(a: Artifact, parents, check):
     r = a.result
     if isinstance(r, Market):
+        check("quote_currency", r.quote.currency == "USD")
         check("return", same(r.change, r.quote.price / r.quote.prior - 1))
     elif isinstance(r, Portfolio):
         check("separate_books", {b.mandate for b in r.books} == {"strategic", "finite"})
@@ -81,6 +108,8 @@ def financial(a: Artifact, parents, check):
         check("valuation", same(r.pe, q.price / q.eps if q.eps and q.eps > 0 else None))
         mandate = "strategic" if a.agent_id == "A3" else "finite"
         book = next(b for b in parents["A2"].result.books if b.mandate == mandate)
+        if r.costs:
+            costs(r, check)
         x = r.allocation
         check(
             "funding",

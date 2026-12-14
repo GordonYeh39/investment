@@ -114,3 +114,62 @@ def test_flows_and_risk():
     assert r["volatility"] == pytest.approx((0.02 * 252) ** 0.5)
     assert r["sharpe"] == pytest.approx(0)
     assert r["drawdown"] == pytest.approx(-0.1)
+
+
+def test_explicit_scenario_and_funding():
+    from inv.v4.finance import costs
+    from inv.v4.contracts import Proposal
+    from .fixtures import raw
+
+    payload = json.loads(case("control")[1][3][1])["result"]
+    opt = payload["allocation"]["alternatives"][1]
+    opt.update(sells=[dict(asset="OTHER", value=10)])
+    payload["allocation"]["opening"]["holdings"].append(dict(asset="OTHER", value=10))
+    payload["costs"] = [
+        dict(
+            alternative="buy",
+            fee=0.7,
+            spread_slippage_bps=100,
+            sold_basis=2,
+            gain_rate=0.25,
+            remaining_settled=7,
+        )
+    ]
+    checks = {}
+    costs(Proposal.model_validate_json(raw(payload), strict=True), checks.__setitem__)
+    assert all(checks.values())
+    payload["costs"][0]["gain_rate"] = 0.5
+    costs(Proposal.model_validate_json(raw(payload), strict=True), checks.__setitem__)
+    assert not checks["tax_scenario"] and not checks["remaining_settled"]
+    opt["buys"][0]["value"] = 29
+    with pytest.raises(ValueError):
+        Proposal.model_validate_json(raw(payload), strict=True)
+
+
+@pytest.mark.parametrize(
+    "field",
+    ["weight", "value", "currency", "nav", "gross_exposure", "net_cash_flow", "commitments"],
+)
+def test_book_checks(field):
+    from inv.v4.finance import reconcile
+    from inv.v4.contracts import Book
+
+    b = json.loads(case("control")[1][1][1])["result"]["books"][0]
+    target = b if field in b else b["holdings"][0]
+    target[field] = "EUR" if field == "currency" else target[field] + 1
+    checks = {}
+    reconcile(Book.model_validate(b), checks.__setitem__)
+    assert not all(checks.values())
+
+
+def test_detached():
+    from inv.v4.audit import verify_receipt
+
+    w, b, s = case("control")
+    report = validate(w, b, s)
+    raw = Receipt.model_validate(report["receipts"]["A5"]).model_dump_json().encode()
+    assert verify_receipt(raw, digest(raw), w.expected[4], w)["status"] == "PASS"
+    with pytest.raises(ValueError):
+        verify_receipt(raw, digest(raw), w.expected[5], w)
+    with pytest.raises(ValueError):
+        verify_receipt(raw + b" ", digest(raw), w.expected[4], w)
