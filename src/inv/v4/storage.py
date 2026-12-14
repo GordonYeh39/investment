@@ -4,7 +4,8 @@ from hashlib import sha256
 from pathlib import Path
 from typing import Protocol
 from inv.ingest.point import private, save
-from .contracts import ADAPTER, FILES
+from .contracts import FILES
+from .audit import parse, Receipt
 
 
 class Store(Protocol):
@@ -41,13 +42,11 @@ def persist(store: Store, raw: bytes, pin: str, receipt: bool = False):
     if sha256(raw).hexdigest() != pin:
         raise ValueError("input digest")
     if receipt:
-        from .audit import Receipt
-
         a = Receipt.model_validate_json(raw, strict=True)
         folder = "06_SYSTEM"
         filename = f"{pin}.receipt.json"
     else:
-        a = ADAPTER.validate_json(raw, strict=True)
+        a = parse(raw)
         folder = {
             "A1": "01_DAILY",
             "A2": "02_PORTFOLIO",

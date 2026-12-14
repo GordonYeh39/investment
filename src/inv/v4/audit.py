@@ -38,6 +38,7 @@ class Receipt(Record):
     artifact_id: Id
     sha256: Hash
     actual_sha256: Hash | None
+    evidence_pins: tuple[Hash, ...]
     verified_at: AwareDatetime
     status: Status
     execution: Status | None
@@ -243,7 +244,7 @@ def validate(w: Window, blobs: list[tuple[str, bytes]], sources: dict[str, bytes
             check(
                 "result", (a.result is not None) == (a.execution_status == "PASS"), "SCHEMA_FAILURE"
             )
-            if not invalid and a.result is not None:
+            if not invalid and a.result is not None and a.agent_id == k and actual == ref.sha256:
                 for p in needs:
                     check(
                         "dependency_time",
@@ -262,6 +263,18 @@ def validate(w: Window, blobs: list[tuple[str, bytes]], sources: dict[str, bytes
                                 "EVALUATION_ERROR"
                                 if name
                                 in ("benchmark", "maturity", "aligned_path", "independent_close")
+                                else "POLICY_VIOLATION"
+                                if name
+                                in (
+                                    "choice",
+                                    "horizon",
+                                    "funding",
+                                    "no_action",
+                                    "actions",
+                                    "separate_books",
+                                    "currency",
+                                    "unique_positions",
+                                )
                                 else "CALCULATION_ERROR",
                             )
 
@@ -292,6 +305,7 @@ def validate(w: Window, blobs: list[tuple[str, bytes]], sources: dict[str, bytes
             sha256=ref.sha256,
             actual_sha256=actual,
             verified_at=w.as_of,
+            evidence_pins=tuple(t.sha256 for t in a.evidence) if a else (),
             status=status,
             execution=a.execution_status if a else None,
             checks=tuple(checks),
@@ -311,4 +325,34 @@ def validate(w: Window, blobs: list[tuple[str, bytes]], sources: dict[str, bytes
         unexpected=[{"artifact_id": i, "check_id": "unexpected"} for i in unknown],
         graph={k: sorted(v) for k, v in graph.items()},
         receipts={k: r.model_dump(mode="json") for k, r in receipts.items()},
+    )
+
+
+def evaluate_case(w: Window, blobs: list[tuple[str, bytes]], sources: dict[str, bytes]):
+    """Revalidate the frozen cohort, then score a single non-additive local comparison."""
+    from .finance import eligible, metrics
+
+    report = validate(w, blobs, sources)
+    reviews = report["receipts"]
+
+    def unavailable(reason, status="BLOCKED"):
+        return dict(status=status, reason=reason, metrics=None)
+
+    if reviews["A5"]["status"] != "PASS" or report["unexpected"]:
+        return unavailable("unverified_decision")
+    data = dict(blobs)
+    d = parse(data[reviews["A5"]["artifact_id"]]).result
+    a6 = reviews["A6"]
+    if a6["status"] == "FAIL":
+        return unavailable("invalid_evaluation", "FAIL")
+    e = parse(data[a6["artifact_id"]]).result if a6["status"] == "PASS" else None
+    state = eligible(d, e, w.as_of)
+    if state != "matured":
+        return unavailable(state, "NOT_APPLICABLE" if state == "abstained" else "BLOCKED")
+    return dict(
+        status="PASS",
+        basis=e.outcome.basis,
+        metrics=metrics(d, e),
+        additive=False,
+        economic_value="NOT_APPLICABLE",
     )
