@@ -50,10 +50,11 @@ def _metadata(brief_raw, markdown_raw, json_pin, md_pin, packet_pin):
     lines = markdown_raw.decode("utf-8").splitlines()
     if (
         len(lines) < 2
-        or lines[0] != f'# Market brief · {session} · {meta["status"]}'
-        or lines[1] != (
-            f'Cutoff {brief["cutoff"]} · [Evidence and source links](market-brief.json)'
-            f' · SHA-256 {json_pin}'
+        or lines[0] != f"# Market brief · {session} · {meta['status']}"
+        or lines[1]
+        != (
+            f"Cutoff {brief['cutoff']} · [Evidence and source links](market-brief.json)"
+            f" · SHA-256 {json_pin}"
         )
     ):
         raise ValueError("Markdown metadata or JSON binding mismatch")
@@ -93,13 +94,17 @@ def build(brief_raw, markdown_raw, packet_raw, json_pin, md_pin, packet_pin, pro
             packet["kind"] != "premarket"
             or started.date() != cutoff.date()
             or not cutoff.replace(hour=8, minute=40, second=0, microsecond=0)
-            <= started <= cutoff < cutoff.replace(hour=9, minute=0, second=0, microsecond=0)
+            <= started
+            <= cutoff
+            < cutoff.replace(hour=9, minute=0, second=0, microsecond=0)
             or payload["observed_close"] != payload["expected_close"]
         ):
             raise ValueError("ineligible premarket window or prior close")
     return json.dumps(
         dict(schema=SCHEMA, producer_run_id=producer_run_id, **payload),
-        sort_keys=True, separators=(",", ":"), ensure_ascii=False,
+        sort_keys=True,
+        separators=(",", ":"),
+        ensure_ascii=False,
     ).encode("utf-8")
 
 
@@ -116,8 +121,11 @@ def verify(manifest_raw, manifest_pin, brief_raw, markdown_raw, session, produce
         raise ValueError("manifest schema, session or producer run mismatch")
     files = manifest["files"]
     expected = _metadata(
-        brief_raw, markdown_raw, files["market-brief.json"]["sha256"],
-        files["market-brief.md"]["sha256"], manifest["packet_sha256"],
+        brief_raw,
+        markdown_raw,
+        files["market-brief.json"]["sha256"],
+        files["market-brief.md"]["sha256"],
+        manifest["packet_sha256"],
     )
     if manifest != dict(schema=SCHEMA, producer_run_id=producer_run_id, **expected):
         raise ValueError("manifest metadata mismatch")
@@ -139,8 +147,12 @@ def write(folder, packet, json_pin, md_pin, packet_pin, producer_run_id):
     put(path, raw)
     pin = _hash(raw)
     checked = verify(
-        _read(path), pin, _read(folder / "market-brief.json"),
-        _read(folder / "market-brief.md"), json.loads(brief)["day"], producer_run_id,
+        _read(path),
+        pin,
+        _read(folder / "market-brief.json"),
+        _read(folder / "market-brief.md"),
+        json.loads(brief)["day"],
+        producer_run_id,
     )
     return path, pin, checked["status"]
 
