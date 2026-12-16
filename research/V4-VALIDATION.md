@@ -73,3 +73,7 @@ Scorecards use one receipt per agent run. Execution and validation count runs. C
 ## Synthetic verification history
 
 Expected check IDs frozen in ba05b1d before evaluation. The first 25-test attempt had 14 failures from missing synthetic opening cost and traded fields, a sandbox Git mount blocking private storage and a mixed policy/arithmetic denominator. With explicit fixture fields and normal temporary storage, the only remaining failure was a valuation score of 2/3 instead of zero. Separate categories fixed it without changing the labels. The next 27 tests passed. These fixtures exercise contract enforcement, not general reasoning accuracy.
+
+## Early platform dispatch (opt-in)
+
+Keep max_early_seconds at zero unless independently registered before dispatch (integer 0–300). Preserve the original scheduled anchor. The trusted custodian must independently fetch observed UTC starts from platform history keyed by agent run ID into Window.dispatch_starts and pin the resulting manifest outside producer control. Never copy starts from the artifacts. Missing attestation cannot excuse an early start. Any supplied start must match exactly. The allowance only affects dispatch timing. Collection windows, source availability, dependency order, maturity, and late bounds still apply. A permitted early start may also finish before the anchor. Never apply this policy retroactively to an existing cohort. Legacy windows keep their original receipt digest.

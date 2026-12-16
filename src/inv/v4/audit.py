@@ -27,6 +27,16 @@ class Window(Record):
     semantic_pin: Hash | None = None
     independent_reviewer: Id | None = None
     decision_cutoff: AwareDatetime | None = None
+    # Only the independent custodian can attest platform dispatches.
+    dispatch_starts: dict[Id, AwareDatetime] = Field(default_factory=dict)
+    max_early_seconds: int = Field(default=0, ge=0, le=300, strict=True)
+
+    def digest(self) -> str:
+        if self.dispatch_starts or self.max_early_seconds:
+            return super().digest()
+        # Preserve the original receipt binding for legacy windows.
+        data = self.model_dump_json(exclude={"dispatch_starts", "max_early_seconds"})
+        return digest(data.encode())
 
 
 class Check(Record):
@@ -101,16 +111,22 @@ def digest(raw):
 def _timing(a, w, check, run):
     anchor = w.scheduled[run]
     check("schedule_anchor", anchor == a.scheduled_at_utc, "SCHEDULER_FAILURE")
+    start = a.started_at_utc
+    attested = w.dispatch_starts.get(run)
+    if attested is not None:
+        check("dispatch_start", start == attested, "SCHEDULER_FAILURE")
+    early = attested == start and anchor - timedelta(seconds=w.max_early_seconds) <= start
     times = (a.scheduled_at_utc, a.started_at_utc, a.completed_at_utc, a.data_cutoff_utc)
     check("utc", all(t.utcoffset() == timedelta(0) for t in times))
     check(
         "timestamp",
-        a.scheduled_at_utc <= a.started_at_utc <= a.completed_at_utc <= w.as_of
+        (start >= anchor or early)
+        and start <= a.completed_at_utc <= w.as_of
         and a.data_cutoff_utc <= a.completed_at_utc,
     )
     check(
         "delay",
-        timedelta(0) <= a.started_at_utc - anchor <= timedelta(seconds=w.max_delay_seconds),
+        (start >= anchor or early) and start - anchor <= timedelta(seconds=w.max_delay_seconds),
         "SCHEDULER_FAILURE",
     )
     day = str(w.trading_date)
@@ -173,6 +189,8 @@ def validate(w: Window, blobs: list[tuple[str, bytes]], sources: dict[str, bytes
     by = {ref.producer: ref for ref in w.expected}
     if (
         set(w.scheduled) != {x.agent_run_id for x in w.expected}
+        or not w.dispatch_starts.keys() <= w.scheduled.keys()
+        or any(t.utcoffset() != timedelta(0) or t > w.as_of for t in w.dispatch_starts.values())
         or not w.gaps.keys() <= w.scheduled.keys()
         or any(t.utcoffset() != timedelta(0) for t in w.scheduled.values())
         or set(by) != set(NEEDS)
