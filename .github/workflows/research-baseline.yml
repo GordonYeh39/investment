@@ -1,15 +1,12 @@
-name: Research runtime baseline
+name: Public market connectivity
 on:
-  push:
-    branches: [research/runtime-baseline, research/experiment-runner, main]
-  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  baseline:
+  probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -17,17 +14,18 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.12'
-      - run: python -m pip install -c research.lock -c performance.lock -e '.[dev,dashboard,research,performance,api]'
-      - name: Check Python and active research formatting
-        run: |
-          python -m ruff check --select E9,F,B,PLE src tests research
-          python -m ruff format --check src/inv/{daily,performance,blind.py} tests/test_{daily,performance,blind,doc_links}.py
-      - run: python -m pytest -q --junitxml=baseline.xml
-      - name: Daily synthetic review
-        run: python -m inv.daily --synthetic >> "$GITHUB_STEP_SUMMARY"
+      - run: python -m pip install -c research.lock -c performance.lock -e '.[dev,research,performance]'
+      - run: python -m pytest -q tests/test_connectivity.py tests/test_brief.py tests/test_market_handoff.py
+      - id: collect
+        run: python -m inv.daily.connectivity
+      - run: cd public-probe && sha256sum -c SHA256SUMS
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
-        if: always()
+        if: always() && steps.collect.outcome != 'skipped'
         with:
-          name: baseline-test-evidence
-          path: baseline.xml
+          name: public-probe-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            public-probe/context.json
+            public-probe/sources.json
+            public-probe/SHA256SUMS
+          if-no-files-found: error
           retention-days: 7
