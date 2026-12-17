@@ -16,6 +16,15 @@ from inv.prospective import CAL
 VERSION = "market-brief-v1"
 
 
+def indicator(source, content):
+    """Shared public observation projection, without storage or eligibility decisions."""
+    if source == "treasury":
+        return content["date"], dict(
+            value=content["rate"], unit="percent", maturity=content["maturity"]
+        )
+    return content["session"], dict(value=content["close"], unit="index points")
+
+
 def build(packet, idx, context, generated):
     day = packet["session"]
     cutoff = packet["cutoff"]
@@ -87,12 +96,8 @@ def build(packet, idx, context, generated):
                 when, number = c["latest"]
                 value = dict(value=number, unit="percent")
                 prior = next((x for x in reversed(c["observations"]) if x[0] < when), None)
-            elif s == "treasury":
-                when = c["date"]
-                value = dict(value=c["rate"], unit="percent", maturity=c["maturity"])
             else:
-                when = c["session"]
-                value = dict(value=c["close"], unit="index points")
+                when, value = indicator(s, c)
             if when > expected:
                 raise ValueError("observation after reference session")
             stale = when < expected

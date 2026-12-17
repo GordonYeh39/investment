@@ -16,3 +16,7 @@ Main 7165a7b passed CI 49225165690. [V4 validation](research/V4-VALIDATION.md) a
 ## V4 dispatch candidate
 
 Replay reproduced early platform starts failing timestamp and delay. Default tolerance remains zero. A trusted window can bind independent dispatch starts and a bounded early allowance. Synthetic tests cover early boundaries, missing and contradictory witnesses, and old receipt digests. Private adapter integration and prospective validation remain pending.
+
+## Phase 1 public connectivity candidate
+
+Only the manual probe reads public VIX, Treasury and Fed metadata in Actions. Require the latest completed XNYS session for VIX, at most four calendar days of bill lag relative to that session, and at least one Fed release within seven days. This tests connectivity only. No production or scheduled ChatGPT readback is inferred.
